@@ -1,0 +1,42 @@
+:root {
+  --workspace-nav-height: 60px;
+  --workspace-page: #fafbfe;
+  --workspace-header: #f3f6fc;
+  --workspace-card: #fff;
+  --workspace-heading: #18283d;
+  --workspace-text: #3b536f;
+  --workspace-muted: #61748b;
+  --workspace-border: #dce7f2;
+  --workspace-rule: #e6edf6;
+  --workspace-soft: #f3f8ff;
+  --workspace-accent: #1556fb;
+  --workspace-primary: #165dce;
+  --workspace-accent-tint: #e6efff;
+  --workspace-purple: #6c31ed;
+  --workspace-purple-tint: #efe8ff;
+  --workspace-orange: #a74b13;
+  --workspace-orange-tint: #fff0e2;
+  --workspace-heading-band: linear-gradient(110deg, #f1f4f9, #f8faff);
+  --workspace-shadow: 0 2px 7px #274a7010;
+}
+
+:root.dark {
+  --workspace-page: #070b14;
+  --workspace-header: #141e30;
+  --workspace-card: #172436;
+  --workspace-heading: #eff5ff;
+  --workspace-text: #c5d6eb;
+  --workspace-muted: #a1b6ce;
+  --workspace-border: #344962;
+  --workspace-rule: #293d55;
+  --workspace-soft: #1d2b40;
+  --workspace-accent: #94baff;
+  --workspace-primary: #89b9ff;
+  --workspace-accent-tint: #233954;
+  --workspace-purple: #c3a7ff;
+  --workspace-purple-tint: #382a56;
+  --workspace-orange: #ffb675;
+  --workspace-orange-tint: #4a3126;
+  --workspace-heading-band: linear-gradient(110deg, #202e43, #1c293c);
+  --workspace-shadow: 0 2px 7px #0003;
+}

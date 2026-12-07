@@ -1,0 +1,109 @@
+.fusion-page {
+  --table-heading-surface: #f8fafc;
+  --table-heading-text: #7e8aa3;
+  --table-text: #61718d;
+  --table-frame: #e2e8f2;
+  --table-row-line: #edf0f6;
+}
+html.dark .fusion-page {
+  --table-heading-surface: #203047;
+  --table-heading-text: #aabbd2;
+  --table-text: #c7d3e3;
+  --table-frame: #344960;
+  --table-row-line: #2b3d52;
+}
+
+/* Keep the closed border on the scroll container so wide tables can scroll inside it. */
+@layer report-layout-overrides {
+  .fusion-page :where(.unified-report, .unified-dialog) :is(
+    div:has(> table):not(:is(.ant-table-header, .ant-table-header + .ant-table-body)),
+    .ant-table-container:has(> .ant-table-header),
+    .lite-weekly-top-table
+  ) {
+    border: 1px solid var(--table-frame) !important;
+    border-radius: 10px !important;
+  }
+  .fusion-page :where(.unified-report, .unified-dialog) div:has(> table):not(.ant-table-header) {
+    overflow-x: auto;
+  }
+  .fusion-page :where(.unified-report, .unified-dialog) :is(thead > tr > :is(th, td), .lite-weekly-top-header) {
+    background: var(--table-heading-surface) !important;
+    color: var(--table-heading-text) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-block-end: 1px solid var(--table-row-line) !important;
+  }
+  .fusion-page :where(.unified-report, .unified-dialog) thead > tr > :is(th, td) {
+    padding-block: 10px !important;
+    border-radius: 0 !important;
+  }
+  .fusion-page :where(.unified-report, .unified-dialog) :is(thead :is(button, .report-select-trigger)) {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+  }
+  .fusion-page :where(.unified-report, .unified-dialog) :is(
+    tbody > tr:not(.ant-table-measure-row) > :is(th, td), .lite-weekly-top-list > li
+  ) {
+    color: var(--table-text) !important;
+    font-size: 13px !important;
+    border-block-end: 1px solid var(--table-row-line) !important;
+  }
+  .fusion-page :where(.unified-report, .unified-dialog) :is(
+    tbody:last-child > tr:last-child > :is(td, th), .lite-weekly-top-list > li:last-child
+  ) {
+    border-block-end: 0 !important;
+  }
+  .fusion-page :where(.unified-report, .unified-dialog) tfoot :is(td, th) {
+    background: var(--table-heading-surface) !important;
+    color: var(--table-text) !important;
+    font-size: 13px !important;
+  }
+  .fusion-page .lite-weekly-top-header { border-radius: 9px 9px 0 0 !important; }
+}
+
+.fusion-page .report-table-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  border: 0;
+  padding: 13px 12px;
+  color: var(--table-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.fusion-page .report-page-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.fusion-page .report-page-button {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding-inline: 5px;
+  border: 1px solid var(--table-frame);
+  border-radius: 7px;
+  background: var(--select-surface);
+  color: var(--table-text);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+.fusion-page .report-page-button:enabled:hover,
+.fusion-page .report-page-button[aria-current="page"] {
+  border-color: var(--select-accent);
+  background: var(--select-picked);
+  color: var(--select-accent);
+}
+.fusion-page .report-page-button[aria-current="page"] { font-weight: 600; }
+.fusion-page .report-page-button:disabled { opacity: .48; cursor: default; }
+.fusion-page .report-page-summary { white-space: nowrap; }
+.fusion-page .report-page-size { flex: none; height: 32px; min-width: 103px; font-size: 12px; }
+@media (max-width: 520px) {
+  .fusion-page .report-page-buttons { gap: 4px; }
+  .fusion-page .report-page-button { min-width: 28px; }
+}

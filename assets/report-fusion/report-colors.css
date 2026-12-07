@@ -1,0 +1,215 @@
+/* Accent colors drawn from the customer journey stages. */
+body.fusion-page {
+  --journey-blue-ink: var(--workspace-accent);
+  --journey-blue-tint: var(--workspace-accent-tint);
+  --journey-purple-ink: var(--workspace-purple);
+  --journey-purple-tint: var(--workspace-purple-tint);
+  --journey-teal-ink: #087565;
+  --journey-teal-tint: #dcf8f1;
+  --journey-orange-ink: var(--workspace-orange);
+  --journey-orange-tint: var(--workspace-orange-tint);
+  --module-heading-surface: var(--workspace-heading-band);
+  --module-heading-border: 1px solid #edf0f8;
+  --module-heading-height: 56px;
+}
+html.dark body.fusion-page {
+  --journey-teal-ink: #6de2ca;
+  --journey-teal-tint: #193f3b;
+  --module-heading-border: 1px solid #344960;
+}
+body.fusion-page, html.dark body.fusion-page {
+  --select-accent: var(--journey-blue-ink);
+  --select-picked: var(--journey-blue-tint);
+  --clear-tint: var(--journey-blue-tint);
+}
+.fusion-page .fusion {
+  --fusion-surface: var(--clear-card);
+  --fusion-accent: var(--journey-blue-ink);
+  --fusion-active: var(--journey-blue-tint);
+}
+
+/* Quiet heading bands and blue icons leave the chart and metric colors distinct. */
+.fusion-page .opportunity-ledger > header h2 {
+  --module-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231556fb' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='7' r='3'/%3E%3Cpath d='M4 16v-1.5a3.5 3.5 0 0 1 3.5-3.5h5a3.5 3.5 0 0 1 3.5 3.5V16'/%3E%3C/svg%3E");
+}
+.fusion-page #creation .wr-scope div:has(> h3[class*="text-[var(--wr-text)]"]) > svg[aria-hidden="true"],
+.fusion-page .unified-report .lite-weekly-diagnosis-section-head > div > span:has(+ h3) {
+  background: var(--clear-tint);
+  color: var(--journey-blue-ink);
+}
+.fusion-page .unified-report :is(.unified-panel, .monitor-panel) { --module-heading-inset: 15px; }
+.fusion-page .unified-report .report-analysis .unified-panel { --module-heading-inset: var(--clear-inset); }
+.fusion-page .unified-report :is(
+  .unified-panel-head > div > p,
+  .monitor-panel-head .monitor-note,
+  .lite-weekly-panel-description,
+  .lite-weekly-diagnosis-section-head p,
+  .lite-weekly-source-articles-block > header p,
+  .daily-panel-title .daily-panel-hint
+) { display: none; }
+.fusion-page .unified-report :is(.unified-panel > .unified-panel-head,
+  .monitor-panel > .monitor-panel-head, .monitor-panel > h3:first-child) {
+  margin-block-start: calc(-1 * var(--module-heading-inset));
+  margin-inline: calc(-1 * var(--module-heading-inset));
+  padding: 8px var(--module-heading-inset);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--module-heading-surface);
+  border-block-end: var(--module-heading-border);
+  min-height: var(--module-heading-height);
+}
+.fusion-page .unified-report .monitor-panel > h3:first-child { margin-block-end: 10px; }
+.fusion-page .daily-panel > .daily-panel-title {
+  margin-block-start: -15px;
+  margin-inline: -17px;
+  padding: 8px 17px;
+  min-height: var(--module-heading-height);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--module-heading-surface);
+  border-block-end: var(--module-heading-border);
+}
+.fusion-page .daily-panel-title > .daily-panel-marker {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--clear-icon-table) center / 17px no-repeat, var(--clear-tint);
+}
+
+.fusion-page #mention .fusion-weekly-section[aria-label="总览"] > .space-y-6 > .rounded-2xl {
+  padding: 16px;
+  --module-heading-inset: 16px;
+}
+.fusion-page #mention .fusion-keyword-panels > [aria-label="逐日指标趋势"] {
+  padding: 18px;
+  --module-heading-inset: 18px;
+}
+.fusion-page .unified-report :is(
+  #mention .fusion-weekly-section[aria-label="总览"] > .space-y-6 > .rounded-2xl,
+  #mention .fusion-keyword-panels > [aria-label="逐日指标趋势"]
+) > div:has(> [data-report-module-icon]) {
+  margin-block-start: calc(-1 * var(--module-heading-inset));
+  margin-inline: calc(-1 * var(--module-heading-inset));
+  padding: 8px var(--module-heading-inset);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  min-height: var(--module-heading-height);
+  align-items: center;
+  background: var(--module-heading-surface);
+  border-block-end: var(--module-heading-border);
+}
+.fusion-page .unified-report :is(
+  #mention .fusion-keyword-panels > :is([aria-label="分核心词表现"], [aria-label="明细数据"]) > :first-child,
+  #creation .weekly-citation-detail > :first-child,
+  #creation .wr-scope .mb-7.overflow-hidden > div:has(> h3[class*="text-[var(--wr-text)]"]),
+  .lite-weekly-diagnosis-section-head
+) {
+  height: auto;
+  min-height: var(--module-heading-height);
+  padding-block: 8px;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--module-heading-surface);
+  border-block-end: var(--module-heading-border);
+}
+.fusion-page #mention .fusion-keyword-panels > [aria-label="明细数据"] > :first-child {
+  display: flex;
+  align-items: center;
+}
+.fusion-page .unified-report :is(
+  #mention .fusion-weekly-section[aria-label="总览"] > .space-y-6 > :first-child > :first-child,
+  #creation .wr-scope .mb-7:not(.overflow-hidden) > div:has(> h3[class*="text-[var(--wr-text)]"]),
+  .lite-weekly-source-articles-block > header
+) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--module-heading-surface);
+  border-radius: 8px;
+  border-block-end: var(--module-heading-border);
+  min-height: var(--module-heading-height);
+  padding: 8px 16px;
+}
+@layer report-layout-overrides {
+  .fusion-page .unified-report :is(.lite-weekly-panel > .lite-weekly-panel-header, .opportunity-ledger > header) {
+    height: auto !important;
+    min-height: var(--journey-panel-heading-height, var(--module-heading-height)) !important;
+    padding-block: 8px !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    background: var(--module-heading-surface) !important;
+    border-block-end: var(--module-heading-border) !important;
+  }
+}
+
+/* Shared surface for report metric cards, including the mention overview. */
+.fusion-page :where([data-metric-tone],
+  #mention .fusion-weekly-section[aria-label="总览"] .space-y-4 > .grid > div:not(:first-child)) {
+  --metric-ink: var(--journey-blue-ink);
+  --metric-tint: var(--journey-blue-tint);
+}
+.fusion-page :where([data-metric-tone="purple"],
+  #mention .fusion-weekly-section[aria-label="总览"] .space-y-4 > .grid:first-child > div:nth-child(3)) {
+  --metric-ink: var(--journey-purple-ink);
+  --metric-tint: var(--journey-purple-tint);
+}
+.fusion-page :where([data-metric-tone="teal"],
+  #mention .fusion-weekly-section[aria-label="总览"] .space-y-4 > .grid:first-child > div:nth-child(4),
+  #mention .fusion-weekly-section[aria-label="总览"] .space-y-4 > .grid:nth-child(2) > div:nth-child(2)) {
+  --metric-ink: var(--journey-teal-ink);
+  --metric-tint: var(--journey-teal-tint);
+}
+.fusion-page :where([data-metric-tone="orange"]) {
+  --metric-ink: var(--journey-orange-ink);
+  --metric-tint: var(--journey-orange-tint);
+}
+.fusion-page .unified-report [data-metric-tone] {
+  border: 1px solid var(--clear-border);
+  border-radius: var(--clear-radius);
+  background: linear-gradient(135deg, var(--metric-tint), var(--clear-card) 66%);
+  box-shadow: var(--clear-shadow);
+}
+.report-metric-number {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.report-metric-rolling {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .report-metric-number[data-counting] > .report-metric-final { opacity: 0; }
+  .report-metric-number[data-counting] > .report-metric-rolling { visibility: visible; }
+}
+.fusion-page .unified-report :is(.analysis-metric dd, .monitor-card,
+  .lite-weekly-source-concentration-card, .weekly-strategy-metric) > strong { color: var(--clear-heading); }
+.fusion-page .unified-report .weekly-strategy-metric { border-radius: 10px; }
+.fusion-page .unified-report .weekly-strategy-metric > span,
+.fusion-page .unified-report .lite-weekly-source-concentration-card > :is(span, p, small) { color: var(--clear-muted); }
+.fusion-page .unified-report .lite-weekly-source-concentration-card > div { background: var(--clear-rule); }
+.fusion-page .unified-report .lite-weekly-source-concentration-card > div > i { background: var(--metric-ink); }
+.fusion-page #mention .fusion-weekly-section[aria-label="总览"] .space-y-4 > .grid > div:not(:first-child) [class*="text-[28px]"] {
+  color: var(--metric-ink);
+}
+.fusion-page #mention .fusion-weekly-section[aria-label="总览"] .space-y-4 > .grid > div:not(:first-child) {
+  border-color: color-mix(in srgb, var(--metric-ink) 10%, var(--clear-border));
+  background: linear-gradient(116deg, color-mix(in srgb, var(--metric-tint) 58%, var(--clear-card)),
+    color-mix(in srgb, var(--metric-tint) 28%, var(--clear-card)));
+}
+html.dark .fusion-page #mention .fusion-weekly-section[aria-label="总览"] .space-y-4 > .grid > div:not(:first-child) {
+  background: linear-gradient(116deg, color-mix(in srgb, var(--metric-ink) 18%, var(--clear-card)),
+    color-mix(in srgb, var(--metric-ink) 8%, var(--clear-card)));
+}
+.fusion-page .unified-report button.monitor-card:is(:hover, [aria-pressed="true"]) { border-color: var(--metric-ink); }
+.fusion-page .unified-report button.monitor-card[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--metric-ink), var(--clear-shadow);
+}
+.fusion-page :is(.monitor-word, .monitor-tag)[data-polarity="正面"] { color: var(--journey-teal-ink); }
+.fusion-page :is(.monitor-word, .monitor-tag)[data-polarity="负面"] { color: var(--journey-orange-ink); }
+.fusion-page .monitor-tag[data-polarity="正面"] { background: var(--journey-teal-tint); }
+.fusion-page .monitor-tag[data-polarity="负面"] { background: var(--journey-orange-tint); }

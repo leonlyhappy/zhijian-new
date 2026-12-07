@@ -1,0 +1,91 @@
+.acquisition-report {
+  container: mention-report / inline-size;
+  min-width: 0;
+  padding-block-end: var(--clear-gap);
+}
+.acquisition-metrics { --mention-kpi-columns: 3; }
+
+.acquisition-channel {
+  color: var(--clear-body);
+  text-align: start;
+  cursor: pointer;
+}
+.acquisition-channel:is(:hover, :focus-visible) { border-color: var(--clear-accent); }
+.acquisition-channel[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--clear-accent) 45%, var(--clear-border));
+  background: var(--clear-tint);
+}
+.acquisition-channel-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.acquisition-channel-name i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--acquisition-channel-color);
+}
+.acquisition-channel-volume {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.acquisition-channel-volume strong {
+  color: var(--clear-heading);
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.2;
+  font-weight: 650;
+}
+.acquisition-channel-rate { color: var(--clear-muted); font-size: 11px; }
+
+.acquisition-platform-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-inline-start: 25px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.acquisition-platform-link img { position: absolute; inset-inline-start: 0; border-radius: 4px; object-fit: contain; }
+.acquisition-platform-link:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: var(--clear-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.acquisition-channel-label, .acquisition-lead-status {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--journey-blue-tint);
+  color: var(--journey-blue-ink);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.acquisition-channel-label[data-channel="social"] { background: var(--journey-purple-tint); color: var(--journey-purple-ink); }
+.acquisition-channel-label[data-channel="search"], .acquisition-lead-status[data-status="已确认有效"] {
+  background: var(--journey-teal-tint);
+  color: var(--journey-teal-ink);
+}
+.acquisition-lead-status[data-status="无效"] { background: var(--clear-hover); color: var(--clear-muted); }
+.acquisition-process { margin-block-start: var(--clear-inset); }
+.acquisition-process .analysis-metrics { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.acquisition-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-block: 10px;
+}
+.acquisition-detail dt { color: var(--clear-muted); font-size: 12px; }
+.acquisition-detail dd { margin: 3px 0 0; color: var(--clear-heading); font-weight: 650; }
+
+@container mention-report (width < 620px) {
+  .acquisition-channel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

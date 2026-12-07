@@ -1,0 +1,96 @@
+.commerce-report { container: mention-report / inline-size; }
+.commerce-overview { display: grid; gap: 12px; }
+.commerce-heading,
+.commerce-heading-title,
+.commerce-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.commerce-heading { justify-content: space-between; gap: 10px 16px; }
+.commerce-heading-title h2 { color: var(--clear-heading); font-size: 18px; font-weight: 700; }
+.commerce-heading p { margin-block-start: 4px; color: var(--clear-muted); font-size: 12px; }
+.commerce-demo, .commerce-estimate-tag {
+  padding: 2px 6px;
+  border: 1px solid var(--clear-border);
+  border-radius: 5px;
+  background: var(--clear-hover);
+  color: var(--clear-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.commerce-estimate-tag {
+  padding-block: 0;
+  border-color: transparent;
+  background: var(--journey-teal-tint);
+  color: var(--journey-teal-ink);
+}
+.commerce-kpis { --mention-kpi-columns: 2; }
+.commerce-kpis .mention-kpi { min-height: 145px; }
+.commerce-kpi-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px 8px;
+  color: var(--clear-muted);
+}
+.commerce-kpi-foot small { font-size: 11px; font-variant-numeric: tabular-nums; }
+.commerce-kpi-foot b { color: var(--clear-body); font-weight: 650; }
+.commerce-kpi-foot b[data-change="1"] { color: var(--journey-teal-ink); }
+.commerce-kpi-foot b[data-change="-1"] { color: var(--journey-orange-ink); }
+.commerce-estimate-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.commerce-chart-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  min-height: 170px;
+  padding: 12px;
+  text-align: center;
+  color: var(--clear-muted);
+  font-size: 13px;
+}
+.commerce-chart-empty strong { color: var(--clear-heading); font-size: 15px; }
+.commerce-funnel {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(200px, 1fr);
+  gap: var(--clear-gap);
+  align-items: start;
+  padding-block-start: 2px;
+}
+.commerce-funnel .analysis-funnel { margin-block-start: 0; }
+.commerce-step-rate { margin-block-start: 4px; color: var(--clear-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.commerce-funnel-empty { padding-block: 18px; color: var(--clear-muted); font-size: 13px; }
+.commerce-sampling {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--clear-border);
+  border-radius: 10px;
+  background: var(--clear-hover);
+  color: var(--clear-heading);
+}
+.commerce-sampling h4 { font-size: 13px; font-weight: 650; }
+.commerce-sampling strong { font-size: 25px; font-weight: 700; }
+.commerce-sampling p { color: var(--clear-muted); font-size: 12px; }
+.commerce-segments { min-width: 0; }
+.commerce-segments .unified-table :is(th, td):nth-child(n + 3) { text-align: center; font-variant-numeric: tabular-nums; }
+.commerce-platform { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.commerce-platform img { border-radius: 4px; flex: none; object-fit: contain; }
+.commerce-method dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 13px;
+  color: var(--clear-body);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.commerce-method dt { color: var(--clear-heading); font-weight: 650; }
+.commerce-method dd { margin: 0; }
+@container mention-report (width < 620px) {
+  .commerce-funnel { grid-template-columns: minmax(0, 1fr); }
+  .commerce-scope .report-select-trigger { max-width: 100%; }
+  .commerce-kpis .mention-kpi { min-height: 128px; }
+}

@@ -1,0 +1,155 @@
+body.fusion-page {
+  --select-surface: #fff;
+  --select-text: #3b536f;
+  --select-muted: #61748b;
+  --select-line: #dce7f2;
+  --select-accent: #165dce;
+  --select-hover: #f3f8ff;
+  --select-picked: #e8f2ff;
+  --select-shadow: 0 10px 24px rgb(32 61 95 / .16);
+}
+html.dark body.fusion-page {
+  --select-surface: #172436;
+  --select-text: #c5d6eb;
+  --select-muted: #a1b6ce;
+  --select-line: #344962;
+  --select-accent: #89b9ff;
+  --select-hover: #203047;
+  --select-picked: #203858;
+  --select-shadow: 0 10px 24px rgb(0 0 0 / .36);
+}
+.fusion-page .report-select-proxy { display: none !important; }
+.report-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 34px;
+  padding-inline: 11px 10px;
+  border: 1px solid var(--select-line);
+  border-radius: 8px;
+  background: var(--select-surface);
+  color: var(--select-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+.report-select-trigger:disabled { opacity: .55; cursor: default; }
+.report-select-trigger:not(:disabled):is(:hover, [data-open]) {
+  border-color: var(--select-accent);
+  color: var(--select-accent);
+}
+.report-select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.report-select-chevron, .report-select-option svg {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.report-select-chevron { transition: transform .15s ease; }
+.report-select-trigger[data-open] .report-select-chevron { transform: rotate(180deg); }
+
+.report-select-popup, .fusion .monitor-menu > div {
+  z-index: 60;
+  border: 1px solid var(--select-line);
+  border-radius: 8px;
+  background: var(--select-surface);
+  color: var(--select-text);
+  box-shadow: var(--select-shadow);
+  font: 13px/1.45 "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.report-select-popup {
+  display: flex;
+  flex-direction: column;
+  width: min(max(148px, var(--radix-popover-trigger-width)), var(--radix-popover-content-available-width));
+  max-height: min(316px, var(--radix-popover-content-available-height));
+  padding: 4px;
+}
+.report-select-popup[data-searchable] {
+  width: min(max(210px, var(--radix-popover-trigger-width)), var(--radix-popover-content-available-width));
+}
+.report-select-options {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.report-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  color: var(--select-text);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.report-select-option span { min-width: 0; overflow-wrap: anywhere; }
+.report-select-option[data-active] {
+  background: var(--select-hover);
+}
+.report-select-option[aria-selected="true"] {
+  background: var(--select-picked);
+  color: var(--select-accent);
+  font-weight: 600;
+}
+.report-select-option[aria-disabled="true"] { opacity: .5; cursor: default; }
+.report-select-search {
+  min-width: 0;
+  width: calc(100% - 8px);
+  height: 32px;
+  margin: 4px;
+  padding-inline: 9px;
+  border: 1px solid var(--select-line);
+  border-radius: 6px;
+  background: var(--select-surface);
+  color: var(--select-text);
+  font: inherit;
+}
+.report-select-search:focus { outline: 1px solid var(--select-accent); outline-offset: -1px; }
+.report-select-empty { padding: 10px; color: var(--select-muted); }
+.fusion label.fusion-field:has(> .report-select-trigger) {
+  padding-inline: 0;
+  border-color: transparent;
+  background: none;
+}
+.fusion .unified-mobile-nav .report-select-trigger { max-inline-size: 66%; }
+.fusion .daily-filter-control > .report-select-trigger { min-width: 104px; }
+.fusion .geo-range-control .report-select-trigger.geo-range-trigger {
+  height: auto;
+  padding: 0;
+  background: transparent;
+}
+.fusion .report-select-trigger.geo-range-trigger :is(.report-select-value, .report-select-chevron) { visibility: hidden; }
+.fusion .monitor-menu > div { padding: 6px; gap: 2px; }
+.fusion .monitor-menu label { padding: 5px 7px; border-radius: 5px; }
+.fusion .monitor-menu label:hover { background: var(--select-hover); }
+
+@layer report-layout-overrides {
+  .fusion .report-select-trigger:is(.lite-weekly-page-size, .geo-event-header-select) {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding-inline: 8px 10px !important;
+    border-radius: 8px !important;
+    border-color: var(--select-line) !important;
+    background: var(--select-surface) !important;
+    color: var(--select-text) !important;
+  }
+  .fusion .report-select-trigger:is(.lite-weekly-page-size, .geo-event-header-select)[data-open] {
+    border-color: var(--select-accent) !important;
+    color: var(--select-accent) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .report-select-chevron { transition: none; }
+}

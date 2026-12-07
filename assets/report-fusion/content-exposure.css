@@ -1,0 +1,84 @@
+.content-exposure { container: content-exposure / inline-size; }
+.exposure-overview { display: grid; gap: 12px; }
+.exposure-overview-head,
+.exposure-overview-title,
+.exposure-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.exposure-overview-head { justify-content: space-between; gap: 10px 16px; }
+.exposure-overview-title h2 { color: var(--clear-heading); font-size: 18px; font-weight: 700; }
+.exposure-overview-head p { margin-block-start: 4px; color: var(--clear-muted); font-size: 12px; }
+.exposure-demo {
+  padding: 2px 6px;
+  border: 1px solid var(--clear-border);
+  border-radius: 5px;
+  background: var(--clear-hover);
+  color: var(--clear-muted);
+  font-size: 11px;
+}
+.exposure-cards { grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr)); }
+.exposure-card-meta { display: grid; align-content: start; gap: 3px; }
+.exposure-card-meta > small { color: var(--clear-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.exposure-trend .recharts-default-tooltip { white-space: normal; }
+.exposure-trend-legend { padding-top: 7px; }
+.exposure-trend-legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.exposure-trend-legend i { width: 14px; border-block-start: 2px solid var(--journey-blue-ink); }
+.exposure-trend-legend span + span i { border-block-start: 2px dashed var(--journey-orange-ink); }
+
+.exposure-target-table,
+.exposure-evidence-table,
+.exposure-evidence-panel { min-width: 0; }
+.exposure-target-table .unified-table :is(th, td):first-child { min-width: 170px; }
+.exposure-target-table .unified-table :is(th, td):nth-child(n + 3) { text-align: center; }
+.exposure-target, .exposure-rate-cell { display: grid; gap: 3px; }
+.exposure-target strong, .exposure-rate-cell strong { color: var(--clear-heading); font-weight: 650; }
+.exposure-target small, .exposure-rate-cell small { color: var(--clear-muted); font-size: 11px; }
+.exposure-target small { max-width: 25ch; line-height: 1.45; }
+.exposure-scenes { display: block; max-width: 16ch; white-space: normal; line-height: 1.45; }
+.exposure-rate-cell, .exposure-delta { font-variant-numeric: tabular-nums; }
+.exposure-delta[data-direction="1"] { color: var(--journey-teal-ink); font-weight: 650; }
+.exposure-delta[data-direction="-1"] { color: var(--journey-orange-ink); font-weight: 650; }
+.exposure-evidence-link { white-space: nowrap; }
+.exposure-platform { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.exposure-platform img { flex: none; border-radius: 4px; }
+.exposure-evidence-toolbar { margin-block: 10px 0; }
+.exposure-evidence-toolbar .unified-pills button { cursor: pointer; }
+.exposure-evidence-table .unified-table :is(th, td):first-child { min-width: 95px; }
+.exposure-question, .exposure-excerpt {
+  display: block;
+  min-width: 180px;
+  max-width: 42ch;
+  white-space: normal;
+  line-height: 1.55;
+}
+.exposure-status {
+  display: inline-flex;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--clear-hover);
+  color: var(--clear-muted);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.exposure-status[data-status="accurate"] { background: var(--journey-teal-tint); color: var(--journey-teal-ink); }
+.exposure-status[data-status="deviation"] { background: var(--journey-orange-tint); color: var(--journey-orange-ink); }
+
+.exposure-answer { display: grid; gap: 13px; color: var(--clear-body); }
+.exposure-answer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--clear-muted); font-size: 12px; }
+.exposure-answer h3 { margin-block-end: 4px; color: var(--clear-heading); font-size: 14px; font-weight: 700; }
+.exposure-answer p { font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.exposure-answer-text { padding: 11px 13px; border: 1px solid var(--clear-border); border-radius: 8px; background: var(--clear-hover); }
+.exposure-answer-text p + p { margin-block-start: 4px; }
+.exposure-answer-text mark { padding: 1px 3px; border-radius: 3px; background: var(--journey-teal-tint); color: var(--journey-teal-ink); }
+.exposure-answer-text mark[data-status="deviation"] { background: var(--journey-orange-tint); color: var(--journey-orange-ink); }
+.exposure-answer-note { color: var(--clear-muted); }
+@container content-exposure (width < 560px) {
+  .exposure-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .exposure-cards .mention-kpi { min-height: 114px; }
+  .exposure-cards .mention-kpi:first-child { grid-column: 1 / -1; }
+  .exposure-trend .mention-trend-plot { height: 210px; }
+}

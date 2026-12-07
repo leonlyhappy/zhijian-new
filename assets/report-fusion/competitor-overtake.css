@@ -1,0 +1,66 @@
+.overtake-report { container: mention-report / inline-size; }
+.overtake-overview { display: grid; gap: 12px; }
+.overtake-heading,
+.overtake-title,
+.overtake-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.overtake-heading { justify-content: space-between; gap: 10px 16px; }
+.overtake-title h2 { color: var(--clear-heading); font-size: 18px; font-weight: 700; }
+.overtake-heading p { margin-block-start: 4px; color: var(--clear-muted); font-size: 12px; }
+.overtake-demo {
+  padding: 2px 6px;
+  border: 1px solid var(--clear-border);
+  border-radius: 5px;
+  background: var(--clear-hover);
+  color: var(--clear-muted);
+  font-size: 11px;
+}
+.overtake-cards { --mention-kpi-columns: 3; }
+.overtake-card-note { color: var(--clear-muted); font-size: 12px; }
+.overtake-table, .overtake-evidence { min-width: 0; }
+.overtake-toolbar { margin-block: 10px 0; }
+.overtake-toolbar button { cursor: pointer; }
+.overtake-question, .overtake-metric-cell, .overtake-samples { display: grid; gap: 4px; }
+.overtake-question { min-width: 180px; max-width: 40ch; line-height: 1.5; }
+.overtake-question strong, .overtake-metric-cell strong { color: var(--clear-heading); font-weight: 650; }
+.overtake-metric-cell small, .overtake-question small, .overtake-samples small { color: var(--clear-muted); font-size: 11px; }
+.overtake-metric-cell strong, .overtake-samples { font-variant-numeric: tabular-nums; }
+.overtake-metric-cell > span { display: flex; align-items: center; gap: 8px; }
+.overtake-state {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--clear-hover);
+  color: var(--clear-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.overtake-state[data-state="overtaken"] { background: var(--journey-teal-tint); color: var(--journey-teal-ink); }
+.overtake-state[data-state="leading"] { background: var(--journey-blue-tint); color: var(--journey-blue-ink); }
+.overtake-state[data-state="behind"] { background: var(--journey-orange-tint); color: var(--journey-orange-ink); }
+.overtake-platform { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.overtake-platform img { border-radius: 4px; flex: none; object-fit: contain; }
+.overtake-evidence > h3 { margin-block-end: 10px; color: var(--clear-heading); font-size: 15px; font-weight: 700; }
+.overtake-evidence .analysis-context { margin-block: 6px; }
+.overtake-original {
+  display: grid;
+  gap: 6px;
+  padding: 11px 13px;
+  border: 1px solid var(--clear-border);
+  border-radius: 8px;
+  background: var(--clear-hover);
+  color: var(--clear-body);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.overtake-original h3 { font-size: 14px; color: var(--clear-heading); font-weight: 700; }
+.overtake-original ul { display: grid; gap: 4px; }
+.overtake-original mark { padding: 1px 3px; border-radius: 3px; background: var(--journey-blue-tint); color: var(--journey-blue-ink); }
+.overtake-original mark[data-tone="purple"] { background: var(--journey-purple-tint); color: var(--journey-purple-ink); }
+@container mention-report (width < 620px) {
+  .overtake-scope .report-select-trigger { max-width: 100%; }
+}

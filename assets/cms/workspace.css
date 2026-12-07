@@ -1,0 +1,167 @@
+@import url('../workspace-palette.css?v=2');
+
+html:has(body.workspace-theme) {
+  --page-bg: var(--workspace-page);
+  --nav-bg-image: none;
+  --content-bg-image: none;
+  --brand: var(--workspace-primary);
+  --brand-cyan: var(--workspace-accent);
+  --workspace-action: var(--workspace-primary);
+  --content-1: var(--workspace-heading);
+  --content-2: var(--workspace-text);
+  --content-3: var(--workspace-muted);
+  --fill-1: var(--workspace-card);
+  --fill-2: var(--workspace-soft);
+  --fill-3: var(--workspace-rule);
+  --fill-4: var(--workspace-accent-tint);
+  --line-1: var(--workspace-rule);
+  --line-2: var(--workspace-border);
+  --line-3: var(--workspace-border);
+  --surface-1: var(--workspace-card);
+  --surface-2: var(--workspace-soft);
+}
+
+.workspace-theme .workspace-header {
+  height: var(--workspace-nav-height);
+  background-color: var(--workspace-header);
+  box-shadow: inset 0 -1px var(--workspace-rule);
+}
+
+.workspace-theme .workspace-header nav button [aria-hidden='true'].absolute {
+  background: var(--workspace-accent);
+}
+
+.workspace-header { width: min(100%, 100vw); }
+
+@media (max-width: 1024px) {
+  .workspace-header,
+  .workspace-theme .workspace-header {
+    height: calc(var(--workspace-nav-height) + 42px);
+  }
+
+  .workspace-header > div {
+    display: grid;
+    grid-template: var(--workspace-nav-height) 42px / auto minmax(0, 1fr);
+    gap: 0 8px;
+    padding-inline: 12px;
+  }
+
+  .workspace-header > div > button:first-child { grid-area: 1 / 1; }
+  .workspace-header > div > nav {
+    grid-area: 2 / 1 / 3 / -1;
+    gap: 2px;
+  }
+
+  .workspace-header nav > :is(a, button) { padding-inline: 8px; font-size: 12px; }
+  .workspace-header > div > nav + div { grid-area: 1 / 2; justify-self: end; gap: 4px; }
+}
+
+@media (max-width: 410px) {
+  .workspace-header > div > button:first-child img { height: 20px; }
+  .workspace-header nav > :is(a, button) { padding-inline: 5px; }
+  .workspace-header > div > nav + div { gap: 2px; }
+  .workspace-header > div > nav + div > :is(a, button) { padding-inline: 5px; }
+  .workspace-header > div > nav + div > div > button { gap: 4px; padding-inline-end: 4px; }
+}
+
+.workspace-theme .workspace-tabs {
+  border-radius: 9px;
+  background: var(--workspace-card);
+  box-shadow: inset 0 0 0 1px var(--workspace-border);
+}
+
+.workspace-theme .workspace-tabs > button { border-radius: 6px; }
+
+.workspace-theme .workspace-tabs > button[aria-current='page'] {
+  background: linear-gradient(115deg, var(--workspace-accent-tint), var(--workspace-purple-tint));
+  color: var(--workspace-accent);
+  box-shadow: none;
+}
+
+.workspace-theme main :is(div, section).bg-fill-1:is(.rounded-2xl, .rounded-xl, .rounded-\[16px\]) {
+  box-shadow: inset 0 0 0 1px var(--workspace-border), var(--workspace-shadow);
+}
+
+.workspace-theme main :is(thead, thead tr.bg-fill-3) {
+  background: var(--workspace-heading-band);
+}
+
+.workspace-theme main button[class*='bg-[linear-gradient(60deg,#19FBED_0%,#0088FF_100%)]'] {
+  background: var(--workspace-primary);
+}
+
+.dark .workspace-theme :is(button[style*='--workspace-action'], button[class*='bg-[linear-gradient(60deg,#19FBED_0%,#0088FF_100%)]']) {
+  color: var(--workspace-page);
+}
+
+.workspace-theme .workspace-home {
+  --workspace-home-wash:
+    linear-gradient(180deg, transparent 25vw, var(--workspace-page) 39vw),
+    linear-gradient(90deg, var(--workspace-page) 12%,
+      color-mix(in srgb, var(--workspace-page) 45%, transparent) 66%, var(--workspace-page));
+}
+
+.workspace-theme .workspace-home h1 {
+  background: none;
+  color: var(--workspace-accent);
+}
+
+.workspace-theme .workspace-home .w-fit > .inline-flex {
+  background: var(--workspace-accent-tint);
+  color: var(--workspace-accent);
+}
+
+.workspace-theme [data-workspace-feature] {
+  --feature-ink: var(--workspace-accent);
+  --feature-tint: var(--workspace-accent-tint);
+  background: linear-gradient(135deg, var(--feature-tint), var(--workspace-card) 66%);
+  border-color: var(--workspace-border);
+  box-shadow: inset 0 0 0 1px var(--workspace-border), var(--workspace-shadow);
+}
+
+.workspace-theme [data-workspace-feature='ai-words'] {
+  --feature-ink: var(--workspace-purple);
+  --feature-tint: var(--workspace-purple-tint);
+}
+
+.workspace-theme [data-workspace-feature='ai-create'] {
+  --feature-ink: var(--workspace-orange);
+  --feature-tint: var(--workspace-orange-tint);
+}
+
+.workspace-theme [data-workspace-feature] > .pointer-events-none {
+  opacity: .24;
+  mask-image: linear-gradient(90deg, transparent 24%, black 74%), linear-gradient(black, transparent 78%);
+  mask-composite: intersect;
+}
+
+.workspace-theme [data-workspace-feature] h3 { color: var(--workspace-heading); }
+.workspace-theme [data-workspace-feature] p { color: var(--workspace-text); }
+.workspace-theme [data-workspace-feature] .rounded-full {
+  color: var(--feature-ink);
+  background: var(--feature-tint);
+}
+
+.workspace-theme .marketing-strategy-board-shell,
+.workspace-theme .marketing-strategy-column.ant-card {
+  background-color: var(--workspace-card);
+  border-color: var(--workspace-border);
+  box-shadow: inset 0 0 0 1px var(--workspace-border), var(--workspace-shadow);
+}
+
+.workspace-theme .marketing-strategy-column.ant-card .ant-card-head {
+  background: var(--workspace-heading-band);
+  border-bottom-color: var(--workspace-rule);
+  color: var(--workspace-heading);
+}
+
+.workspace-theme main :has(> .workspace-assistant-wash) {
+  background: var(--workspace-card);
+  border-color: var(--workspace-border);
+  color: var(--workspace-heading);
+  box-shadow: var(--workspace-shadow);
+}
+
+.workspace-theme .workspace-assistant-wash {
+  background: radial-gradient(at top left, var(--workspace-accent-tint), transparent 50%);
+}

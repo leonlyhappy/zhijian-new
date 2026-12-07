@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>下单工具 · 销售系统</title>
+  <link rel="icon" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./assets/sale/sale.css?v=order-customer-first-1">
+  <link rel="stylesheet" href="./assets/sale/order-tool.css?v=customer-order-link-1">
+  <script defer src="./assets/sale/sale.js?v=customer-header-1"></script>
+  <script type="module" src="./assets/sale/order-tool.mjs?v=customer-order-link-1"></script>
+</head>
+<body>
+  <div class="sale-layout">
+    <aside class="sale-sidebar">
+      <div class="sale-brand">
+        <span class="sale-brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+            <path d="M20 3v4m2-2h-4M4 17v2m1-1H3"/>
+          </svg>
+        </span>
+        <span class="sale-brand-label">
+          <strong>销售系统</strong>
+          <small>Pre-sales</small>
+        </span>
+        <a class="sale-back" href="./lite-report.html?tab=analysis" aria-label="返回360智见数据报告" title="返回360智见数据报告">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5m6-6-6 6 6 6"/>
+          </svg>
+        </a>
+        <button type="button" class="sale-nav-toggle" aria-controls="sale-nav" aria-expanded="false">导航</button>
+      </div>
+      <nav id="sale-nav" class="sale-nav" aria-label="销售系统导航"></nav>
+    </aside>
+    <main class="sale-workspace">
+      <section class="sale-panel" aria-labelledby="sale-heading">
+        <header class="sale-panel-header">
+          <h1 id="sale-heading">下单工具</h1>
+        </header>
+        <div id="order-tool" hidden>
+          <dialog id="order-delete-dialog" class="order-example-dialog order-assessment-dialog" aria-labelledby="order-delete-heading">
+            <header><h2 id="order-delete-heading">删除草稿</h2></header>
+            <form method="dialog" class="order-assessment-form">
+              <p>删除后，这份草稿将从订单列表移除。</p>
+              <div class="order-assessment-actions">
+                <button type="submit" class="order-button order-secondary" value="cancel" autofocus>取消</button>
+                <button type="submit" class="order-button order-primary" value="delete">确认删除</button>
+              </div>
+            </form>
+          </dialog>
+          <dialog id="order-assessment-dialog" class="order-example-dialog order-assessment-dialog" aria-labelledby="order-assessment-heading">
+            <header>
+              <h2 id="order-assessment-heading">报价评估</h2>
+              <form method="dialog"><button type="submit" aria-label="关闭评估">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><use href="./assets/sale/quote-icons.svg#X"/></svg>
+              </button></form>
+            </header>
+            <form class="order-assessment-form">
+              <p class="order-assessment-guide"></p>
+              <label for="order-assessment-scope">评估参数</label>
+              <textarea id="order-assessment-scope" rows="4" readonly></textarea>
+              <button type="button" class="order-text-button" data-action="copy-assessment">复制评估参数</button>
+              <span class="order-assessment-feedback" role="status"></span>
+              <label for="order-assessment-amount">评估金额（元）</label>
+              <input id="order-assessment-amount" type="number" min="0" max="99999999" step="1" inputmode="numeric" placeholder="输入评估结果" required autofocus>
+              <div class="order-assessment-actions">
+                <button type="button" class="order-text-button" data-action="clear-assessment" hidden>恢复待评估</button>
+                <button type="submit" class="order-button order-primary">计入报价</button>
+              </div>
+            </form>
+          </dialog>
+          <dialog id="order-example-dialog" class="order-example-dialog" aria-labelledby="order-example-heading">
+            <header>
+              <h2 id="order-example-heading"></h2>
+              <form method="dialog"><button type="submit" aria-label="关闭示例" autofocus>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><use href="./assets/sale/quote-icons.svg#X"/></svg>
+              </button></form>
+            </header>
+            <img alt="" width="1197" height="845">
+          </dialog>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

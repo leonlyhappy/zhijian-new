@@ -7,7 +7,7 @@ import {
 import { demoDiagnosis, geoDemoProfile } from './mock.mjs?v=20261207-advanced-access';
 import { Select } from './report-controls.mjs?v=20261207-source-tables';
 import { weeklyReportResponse } from './enterprise.mjs?v=20261207-2';
-import { SentimentMonitor, CompetitorMonitor } from './monitoring.mjs?v=20261207-source-tables';
+import { SentimentMonitor, CompetitorMonitor } from './monitoring.mjs?v=20261208-basic-lock';
 import { CompetitorOvertakeReport } from './competitor-overtake.mjs?v=20261207-mention-trend-4';
 import { ProductCardAnalysis } from './product-card-analysis.mjs?v=20261207-source-tables';
 import { ProductCommerceReport } from './product-commerce.mjs?v=20261208-commerce-funnel';
@@ -15,9 +15,9 @@ import { WebsiteAnalysis } from './website-analysis.mjs?v=20261207-source-tables
 import { WebsiteGrowthReport } from './website-growth.mjs?v=20261207-mention-trend-4';
 import { MentionOverview } from './mention-overview.mjs?v=20261207-mention-trend-4';
 import { DecisionChain } from './decision-chain.mjs?v=20261207-mention-trend-4';
-import { AdvancedAccess } from './advanced-access.mjs?v=20261207-advanced-access';
+import { ReportAccess, isReportTierLocked } from './advanced-access.mjs?v=20261208-basic-lock';
 import { reportChapters } from './chapters.mjs?v=20261207-14';
-import { AcquisitionReport } from './acquisition.mjs?v=20261208-chart-palette';
+import { AcquisitionReport } from './acquisition.mjs?v=20261208-acquisition-icons';
 import { ContentExposureReport } from './content-exposure.mjs?v=20261207-mention-trend-4';
 import { OwnedSourceReport } from './owned-source.mjs?v=20261207-mention-trend-4';
 import { CorpusCoverageReport } from './corpus-coverage.mjs?v=20261207-mention-trend-4';
@@ -78,7 +78,7 @@ const contentSections = ['content'];
 const exampleDiagnosis = demoDiagnosis({ example: true });
 
 export function UnifiedReport({ enterprise, chapter: active, onChapter, showDaily, onDaily, onBackDaily, chapterTab,
-  sidebarCollapsed, onToggleSidebar, advancedAccessView, onAdvancedAccessView, advancedUpgradeURL }) {
+  sidebarCollapsed, onToggleSidebar, accessView, onAccessView, upgradeURL }) {
   const [visited, setVisited] = useState(() => new Set([active]));
   useEffect(() => {
     setVisited(current => current.has(active) ? current : new Set([...current, active]));
@@ -89,16 +89,19 @@ export function UnifiedReport({ enterprise, chapter: active, onChapter, showDail
     if (!isActive && !visited.has(id)) return null;
     const showBasic = isActive && !showDaily && chapterTab === 'basic';
     const showAdvanced = isActive && !showDaily && chapterTab === 'advanced';
-    const advancedContent = enterprise ? advanced : showAdvanced && advancedAccessView && h(AdvancedAccess, {
-      chapter: id, view: advancedAccessView, onViewChange: onAdvancedAccessView, upgradeURL: advancedUpgradeURL,
-    }, advanced);
+    const content = (tier, visible, reportContent) => {
+      if (enterprise || !isReportTierLocked(id, tier)) return reportContent;
+      return visible && accessView && h(ReportAccess, {
+        chapter: id, tier, view: accessView, onViewChange: onAccessView, upgradeURL,
+      }, reportContent);
+    };
     return h('div', { key: id, id: id === 'mention' ? id : undefined, className: 'unified-panel-slot', hidden: !isActive },
       h('div', { id: `${id}-panel-basic`, className: 'unified-panel-slot', role: 'tabpanel',
         'aria-labelledby': `${id}-tab-basic`, hidden: !showBasic, tabIndex: 0 },
-        h(ReportMotionScope, { active: showBasic }, basic)),
+        h(ReportMotionScope, { active: showBasic }, content('basic', showBasic, basic))),
       h('div', { id: `${id}-panel-advanced`, className: 'unified-panel-slot', role: 'tabpanel',
         'aria-labelledby': `${id}-tab-advanced`, hidden: !showAdvanced, tabIndex: 0 },
-        advancedContent && h(ReportMotionScope, { active: showAdvanced }, advancedContent)),
+        h(ReportMotionScope, { active: showAdvanced }, content('advanced', showAdvanced, advanced))),
       isActive && showDaily && h(ReportMotionScope, { active: true }, h(ServiceDaily, { onBack: onBackDaily })));
   };
   const [report, setReport] = useState(demoDiagnosis);
@@ -110,6 +113,7 @@ export function UnifiedReport({ enterprise, chapter: active, onChapter, showDail
     scope: query, onChangeScope: change, onOpenDaily: onDaily,
   });
   const sentimentKeywords = weeklyMeta.core_keywords.map(word => word.name);
+  const monitoringReport = enterprise ? report : exampleDiagnosis;
   return h('div', { className: 'unified-layout' },
     h(ChapterNav, { chapters, active, onChapter, collapsed: sidebarCollapsed, onToggle: onToggleSidebar }),
     h('main', { className: 'unified-report', 'aria-labelledby': 'report-chapter-heading' },
@@ -119,12 +123,13 @@ export function UnifiedReport({ enterprise, chapter: active, onChapter, showDail
       h(AcquisitionReport, { active: active === 'journey' && chapterTab === 'advanced' && !showDaily })),
       panel('mention', service(mentionSections, MentionOverview), h(DecisionChain, { example: !enterprise })),
       panel('sentiment',
-        h(Section, { id: 'sentiment' }, h(SentimentMonitor, { report, keywords: sentimentKeywords })),
+        h(Section, { id: 'sentiment' }, h(SentimentMonitor, { report: monitoringReport, keywords: sentimentKeywords })),
         h(ContentExposureReport)),
       panel('product-cards', h(ProductCardAnalysis), h(ProductCommerceReport)),
       panel('competitors',
-        h(Section, { id: 'competitors' }, h(CompetitorMonitor, { report, onManage: () => setManage(true) })),
-        h(CompetitorOvertakeReport, { diagnostic: enterprise ? report : exampleDiagnosis, onManage: () => setManage(true) })),
+        h(Section, { id: 'competitors' }, h(CompetitorMonitor, { report: monitoringReport,
+          onManage: enterprise ? () => setManage(true) : undefined })),
+        h(CompetitorOvertakeReport, { diagnostic: monitoringReport, onManage: () => setManage(true) })),
       panel('sources', h('section', { id: 'sources', className: 'unified-section' },
         service(sourceSections)),
       h(OwnedSourceReport)),

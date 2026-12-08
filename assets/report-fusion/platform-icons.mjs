@@ -11,6 +11,10 @@ const brands = [
   ['nami.svg', ['纳米', '纳米AI', 'Nami']],
   ['wechat.png', ['微信AI', '微信', 'WeChat']],
   ['douyin.png', ['抖音AI', '抖音', 'Douyin']],
+  ['xiaohongshu.png', ['小红书', 'Xiaohongshu', 'RedNote']],
+  ['wechat-channels.png', ['微信视频号', '视频号', 'WeChat Channels']],
+  ['baidu.svg', ['百度', '百度搜索', 'Baidu']],
+  ['360-search.png', ['360搜索', '360 Search']],
 ];
 
 function platformKey(name) {

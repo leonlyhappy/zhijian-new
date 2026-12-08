@@ -2,7 +2,24 @@ import { React } from './release.mjs?v=20261207-source-tables';
 
 const { createElement: h } = React;
 const tabs = [['intro', '开通说明'], ['example', '示例报告']];
-const introductions = {
+const basicIntroductions = {
+  sentiment: {
+    tone: 'purple',
+    questions: ['AI 怎么评价你的品牌？', '哪些负面认知值得优先关注？'],
+    answers: ['对照各平台的中正率和正负面提及率。', '从认知词和回答原文追溯评价来源，找出需要澄清的问题。'],
+  },
+  'product-cards': {
+    tone: 'orange',
+    questions: ['哪些 AI 平台更常展示你的商品卡？', '哪些商品在关键问题下曝光较少？'],
+    answers: ['按平台、问题和商品对照商品卡提及率与排名。', '查看被展示的商品卡及来源，定位曝光缺口。'],
+  },
+  competitors: {
+    tone: 'blue',
+    questions: ['AI 更常推荐你的品牌，还是竞品？', '差距主要出在哪些平台和指标？'],
+    answers: ['对照品牌提及率、首位提及率和平均排名。', '按平台和周期查看变化，确定优先对标的指标。'],
+  },
+};
+const advancedIntroductions = {
   journey: {
     questions: ['哪些渠道带来了有效线索？', '线索最多的平台值得继续投入吗？'],
     answers: ['对照 AI 平台、社媒和搜索引擎的新增线索与有效率。', '按平台和留资入口追到明细，确定优先优化的获客环节。'],
@@ -37,8 +54,12 @@ const introductions = {
   },
 };
 
-function AccessTabs({ idPrefix, view, onViewChange }) {
-  return h('div', { className: 'advanced-access-tabs', role: 'tablist', 'aria-label': '高阶功能预览' },
+export function isReportTierLocked(chapter, tier) {
+  return tier === 'advanced' ? Object.hasOwn(advancedIntroductions, chapter) : Object.hasOwn(basicIntroductions, chapter);
+}
+
+function AccessTabs({ idPrefix, tierLabel, view, onViewChange }) {
+  return h('div', { className: 'advanced-access-tabs', role: 'tablist', 'aria-label': `${tierLabel}功能预览` },
     tabs.map(([id, label], index) => h('button', {
       key: id, type: 'button', role: 'tab', id: `${idPrefix}-tab-${id}`, 'aria-controls': `${idPrefix}-${id}`,
       'aria-selected': view === id, tabIndex: view === id ? 0 : -1, onClick: () => onViewChange(id),
@@ -52,22 +73,25 @@ function AccessTabs({ idPrefix, view, onViewChange }) {
     }, label)));
 }
 
-export function AdvancedAccess({ chapter, view, onViewChange, upgradeURL, children }) {
-  const idPrefix = `advanced-access-${chapter}`;
+export function ReportAccess({ chapter, tier, view, onViewChange, upgradeURL, children }) {
+  const idPrefix = `report-access-${chapter}-${tier}`;
+  const basic = tier === 'basic';
+  const tierLabel = basic ? '基础' : '高阶';
   const example = view === 'example';
-  const { questions, answers } = introductions[chapter];
-  return h('div', { className: 'advanced-access', 'data-view': view },
-    h(AccessTabs, { idPrefix, view, onViewChange }),
+  const { questions, answers, tone } = (basic ? basicIntroductions : advancedIntroductions)[chapter];
+  return h('div', { className: 'advanced-access', 'data-view': view, 'data-lock-tone': tone },
+    h(AccessTabs, { idPrefix, tierLabel, view, onViewChange }),
     h('section', { id: `${idPrefix}-intro`, className: 'advanced-access-intro', role: 'tabpanel',
       'aria-labelledby': `${idPrefix}-tab-intro`, tabIndex: 0, hidden: example },
       h('div', { className: 'advanced-access-message' },
         h('span', { className: 'advanced-access-lock', 'aria-hidden': true }),
-        h('h2', null, '高阶功能未开通'),
+        h('h2', null, `${tierLabel}功能未开通`),
         h('div', { className: 'advanced-access-questions' }, questions.map(text => h('p', { key: text }, text))),
         h('div', { className: 'advanced-access-description' }, answers.map(text => h('p', { key: text }, text))),
         h('a', { className: 'advanced-access-cta', href: upgradeURL }, '去开通 Ultra版'))),
     h('section', { id: `${idPrefix}-example`, className: 'advanced-access-example', role: 'tabpanel',
       'aria-labelledby': `${idPrefix}-tab-example`, tabIndex: 0, hidden: !example },
+      example && basic && h('p', { className: 'report-access-example-note' }, '示例报告使用演示数据。'),
       example && children,
       example && h('footer', { className: 'advanced-access-dock' },
         h('a', { className: 'advanced-access-cta', href: upgradeURL }, '咨询开通 Ultra版'))));

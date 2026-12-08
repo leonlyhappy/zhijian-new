@@ -665,11 +665,6 @@
             }
         }
 
-        // 离线演示由 login-mock.js 决定 Lite / 服务版入口。
-        function redirectAfterLogin(res) {
-            window.location.href = 'lite-dashboard.html';
-        }
-
         loginForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             hideError();
@@ -710,6 +705,6 @@
             });
         })();
     </script>
-    <script src="login-mock.js?v=20261207-workspace-4"></script>
+    <script src="login-mock.js?v=20261208-report-entry"></script>
 </body>
 </html>

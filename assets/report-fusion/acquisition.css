@@ -45,15 +45,21 @@
 }
 .acquisition-channel-rate { color: var(--clear-muted); font-size: 11px; }
 
-.acquisition-platform-link {
-  position: relative;
+.acquisition-platform-name {
   display: inline-flex;
   align-items: center;
-  padding-inline-start: 25px;
-  border-radius: 5px;
-  cursor: pointer;
+  gap: 7px;
+  white-space: nowrap;
+  vertical-align: middle;
 }
-.acquisition-platform-link img { position: absolute; inset-inline-start: 0; border-radius: 4px; object-fit: contain; }
+.acquisition-platform-icon { flex: none; width: 18px; height: 18px; border-radius: 4px; object-fit: contain; }
+.acquisition-platform-unknown {
+  display: grid;
+  place-items: center;
+  color: var(--clear-muted);
+  background: var(--clear-hover);
+}
+.acquisition-platform-link { border-radius: 5px; cursor: pointer; }
 .acquisition-platform-link:is(:hover, :focus-visible, [aria-pressed="true"]) {
   color: var(--clear-accent);
   text-decoration: underline;

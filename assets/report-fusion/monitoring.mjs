@@ -408,7 +408,7 @@ export function CompetitorMonitor({ report, onManage }) {
       h('header', { className: 'monitor-panel-head' }, h('div', null, h('h3', { 'data-report-module-icon': 'chart' }, '竞品对比趋势'),
         h('p', { className: 'monitor-note' }, metric === 'score' ? '演示得分按提及率、首位率、正面率加权。' : competitorMetrics.find(row => row[0] === metric)[1])),
         h('div', { className: 'monitor-tools' }, picker(),
-          h('button', { type: 'button', className: 'fusion-button', onClick: onManage }, '管理诊断竞品'))),
+          onManage && h('button', { type: 'button', className: 'fusion-button', onClick: onManage }, '管理诊断竞品'))),
       h(Chart, { rows: chart, series, format, domain: metric === 'score' ? [0, 100] : metric === 'averageRank' ? [1, 'auto'] : [0, 1],
         reversed: metric === 'averageRank', height: 275 })),
     h(MonitorTable, { title: '竞品指标逐项对比', columns, rows: items.filter(row => !hidden.includes(row.name)), action: picker() }));

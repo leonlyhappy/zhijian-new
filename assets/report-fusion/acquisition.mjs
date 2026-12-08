@@ -1,11 +1,11 @@
 import {
-  React, ReportDropdown, ReportNumber, ReportPagination,
+  React, HelpIcon, ReportDropdown, ReportNumber, ReportPagination,
   ResponsiveChart, ReportComposedChart, ChartBar, ChartGrid, ChartTooltip, ChartXAxis, ChartYAxis, WeeklyMetricHelp,
 } from './release.mjs?v=20261207-source-tables';
 import { AnalysisDialog, AnalysisMetrics, Panel, Table, countText, percentText, rate } from './report-controls.mjs?v=20261207-source-tables';
 import { ChartLegend, MetricComparison, Sparkline } from './mention-overview.mjs?v=20261207-mention-trend-4';
 import { acquisitionChannels, acquisitionPeriods, acquisitionReport, acquisitionWindow } from './acquisition-data.mjs?v=20261208-chart-palette';
-import { weeklyPlatformIcon } from './platform-icons.mjs';
+import { weeklyPlatformIcon } from './platform-icons.mjs?v=20261208-acquisition-icons';
 
 const { createElement: h, useMemo, useState } = React;
 const channelNames = Object.fromEntries(acquisitionChannels.map(item => [item.id, item.name]));
@@ -73,18 +73,22 @@ function ChannelContribution({ channels, selected, onSelect }) {
       h('span', { className: 'acquisition-channel-rate' }, '有效率 ', percentText(item.rate))))));
 }
 
+function AcquisitionPlatform({ name }) {
+  const icon = weeklyPlatformIcon(name);
+  return h('span', { className: 'acquisition-platform-name' },
+    icon ? h('img', { className: 'acquisition-platform-icon', alt: '', src: icon, width: 18, height: 18 })
+      : h('span', { className: 'acquisition-platform-icon acquisition-platform-unknown', 'aria-hidden': true }, h(HelpIcon, { size: 13 })),
+    name);
+}
+
 function PlatformTable({ platforms, selected, onSelect }) {
   const active = platforms.find(item => item.id === selected);
   return h(Panel, { title: '平台表现', headingId: 'acquisition-platform-title' },
     h(Table, { columns: ['平台', '渠道', '新增线索', '有效线索', '有效率'], empty: '当前线索暂无可识别平台',
-      rows: platforms.map(item => {
-        const icon = weeklyPlatformIcon(item.name);
-        return { key: item.id, cells: [h('button', { type: 'button', className: 'acquisition-platform-link',
-          'aria-pressed': selected === item.id, onClick: () => onSelect(item) },
-        icon && h('img', { alt: '', src: icon, width: 18, height: 18 }), item.name),
+      rows: platforms.map(item => ({ key: item.id, cells: [h('button', { type: 'button', className: 'acquisition-platform-link',
+        'aria-pressed': selected === item.id, onClick: () => onSelect(item) }, h(AcquisitionPlatform, { name: item.name })),
         h('span', { className: 'acquisition-channel-label', 'data-channel': item.channel }, channelNames[item.channel]),
-        countText(item.total), countText(item.valid), percentText(item.rate)] };
-      }) }),
+        countText(item.total), countText(item.valid), percentText(item.rate)] })) }),
     active && h('div', { className: 'acquisition-process', role: 'group', 'aria-label': `${active.name}过程指标` },
       h(AnalysisMetrics, { items: active.metrics.map(([label, value]) => ({ label, value: countText(value) })) })));
 }
@@ -97,7 +101,7 @@ function LeadTable({ leads }) {
   return h(Panel, { title: '线索明细', headingId: 'acquisition-lead-title',
     action: h('span', { className: 'decision-summary-period' }, `共 ${countText(leads.length)} 条`) },
     h(Table, { columns: ['来源平台', '留资入口', '产生时间', '跟进状态', '操作'],
-      rows: visible.map(lead => ({ key: lead.id, cells: [lead.platformName, lead.entrance, `${lead.day} ${lead.time}`,
+      rows: visible.map(lead => ({ key: lead.id, cells: [h(AcquisitionPlatform, { name: lead.platformName }), lead.entrance, `${lead.day} ${lead.time}`,
         h('span', { className: 'acquisition-lead-status', 'data-status': lead.status }, lead.status),
         h('button', { type: 'button', className: 'analysis-text-button',
           'aria-label': `查看${lead.platformName}线索，${lead.day} ${lead.time}`, onClick: () => setDetail(lead) }, '查看详情')] })) }),
@@ -105,7 +109,7 @@ function LeadTable({ leads }) {
       onPage: setPage, onPageSize: value => { setSize(value); setPage(1); } }),
     detail && h(AnalysisDialog, { title: '线索详情', onClose: () => setDetail(null) },
       h('dl', { className: 'acquisition-detail' }, [
-        ['来源平台', detail.platformName], ['渠道', channelNames[detail.channel]], ['留资入口', detail.entrance],
+        ['来源平台', h(AcquisitionPlatform, { name: detail.platformName })], ['渠道', channelNames[detail.channel]], ['留资入口', detail.entrance],
         ['产生时间', `${detail.day} ${detail.time}`], ['跟进状态', detail.status], ['关联内容 / 问题', detail.content || '暂无记录'],
       ].map(([label, value]) => h('div', { key: label }, h('dt', null, label), h('dd', null, value))))));
 }

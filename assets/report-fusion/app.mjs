@@ -4,7 +4,8 @@ import {
 } from './release.mjs?v=20261207-source-tables';
 import { demoArticle, geoDemoProfile } from './mock.mjs?v=20261207-advanced-access';
 import { enterpriseArticle } from './enterprise.mjs?v=20261207-2';
-import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261208-overview-nav';
+import { isReportTierLocked } from './advanced-access.mjs?v=20261208-basic-lock';
+import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261208-basic-lock';
 
 const { createElement: h, useEffect, useState } = React;
 const roles = [['lite', '基础版'], ['enterprise', 'Ultra版']];
@@ -27,7 +28,7 @@ function reportRoute(search, hash) {
   const chapter = hash.slice(1);
   const [chapterId, chapterTitle] = getReportChapter(daily ? 'mention' : chapter);
   const chapterTab = !daily && chapterId !== 'overview' && query.get(chapterTabParam(chapterId)) === 'advanced' ? 'advanced' : 'basic';
-  const lockedAdvanced = !enterprise && chapterTab === 'advanced';
+  const locked = !enterprise && !daily && isReportTierLocked(chapterId, chapterTab);
   const preview = query.get(chapterPreviewParam(chapterId));
   return {
     audience: enterprise ? 'enterprise' : 'lite',
@@ -36,7 +37,7 @@ function reportRoute(search, hash) {
     chapterId,
     chapterTitle,
     chapterTab,
-    advancedAccessView: lockedAdvanced ? (preview === 'example' ? 'example' : 'intro') : null,
+    accessView: locked ? (preview === 'example' ? 'example' : 'intro') : null,
   };
 }
 
@@ -94,15 +95,15 @@ function useReportRoute() {
     else url.searchParams.delete(param);
     openRoute(url);
   };
-  const switchAdvancedAccessView = view => {
-    if (!route.advancedAccessView || view === route.advancedAccessView) return;
+  const switchAccessView = view => {
+    if (!route.accessView || view === route.accessView) return;
     const url = new URL(location.href);
     const param = chapterPreviewParam(route.chapterId);
     if (view === 'example') url.searchParams.set(param, view);
     else url.searchParams.delete(param);
     openRoute(url);
   };
-  return [route, navigate, switchAudience, switchChapterTab, switchAdvancedAccessView];
+  return [route, navigate, switchAudience, switchChapterTab, switchAccessView];
 }
 
 function salesOrderURL(audience, version) {
@@ -195,7 +196,7 @@ function CompanyDemo({ focus, onClose }) {
 }
 
 function App() {
-  const [route, navigate, switchAudience, switchChapterTab, switchAdvancedAccessView] = useReportRoute();
+  const [route, navigate, switchAudience, switchChapterTab, switchAccessView] = useReportRoute();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const query = new URLSearchParams(location.search);
   const article = demoArticle(query.get('mock_article')) || enterpriseArticle(query.get('enterprise_article'));
@@ -223,8 +224,8 @@ function App() {
           ? h(CompanyDemo, { focus, onClose: () => navigate(audience, report) })
           : h(UnifiedReport, {
             enterprise, chapter: chapterId, showDaily: report === 'daily', chapterTab,
-            advancedAccessView: route.advancedAccessView, onAdvancedAccessView: switchAdvancedAccessView,
-            advancedUpgradeURL: route.advancedAccessView ? salesOrderURL(audience, 'ultra') : undefined,
+            accessView: route.accessView, onAccessView: switchAccessView,
+            upgradeURL: route.accessView ? salesOrderURL(audience, 'ultra') : undefined,
             sidebarCollapsed, onToggleSidebar: () => setSidebarCollapsed(collapsed => !collapsed),
             onChapter: (id, tier) => navigate(audience, 'unified', id, tier),
             onDaily: () => navigate(audience, 'daily', 'mention'),

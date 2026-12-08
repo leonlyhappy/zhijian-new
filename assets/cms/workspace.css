@@ -31,13 +31,18 @@ html:has(body.workspace-theme) {
   background: var(--workspace-accent);
 }
 
-.workspace-header { width: min(100%, 100vw); }
+.workspace-header { width: 100%; }
+.workspace-product-title { color: var(--workspace-heading); font-size: 16px; font-weight: 700; white-space: nowrap; }
+[data-product='agent'] .workspace-header { height: var(--workspace-nav-height); }
+[data-product='agent'] .workspace-header nav { display: none; }
+[data-product='agent'] .workspace-header nav + div { margin-inline-start: auto; }
 
 @media (max-width: 1024px) {
   .workspace-header,
   .workspace-theme .workspace-header {
     height: calc(var(--workspace-nav-height) + 42px);
   }
+  [data-product='agent'] .workspace-header { height: var(--workspace-nav-height); }
 
   .workspace-header > div {
     display: grid;
@@ -45,6 +50,7 @@ html:has(body.workspace-theme) {
     gap: 0 8px;
     padding-inline: 12px;
   }
+  [data-product='agent'] .workspace-header > div { grid-template-rows: 100%; }
 
   .workspace-header > div > button:first-child { grid-area: 1 / 1; }
   .workspace-header > div > nav {
@@ -62,6 +68,15 @@ html:has(body.workspace-theme) {
   .workspace-header > div > nav + div { gap: 2px; }
   .workspace-header > div > nav + div > :is(a, button) { padding-inline: 5px; }
   .workspace-header > div > nav + div > div > button { gap: 4px; padding-inline-end: 4px; }
+}
+
+@media (max-width: 390px) {
+  .product-workspace .workspace-header > div { padding-inline: 8px; }
+  .product-workspace .workspace-header > div > button:first-child img { height: 18px; }
+}
+
+@media (max-width: 365px) {
+  .product-workspace .workspace-header > div > button:first-child { display: none; }
 }
 
 .workspace-theme .workspace-tabs {
@@ -88,6 +103,56 @@ html:has(body.workspace-theme) {
 
 .workspace-theme main button[class*='bg-[linear-gradient(60deg,#19FBED_0%,#0088FF_100%)]'] {
   background: var(--workspace-primary);
+}
+
+.workspace-theme .workspace-home {
+  --workspace-home-wash:
+    linear-gradient(180deg, transparent 25vw, var(--workspace-page) 39vw),
+    linear-gradient(90deg, var(--workspace-page) 12%,
+      color-mix(in srgb, var(--workspace-page) 45%, transparent) 66%, var(--workspace-page));
+}
+
+.workspace-theme .workspace-home h1 { background: none; color: var(--workspace-accent); }
+.workspace-theme .workspace-home .w-fit > .inline-flex {
+  background: var(--workspace-accent-tint);
+  color: var(--workspace-accent);
+}
+
+.workspace-theme [data-workspace-feature] {
+  --feature-ink: var(--workspace-accent);
+  --feature-tint: var(--workspace-accent-tint);
+  background: linear-gradient(135deg, var(--feature-tint), var(--workspace-card) 66%);
+  border-color: var(--workspace-border);
+  box-shadow: inset 0 0 0 1px var(--workspace-border), var(--workspace-shadow);
+}
+
+.workspace-theme [data-workspace-feature='ai-words'] {
+  --feature-ink: var(--workspace-purple);
+  --feature-tint: var(--workspace-purple-tint);
+}
+
+.workspace-theme [data-workspace-feature='ai-create'] {
+  --feature-ink: var(--workspace-orange);
+  --feature-tint: var(--workspace-orange-tint);
+}
+
+.workspace-theme [data-workspace-feature] > .pointer-events-none {
+  opacity: .24;
+  mask-image: linear-gradient(90deg, transparent 24%, black 74%), linear-gradient(black, transparent 78%);
+  mask-composite: intersect;
+}
+
+.workspace-theme [data-workspace-feature] h3 { color: var(--workspace-heading); }
+.workspace-theme [data-workspace-feature] p { color: var(--workspace-text); }
+.workspace-theme [data-workspace-feature] .rounded-full { color: var(--feature-ink); background: var(--feature-tint); }
+
+@media (max-width: 760px) {
+  .workspace-theme .workspace-home .w-fit { max-width: 100%; }
+  .workspace-theme .workspace-home :is(h1, .w-fit > p) { white-space: normal; }
+  .workspace-theme .workspace-home h1 { font-size: clamp(30px, 8vw, 56px); line-height: 1.25; }
+  .workspace-theme .workspace-home .w-fit > p { font-size: clamp(17px, 5vw, 32px); }
+  .workspace-theme .workspace-home div:has(> [data-workspace-feature]) { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .workspace-theme .workspace-home [data-workspace-feature] { width: 100%; }
 }
 
 .dark .workspace-theme :is(button[style*='--workspace-action'], button[class*='bg-[linear-gradient(60deg,#19FBED_0%,#0088FF_100%)]']) {

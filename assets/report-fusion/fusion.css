@@ -71,14 +71,15 @@ body.fusion-page { min-width: 0; }
   white-space: nowrap;
 }
 .fusion-primary-nav a { display: flex; align-items: center; text-decoration: none; }
-.fusion-primary-nav button[aria-current] { color: var(--fusion-accent); cursor: pointer; }
-.fusion-primary-nav button[aria-current] span {
+.fusion-primary-nav button { cursor: pointer; }
+.fusion-primary-nav :is(a, button):is(:hover, [aria-current]) { color: var(--fusion-accent); }
+.fusion-primary-nav :is(a, button) > span {
   position: relative;
   display: flex;
   height: 100%;
   align-items: center;
 }
-.fusion-primary-nav button[aria-current] span::after {
+.fusion-primary-nav :is(a, button)[aria-current] > span::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
@@ -342,7 +343,7 @@ body.fusion-page { min-width: 0; }
 .unified-sidebar {
   position: fixed;
   z-index: 30;
-  inset: var(--topbar-height) auto 0 0;
+  inset: var(--topbar-height) auto 0 var(--product-rail-width, 0px);
   width: var(--sidebar-width);
   background: var(--fusion-rail);
   border-inline-end: 1px solid var(--clear-rule, var(--fusion-line));
@@ -588,9 +589,13 @@ body.fusion-page { min-width: 0; }
   .fusion-logo img { width: 94px; height: 20px; }
   .fusion-primary-nav :is(a, button) { padding-inline: 5px; }
   .fusion-top-tool, .fusion-top-appearance, .fusion-top-account { padding-inline: 5px; }
+  .fusion-top-account > svg { display: none; }
   .fusion-heading { gap: 7px; }
   .fusion-preview-actions { gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
   .fusion-preview-actions .fusion-field { padding-inline: 6px; font-size: 12px; }
+}
+@media (max-width: 365px) {
+  .product-workspace .fusion-logo { display: none; }
 }
 .monitor-scope, .monitor-tools, .monitor-dates {
   display: flex;

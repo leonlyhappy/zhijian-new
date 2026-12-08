@@ -1,22 +1,15 @@
 import {
-  React, ReactDOM, ThemeProvider, UIProvider, useTheme,
-  HelpIcon, FeedbackIcon, ChevronDownIcon, MoonIcon, ShareReport, ThemeToggle, ReportDropdown,
+  React, ReactDOM, ThemeProvider, UIProvider, ShareReport, ThemeToggle, ReportDropdown,
 } from './release.mjs?v=20261208-report-home';
-import { demoArticle, geoDemoProfile } from './mock.mjs?v=20261207-advanced-access';
+import { demoArticle } from './mock.mjs?v=20261207-advanced-access';
 import { enterpriseArticle } from './enterprise.mjs?v=20261207-2';
 import { isReportTierLocked } from './advanced-access.mjs?v=20261208-report-home';
 import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261208-report-home';
+import { WorkspaceHeader } from './workspace-header.mjs';
 
 const { createElement: h, useEffect, useState } = React;
 const roles = [['lite', '基础版'], ['enterprise', 'Ultra版']];
 const uiVersion = new URL(import.meta.url).searchParams.get('v');
-const primaryTabs = [
-  ['首页', 'report', 'analysis'],
-  ['知识库', 'company', 'company'],
-  ['GEO', 'articles', 'articles'],
-  ['AI官网', 'official', 'https://www.360zhiwang.com/'],
-  ['Agent', 'agent', 'jikeAgent'],
-];
 const defaultAudience = location.pathname.endsWith('/lite-report.html') ? 'lite' : 'enterprise';
 const chapterTabParam = chapter => `${chapter}_tab`;
 const chapterPreviewParam = chapter => `${chapter}_preview`;
@@ -114,48 +107,20 @@ function salesOrderURL(audience, version) {
   return url.href;
 }
 
-function workspaceHref(prefix, page, tab, hash = '') {
+function workspaceHref(prefix, page, tab) {
   const query = new URLSearchParams({ tab });
   if (uiVersion) query.set('ui', uiVersion);
-  return `./${prefix}-${page}.html?${query}${hash}`;
+  return `./${prefix}-${page}.html?${query}`;
 }
 
 function Header({ audience, onReport }) {
-  const { isDark, toggleTheme } = useTheme();
   const prefix = defaultAudience === 'lite' ? 'lite' : 'service';
-  const company = geoDemoProfile.corp_name;
-  const homePrefix = audience === 'lite' ? 'lite' : 'service';
-  const home = workspaceHref(homePrefix, 'report', 'analysis', '#overview');
-  return h('header', { className: 'fusion-topbar' },
-    h('div', { className: 'fusion-topbar-inner' },
-      h('a', { className: 'fusion-logo', href: home, 'aria-label': '返回首页' },
-        h('img', { src: `./assets/logo-${isDark ? 'dark' : 'light'}.png`, alt: '360智见' })),
-      h('nav', { className: 'fusion-primary-nav', 'aria-label': '一级导航' },
-        primaryTabs.map(([label, page, destination]) => h('a', {
-          key: page,
-          ...(page === 'official'
-            ? { href: destination, target: '_blank', rel: 'noopener noreferrer' }
-            : { href: page === 'report' ? home : workspaceHref(prefix, page, destination) }),
-        }, label)),
-        h('button', { type: 'button', 'aria-current': 'page', onClick: onReport }, h('span', null, '数据报告'))),
-      h('div', { className: 'fusion-top-tools' },
-        h('a', {
-          className: 'fusion-top-tool fusion-sales-link',
-          href: salesOrderURL(audience),
-          onClick: event => { event.currentTarget.href = salesOrderURL(audience); },
-        }, '销售系统'),
-        h('span', { className: 'fusion-top-tool' },
-          h(HelpIcon, { size: 16, 'aria-hidden': true }), h('span', null, '帮助中心')),
-        h('span', { className: 'fusion-top-tool' },
-          h(FeedbackIcon, { size: 16, 'aria-hidden': true }), h('span', null, '反馈')),
-        h('button', { type: 'button', className: 'fusion-top-appearance', onClick: toggleTheme,
-          'aria-label': isDark ? '切换浅色主题' : '切换深色主题' },
-        h(MoonIcon, { size: 18, 'aria-hidden': true })),
-        h('span', { className: 'fusion-top-account' },
-          h('span', { className: 'fusion-avatar', 'aria-hidden': true }, company[0]),
-          h('span', { className: 'fusion-top-company' }, company),
-          h(ChevronDownIcon, { size: 12, 'aria-hidden': true }))),
-    ));
+  const home = workspaceHref(prefix, 'report', 'analysis') + '#overview';
+  return h(WorkspaceHeader, { home, navLabel: 'GEO 导航', salesURL: () => salesOrderURL(audience) },
+    h('a', { href: home }, '首页'),
+    h('button', { type: 'button', 'aria-current': 'page', onClick: onReport }, h('span', null, 'GEO增长看板')),
+    h('a', { href: workspaceHref(prefix, 'company', 'company') }, '知识库'),
+    h('a', { href: workspaceHref(prefix, 'keywords', 'keywords') }, '工作台'));
 }
 
 const chapterTabs = [['basic', '基础'], ['advanced', '高阶']];

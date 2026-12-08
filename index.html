@@ -9,8 +9,8 @@
     try {
       session = JSON.parse(localStorage.getItem('geo_html_session') || 'null');
     } catch {}
-    const report = session?.mode === 'service' ? 'service-report.html' : 'lite-report.html';
-    location.replace(session ? report + '?tab=analysis#overview' : 'login.html');
+    const home = session?.mode === 'service' ? 'service-report.html' : 'lite-report.html';
+    location.replace(session ? home + '?tab=analysis#overview' : 'login.html');
   </script>
 </head>
 <body data-page="index"></body>

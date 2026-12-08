@@ -4,7 +4,7 @@ import {
 } from './release.mjs?v=20261207-source-tables';
 import { demoArticle, geoDemoProfile } from './mock.mjs?v=20261207-advanced-access';
 import { enterpriseArticle } from './enterprise.mjs?v=20261207-2';
-import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261207-growth-overview-label-help-2';
+import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261208-shared-basic';
 
 const { createElement: h, useEffect, useState } = React;
 const roles = [['lite', '基础版'], ['enterprise', 'Ultra版']];
@@ -23,7 +23,7 @@ const chapterPreviewParam = chapter => `${chapter}_preview`;
 function reportRoute(search, hash) {
   const query = new URLSearchParams(search);
   const enterprise = (query.get('view') || defaultAudience) !== 'lite';
-  const daily = enterprise && (query.get('view') === 'daily-report' || query.get('report') === 'daily');
+  const daily = query.get('view') === 'daily-report' || query.get('report') === 'daily';
   const chapter = hash.slice(1);
   const [chapterId, chapterTitle] = getReportChapter(daily ? 'mention' : chapter);
   const chapterTab = !daily && chapterId !== 'overview' && query.get(chapterTabParam(chapterId)) === 'advanced' ? 'advanced' : 'basic';

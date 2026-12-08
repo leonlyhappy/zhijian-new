@@ -1,12 +1,11 @@
 import {
-  React, StandardReport, ServiceReport, ServiceDaily, useStandardStats,
+  React, StandardReport, ServiceReport, ServiceDaily,
   TargetIcon, TrendingUpIcon, ActivityIcon, SwordsIcon, NetworkIcon, FileTextIcon,
   ClipboardCheckIcon, GlobeIcon, ChevronDownIcon,
-  InclusionTrend, ExpandedWords, PublishedMedia, InclusionDetails, AnswerSnapshots, PublishedArticles,
-  DiagnosticPlatforms, SourcePreferences, CompetitorSettings, ReportMotionScope,
+  CompetitorSettings, ReportMotionScope,
 } from './release.mjs?v=20261207-source-tables';
 import { demoDiagnosis, geoDemoProfile } from './mock.mjs?v=20261207-advanced-access';
-import { Panel, Pills, Select, Table } from './report-controls.mjs?v=20261207-source-tables';
+import { Select } from './report-controls.mjs?v=20261207-source-tables';
 import { weeklyReportResponse } from './enterprise.mjs?v=20261207-2';
 import { SentimentMonitor, CompetitorMonitor } from './monitoring.mjs?v=20261207-source-tables';
 import { CompetitorOvertakeReport } from './competitor-overtake.mjs?v=20261207-mention-trend-4';
@@ -22,83 +21,14 @@ import { AcquisitionReport } from './acquisition.mjs?v=20261207-mention-trend-4'
 import { ContentExposureReport } from './content-exposure.mjs?v=20261207-mention-trend-4';
 import { OwnedSourceReport } from './owned-source.mjs?v=20261207-mention-trend-4';
 import { CorpusCoverageReport } from './corpus-coverage.mjs?v=20261207-mention-trend-4';
-import { GrowthOverview } from './growth-overview.mjs?v=20261207-7';
+import { GrowthOverview } from './growth-overview.mjs?v=20261208-shared-basic';
 
-const { createElement: h, Fragment, useEffect, useState } = React;
+const { createElement: h, useEffect, useState } = React;
 const corpId = geoDemoProfile.corp_id;
 const weeklyMeta = weeklyReportResponse('/weekly-report/meta', {});
-const ranges = [['history', '历史累积'], ['7d', '上周'], ['30d', '近30天']];
-const periodText = period => period ? `${period.start_date} 至 ${period.end_date}` : '';
-const previousDays = (date, days) => new Date(Date.parse(date) - days * 86400000).toISOString().slice(0, 10);
-const weekText = end => periodText({ start_date: previousDays(end, 6), end_date: end });
-const pct = amount => amount == null ? '—' : `${(amount * 100).toFixed(1)}%`;
-const number = amount => new Intl.NumberFormat('zh-CN').format(amount);
-
-function Section({ id, note, action, children }) {
+function Section({ id, children }) {
   return h('section', { id, className: 'unified-section' },
-    (note || action) && h('div', { className: 'unified-chapter-meta' }, note && h('p', null, note), action),
     h('div', { className: 'unified-stack lite-weekly-view' }, children));
-}
-
-function Reveal({ title, note, children }) {
-  const [opened, setOpened] = useState(false);
-  return h('details', { className: 'unified-disclosure', onToggle: event => setOpened(event.currentTarget.open) },
-    h('summary', null, h('span', null, title), note && h('small', null, note)),
-    opened && h('div', { className: 'unified-stack unified-disclosure-body' }, children));
-}
-
-function SourceChapter({ diagnostic }) {
-  const [scope, setScope] = useState(null);
-  const [mode, setMode] = useState('host');
-  const hosts = scope?.source_hosts ?? diagnostic.source_hosts;
-  const articles = scope?.source_articles ?? diagnostic.source_articles;
-  const total = scope?.total_quote_count ?? diagnostic.visibility.source_total_quote_count;
-  const byMedia = new Map();
-  let accounted = 0;
-  for (const row of hosts) {
-    const type = row.media_type || '未分类';
-    byMedia.set(type, (byMedia.get(type) || 0) + row.quote_count);
-    accounted += row.quote_count;
-  }
-  if (total > accounted) byMedia.set('其他站点', total - accounted);
-  const mediaMix = [...byMedia].sort((a, b) => b[1] - a[1]);
-  return h(Fragment, null,
-    h(SourcePreferences, { hosts: diagnostic.source_hosts, articles: diagnostic.source_articles,
-      totalQuoteCount: diagnostic.visibility.source_total_quote_count, scopes: diagnostic.source_scopes,
-      onScopeChange: setScope, showRankings: false }),
-    h(Panel, { title: 'Top 10 信源站点排行', headingId: 'source-site-ranking' },
-      h(Table, { columns: ['排名', '信源站点', '行业', '引用次数', '引用占比'], empty: '暂无信源平台引用数据',
-        rows: hosts.slice(0, 10).map((row, index) => ({ key: row.host, cells: [
-          row.rank || index + 1, row.platform_name || row.host, row.industries?.join('、') || '—',
-          number(row.quote_count), pct(total ? row.quote_count / total : 0),
-        ] })) })),
-    h(Panel, { title: 'Top 10 信源文章引用排行', headingId: 'source-article-ranking' },
-      h(Table, { columns: ['排名', '信源文章', '信源站点', '关联诊断场景', '行业信息', '引用平台', '引用次数'],
-        empty: '暂无信源文章引用数据', rows: articles.slice(0, 10).map((row, index) => ({
-          key: `${row.host}-${row.url || row.title}-${index}`, cells: [
-            row.rank || index + 1,
-            row.url ? h('a', { href: row.url, target: '_blank', rel: 'noopener noreferrer' }, row.title || row.platform_name)
-              : row.title || row.platform_name || '—',
-            row.platform_name || row.host, row.core_keywords?.filter(Boolean).join('、') || '—',
-            row.industries?.join('、') || '—', row.citation_platforms?.join('、') || '—', number(row.quote_count),
-          ],
-        })) })),
-    h(Panel, { title: '引用媒体分类构成', titleIcon: 'chart', note: '按当前平台与行业范围的引用次数计算。未列入高频站点的引用汇总到其他站点。' },
-      h('div', { className: 'unified-media-mix' }, mediaMix.map(([name, count]) =>
-        h('div', { key: name, className: 'unified-media-row' },
-          h('span', null, name), h('div', { className: 'unified-media-track' }, h('i', { style: { width: pct(count / total) } })),
-          h('b', null, pct(count / total)), h('small', null, number(count) + ' 次'))))),
-    h(Panel, { title: '引用信源明细', note: '站点占比按该筛选范围的全部引用次数计算。文章视图展示高频文章样本。',
-      action: h(Pills, { label: '引用信源统计对象', options: [['host', '按站点'], ['article', '按文章']], value: mode, onChange: setMode }) },
-      mode === 'host'
-        ? h(Table, { columns: ['信源站点', '媒体类型', '行业', '引用次数', '引用占比'],
-          rows: hosts.map(row => ({ key: row.host, cells: [row.platform_name, row.media_type, row.industries.join('、'),
-            number(row.quote_count), total ? pct(row.quote_count / total) : '—'] })) })
-        : h(Table, { columns: ['文章', '站点', '引用平台', '引用次数', '关联问题'],
-          rows: articles.map(row => ({ key: row.url, cells: [
-            h('a', { href: row.url, target: '_blank', rel: 'noopener' }, row.title),
-            row.platform_name, row.citation_platforms.join('、'), number(row.quote_count), row.core_keywords.join('、'),
-          ] })) })));
 }
 
 function ChapterNav({ chapters, active, onChapter, collapsed, onToggle }) {
@@ -171,32 +101,15 @@ export function UnifiedReport({ enterprise, chapter: active, onChapter, showDail
         advancedContent && h(ReportMotionScope, { active: showAdvanced }, advancedContent)),
       isActive && showDaily && h(ReportMotionScope, { active: true }, h(ServiceDaily, { onBack: onBackDaily })));
   };
-  const stats = useStandardStats(corpId, true);
   const [report, setReport] = useState(demoDiagnosis);
   const [manage, setManage] = useState(false);
   const [query, setQuery] = useState({ period_end: weeklyMeta.periods[0], platform: '', core_keyword_id: 0 });
   const change = (field, value) => setQuery(current => ({ ...current, [field]: value }));
-  const diagnostic = report.diagnostics;
-  const diagnosticPeriod = weekText(report.cutoff_date);
-  const service = (sections, mentionOverview, sourceOverviewOnly = false) => h(ServiceReport, {
+  const service = (sections, mentionOverview) => h(ServiceReport, {
     sections, stacked: Boolean(mentionOverview), mentionOverview, hideChapterTitle: true,
-    scope: query, onChangeScope: change, onOpenDaily: onDaily, sourceOverviewOnly,
+    scope: query, onChangeScope: change, onOpenDaily: onDaily,
   });
-  const meta = stats.meta.data;
-  const analysis = stats.analysis.data;
-  const sentimentKeywords = enterprise ? weeklyMeta.core_keywords.map(word => word.name)
-    : (meta?.targets ?? []).map(word => word.target_keyword);
-  const range = suffix => h(Select, { label: suffix, value: stats.range, options: ranges, onChange: stats.changeRange });
-  const basicMention = enterprise ? service(mentionSections, MentionOverview)
-    : h(Section, { action: range('收录与词条统计范围'), note: '按平台和问题查看品牌出现的频次、推荐位置与回答证据。' },
-      h(InclusionTrend, { resource: stats.analysis, range: stats.range }),
-      h(DiagnosticPlatforms, { platforms: report.platforms, performance: diagnostic.platform_performance }),
-      h(Reveal, { title: '展开词条收录和回答快照', note: '目标词拓展榜 · 平台和终端筛选 · 回答证据' },
-        analysis && h(ExpandedWords, { targets: analysis.top_targets, period: analysis.period }),
-        meta && h(Fragment, null,
-          h(InclusionDetails, { resource: stats.entryResource, meta, filters: stats.entries, onChange: stats.setEntries }),
-          h(AnswerSnapshots, { core: meta.snapshots.core, expansion: meta.snapshots.expansion,
-            timeText: periodText({ start_date: meta.statistics_start_date, end_date: meta.statistics_end_date }) }))));
+  const sentimentKeywords = weeklyMeta.core_keywords.map(word => word.name);
   return h('div', { className: 'unified-layout' },
     h(ChapterNav, { chapters, active, onChapter, collapsed: sidebarCollapsed, onToggle: onToggleSidebar }),
     h('main', { className: 'unified-report', 'aria-labelledby': 'report-chapter-heading' },
@@ -204,7 +117,7 @@ export function UnifiedReport({ enterprise, chapter: active, onChapter, showDail
       panel('journey', h('section', { id: 'journey', className: 'unified-journey' },
         h(StandardReport, { corpId, embedded: true, allowMediaEntry: true })),
       h(AcquisitionReport, { active: active === 'journey' && chapterTab === 'advanced' && !showDaily })),
-      panel('mention', basicMention, h(DecisionChain, { example: !enterprise })),
+      panel('mention', service(mentionSections, MentionOverview), h(DecisionChain, { example: !enterprise })),
       panel('sentiment',
         h(Section, { id: 'sentiment' }, h(SentimentMonitor, { report, keywords: sentimentKeywords })),
         h(ContentExposureReport)),
@@ -213,16 +126,9 @@ export function UnifiedReport({ enterprise, chapter: active, onChapter, showDail
         h(Section, { id: 'competitors' }, h(CompetitorMonitor, { report, onManage: () => setManage(true) })),
         h(CompetitorOvertakeReport, { diagnostic: enterprise ? report : exampleDiagnosis, onManage: () => setManage(true) })),
       panel('sources', h('section', { id: 'sources', className: 'unified-section' },
-        service(sourceSections, undefined, !enterprise),
-        !enterprise && h(Section, { note: `诊断周 ${diagnosticPeriod} · 查看 AI 偏好的来源、文章与行业分布` },
-          h(SourceChapter, { diagnostic }))),
+        service(sourceSections)),
       h(OwnedSourceReport)),
-      panel('creation', enterprise
-        ? h('section', { id: 'creation' }, service(contentSections))
-        : h(Section, { id: 'creation', note: '按媒体、内容类型和关联词追溯发布结果。' },
-          h(PublishedMedia, { media: stats.media }),
-          h(PublishedArticles, { resource: stats.creationResource, filters: stats.creations, onChange: stats.setCreations,
-            mediaTypes: stats.creationResource.data?.media_types ?? [] })),
+      panel('creation', h('section', { id: 'creation' }, service(contentSections)),
       h(CorpusCoverageReport)),
       panel('website', h(WebsiteAnalysis), h(WebsiteGrowthReport, { example: !enterprise }))),
     h(CompetitorSettings, {

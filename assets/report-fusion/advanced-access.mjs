@@ -1,4 +1,4 @@
-import { React } from './release.mjs?v=20261207-source-tables';
+import { React } from './release.mjs?v=20261208-report-home';
 
 const { createElement: h } = React;
 const tabs = [['intro', '开通说明'], ['example', '示例报告']];

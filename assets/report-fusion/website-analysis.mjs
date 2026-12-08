@@ -1,5 +1,5 @@
-import { React } from './release.mjs?v=20261207-source-tables';
-import { AnalysisDialog, AnalysisMetrics, Panel, Select, Table, countText, percentText, rate } from './report-controls.mjs?v=20261207-source-tables';
+import { React } from './release.mjs?v=20261208-report-home';
+import { AnalysisDialog, AnalysisMetrics, Panel, Select, Table, countText, percentText, rate } from './report-controls.mjs?v=20261208-report-home';
 import { dateAt, measureWebsite, websiteDomain, websiteObservations, websitePages, websitePeriods,
   websitePlatforms, websiteQueries } from './analysis-data.mjs';
 

@@ -1,9 +1,9 @@
 import {
   React, HelpIcon, ReportDropdown, ReportNumber, ReportPagination,
   ResponsiveChart, ReportComposedChart, ChartBar, ChartGrid, ChartTooltip, ChartXAxis, ChartYAxis, WeeklyMetricHelp,
-} from './release.mjs?v=20261207-source-tables';
-import { AnalysisDialog, AnalysisMetrics, Panel, Table, countText, percentText, rate } from './report-controls.mjs?v=20261207-source-tables';
-import { ChartLegend, MetricComparison, Sparkline } from './mention-overview.mjs?v=20261207-mention-trend-4';
+} from './release.mjs?v=20261208-report-home';
+import { AnalysisDialog, AnalysisMetrics, Panel, Table, countText, percentText, rate } from './report-controls.mjs?v=20261208-report-home';
+import { ChartLegend, MetricComparison, Sparkline } from './mention-overview.mjs?v=20261208-report-home';
 import { acquisitionChannels, acquisitionPeriods, acquisitionReport, acquisitionWindow } from './acquisition-data.mjs?v=20261208-chart-palette';
 import { weeklyPlatformIcon } from './platform-icons.mjs?v=20261208-acquisition-icons';
 

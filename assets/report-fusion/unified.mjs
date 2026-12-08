@@ -3,25 +3,25 @@ import {
   TargetIcon, TrendingUpIcon, ActivityIcon, SwordsIcon, NetworkIcon, FileTextIcon,
   ClipboardCheckIcon, GlobeIcon, ChevronDownIcon,
   CompetitorSettings, ReportMotionScope,
-} from './release.mjs?v=20261207-source-tables';
+} from './release.mjs?v=20261208-report-home';
 import { demoDiagnosis, geoDemoProfile } from './mock.mjs?v=20261207-advanced-access';
-import { Select } from './report-controls.mjs?v=20261207-source-tables';
+import { Select } from './report-controls.mjs?v=20261208-report-home';
 import { weeklyReportResponse } from './enterprise.mjs?v=20261207-2';
-import { SentimentMonitor, CompetitorMonitor } from './monitoring.mjs?v=20261208-basic-lock';
-import { CompetitorOvertakeReport } from './competitor-overtake.mjs?v=20261207-mention-trend-4';
-import { ProductCardAnalysis } from './product-card-analysis.mjs?v=20261207-source-tables';
-import { ProductCommerceReport } from './product-commerce.mjs?v=20261208-commerce-funnel';
-import { WebsiteAnalysis } from './website-analysis.mjs?v=20261207-source-tables';
-import { WebsiteGrowthReport } from './website-growth.mjs?v=20261207-mention-trend-4';
-import { MentionOverview } from './mention-overview.mjs?v=20261207-mention-trend-4';
-import { DecisionChain } from './decision-chain.mjs?v=20261207-mention-trend-4';
-import { ReportAccess, isReportTierLocked } from './advanced-access.mjs?v=20261208-basic-lock';
+import { SentimentMonitor, CompetitorMonitor } from './monitoring.mjs?v=20261208-report-home';
+import { CompetitorOvertakeReport } from './competitor-overtake.mjs?v=20261208-report-home';
+import { ProductCardAnalysis } from './product-card-analysis.mjs?v=20261208-report-home';
+import { ProductCommerceReport } from './product-commerce.mjs?v=20261208-report-home';
+import { WebsiteAnalysis } from './website-analysis.mjs?v=20261208-report-home';
+import { WebsiteGrowthReport } from './website-growth.mjs?v=20261208-report-home';
+import { MentionOverview } from './mention-overview.mjs?v=20261208-report-home';
+import { DecisionChain } from './decision-chain.mjs?v=20261208-report-home';
+import { ReportAccess, isReportTierLocked } from './advanced-access.mjs?v=20261208-report-home';
 import { reportChapters } from './chapters.mjs?v=20261207-14';
-import { AcquisitionReport } from './acquisition.mjs?v=20261208-acquisition-icons';
-import { ContentExposureReport } from './content-exposure.mjs?v=20261207-mention-trend-4';
-import { OwnedSourceReport } from './owned-source.mjs?v=20261207-mention-trend-4';
-import { CorpusCoverageReport } from './corpus-coverage.mjs?v=20261207-mention-trend-4';
-import { GrowthOverview } from './growth-overview.mjs?v=20261208-unlock-cta';
+import { AcquisitionReport } from './acquisition.mjs?v=20261208-report-home';
+import { ContentExposureReport } from './content-exposure.mjs?v=20261208-report-home';
+import { OwnedSourceReport } from './owned-source.mjs?v=20261208-report-home';
+import { CorpusCoverageReport } from './corpus-coverage.mjs?v=20261208-report-home';
+import { GrowthOverview } from './growth-overview.mjs?v=20261208-report-home';
 
 const { createElement: h, useEffect, useState } = React;
 const corpId = geoDemoProfile.corp_id;

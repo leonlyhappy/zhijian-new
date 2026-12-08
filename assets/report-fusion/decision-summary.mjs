@@ -1,9 +1,9 @@
 import {
   React, ResponsiveChart, ReportComposedChart, ChartGrid, ChartLine, ChartTooltip,
   ChartXAxis, ChartYAxis, WeeklyMetricHelp, ReportNumber,
-} from './release.mjs?v=20261207-source-tables';
-import { Panel, countText, percentText } from './report-controls.mjs?v=20261207-source-tables';
-import { Sparkline, MetricComparison } from './mention-overview.mjs?v=20261207-mention-trend-4';
+} from './release.mjs?v=20261208-report-home';
+import { Panel, countText, percentText } from './report-controls.mjs?v=20261208-report-home';
+import { Sparkline, MetricComparison } from './mention-overview.mjs?v=20261208-report-home';
 
 const { createElement: h, useState } = React;
 const metrics = [

@@ -1,9 +1,9 @@
 import {
   React, ResponsiveChart, ReportComposedChart, ChartArea, ChartBar, ChartGrid, ChartLine, ChartTooltip,
   ChartXAxis, ChartYAxis, ReportDropdown, ReportNumber, ReportPagination, WeeklyMetricHelp,
-} from './release.mjs?v=20261207-source-tables';
-import { AnalysisDialog, Panel, Pills, Table, countText, percentText, rate } from './report-controls.mjs?v=20261207-source-tables';
-import { ChartLegend, MetricComparison, Sparkline } from './mention-overview.mjs?v=20261207-mention-trend-4';
+} from './release.mjs?v=20261208-report-home';
+import { AnalysisDialog, Panel, Pills, Table, countText, percentText, rate } from './report-controls.mjs?v=20261208-report-home';
+import { ChartLegend, MetricComparison, Sparkline } from './mention-overview.mjs?v=20261208-report-home';
 import { weeklyPlatformIcon } from './platform-icons.mjs';
 import { commerceBrand, commercePeriods, commercePlatforms, commerceProducts, commerceReport } from './product-commerce-data.mjs?v=20261207-1';
 

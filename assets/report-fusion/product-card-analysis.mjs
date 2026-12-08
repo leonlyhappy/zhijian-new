@@ -1,7 +1,7 @@
-import { React, ReportPagination } from './release.mjs?v=20261207-source-tables';
+import { React, ReportPagination } from './release.mjs?v=20261208-report-home';
 import {
   AnalysisDialog, AnalysisMetrics, Panel, Pills, Select, Table, countText, percentText,
-} from './report-controls.mjs?v=20261207-source-tables';
+} from './report-controls.mjs?v=20261208-report-home';
 import {
   measureCards, platformLabel, productBrand, productBrands, productObservations, productPeriods,
   productPlatforms, productQuestions, productSources, products,

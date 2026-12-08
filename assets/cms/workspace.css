@@ -94,54 +94,6 @@ html:has(body.workspace-theme) {
   color: var(--workspace-page);
 }
 
-.workspace-theme .workspace-home {
-  --workspace-home-wash:
-    linear-gradient(180deg, transparent 25vw, var(--workspace-page) 39vw),
-    linear-gradient(90deg, var(--workspace-page) 12%,
-      color-mix(in srgb, var(--workspace-page) 45%, transparent) 66%, var(--workspace-page));
-}
-
-.workspace-theme .workspace-home h1 {
-  background: none;
-  color: var(--workspace-accent);
-}
-
-.workspace-theme .workspace-home .w-fit > .inline-flex {
-  background: var(--workspace-accent-tint);
-  color: var(--workspace-accent);
-}
-
-.workspace-theme [data-workspace-feature] {
-  --feature-ink: var(--workspace-accent);
-  --feature-tint: var(--workspace-accent-tint);
-  background: linear-gradient(135deg, var(--feature-tint), var(--workspace-card) 66%);
-  border-color: var(--workspace-border);
-  box-shadow: inset 0 0 0 1px var(--workspace-border), var(--workspace-shadow);
-}
-
-.workspace-theme [data-workspace-feature='ai-words'] {
-  --feature-ink: var(--workspace-purple);
-  --feature-tint: var(--workspace-purple-tint);
-}
-
-.workspace-theme [data-workspace-feature='ai-create'] {
-  --feature-ink: var(--workspace-orange);
-  --feature-tint: var(--workspace-orange-tint);
-}
-
-.workspace-theme [data-workspace-feature] > .pointer-events-none {
-  opacity: .24;
-  mask-image: linear-gradient(90deg, transparent 24%, black 74%), linear-gradient(black, transparent 78%);
-  mask-composite: intersect;
-}
-
-.workspace-theme [data-workspace-feature] h3 { color: var(--workspace-heading); }
-.workspace-theme [data-workspace-feature] p { color: var(--workspace-text); }
-.workspace-theme [data-workspace-feature] .rounded-full {
-  color: var(--feature-ink);
-  background: var(--feature-tint);
-}
-
 .workspace-theme .marketing-strategy-board-shell,
 .workspace-theme .marketing-strategy-column.ant-card {
   background-color: var(--workspace-card);

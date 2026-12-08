@@ -1,10 +1,10 @@
-import { React, NetworkIcon, ReportDropdown } from './release.mjs?v=20261207-source-tables';
-import { AnalysisMetrics, Table, countText, percentText } from './report-controls.mjs?v=20261207-source-tables';
+import { React, NetworkIcon, ReportDropdown } from './release.mjs?v=20261208-report-home';
+import { AnalysisMetrics, Table, countText, percentText } from './report-controls.mjs?v=20261208-report-home';
 import {
   buildDecisionChain, decisionMetrics, decisionOverview, decisionPlatforms, decisionScenarios, latestDecisionRange,
 } from './decision-chain-data.mjs?v=20261207-3';
-import { DecisionSummary } from './decision-summary.mjs?v=20261207-mention-trend-4';
-import { DecisionDatePicker, decisionDateLabel } from './decision-date-picker.mjs?v=20261207-source-tables';
+import { DecisionSummary } from './decision-summary.mjs?v=20261208-report-home';
+import { DecisionDatePicker, decisionDateLabel } from './decision-date-picker.mjs?v=20261208-report-home';
 
 const { createElement: h, useMemo, useRef, useState } = React;
 const platformOptions = [['', '全部 AI 平台'], ...decisionPlatforms.map(name => [name, name])];

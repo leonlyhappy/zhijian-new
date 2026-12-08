@@ -1,17 +1,17 @@
 import {
   React, ReactDOM, ThemeProvider, UIProvider, useTheme,
   HelpIcon, FeedbackIcon, ChevronDownIcon, MoonIcon, ShareReport, ThemeToggle, ReportDropdown,
-} from './release.mjs?v=20261207-source-tables';
+} from './release.mjs?v=20261208-report-home';
 import { demoArticle, geoDemoProfile } from './mock.mjs?v=20261207-advanced-access';
 import { enterpriseArticle } from './enterprise.mjs?v=20261207-2';
-import { isReportTierLocked } from './advanced-access.mjs?v=20261208-basic-lock';
-import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261208-basic-lock';
+import { isReportTierLocked } from './advanced-access.mjs?v=20261208-report-home';
+import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261208-report-home';
 
 const { createElement: h, useEffect, useState } = React;
 const roles = [['lite', '基础版'], ['enterprise', 'Ultra版']];
 const uiVersion = new URL(import.meta.url).searchParams.get('v');
 const primaryTabs = [
-  ['首页', 'dashboard', 'home'],
+  ['首页', 'report', 'analysis'],
   ['知识库', 'company', 'company'],
   ['GEO', 'articles', 'articles'],
   ['AI官网', 'official', 'https://www.360zhiwang.com/'],
@@ -114,26 +114,28 @@ function salesOrderURL(audience, version) {
   return url.href;
 }
 
-function workspaceHref(prefix, page, tab) {
+function workspaceHref(prefix, page, tab, hash = '') {
   const query = new URLSearchParams({ tab });
   if (uiVersion) query.set('ui', uiVersion);
-  return `./${prefix}-${page}.html?${query}`;
+  return `./${prefix}-${page}.html?${query}${hash}`;
 }
 
 function Header({ audience, onReport }) {
   const { isDark, toggleTheme } = useTheme();
   const prefix = defaultAudience === 'lite' ? 'lite' : 'service';
   const company = geoDemoProfile.corp_name;
+  const homePrefix = audience === 'lite' ? 'lite' : 'service';
+  const home = workspaceHref(homePrefix, 'report', 'analysis', '#overview');
   return h('header', { className: 'fusion-topbar' },
     h('div', { className: 'fusion-topbar-inner' },
-      h('span', { className: 'fusion-logo' },
+      h('a', { className: 'fusion-logo', href: home, 'aria-label': '返回首页' },
         h('img', { src: `./assets/logo-${isDark ? 'dark' : 'light'}.png`, alt: '360智见' })),
       h('nav', { className: 'fusion-primary-nav', 'aria-label': '一级导航' },
         primaryTabs.map(([label, page, destination]) => h('a', {
           key: page,
           ...(page === 'official'
             ? { href: destination, target: '_blank', rel: 'noopener noreferrer' }
-            : { href: workspaceHref(prefix, page, destination) }),
+            : { href: page === 'report' ? home : workspaceHref(prefix, page, destination) }),
         }, label)),
         h('button', { type: 'button', 'aria-current': 'page', onClick: onReport }, h('span', null, '数据报告'))),
       h('div', { className: 'fusion-top-tools' },

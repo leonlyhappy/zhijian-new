@@ -1,6 +1,6 @@
 import {
   React, ResponsiveChart, LineChart, ChartXAxis, ChartYAxis, ChartTooltip, ChartLine, ReportDropdown, ReportPagination, ReportNumber,
-} from './release.mjs?v=20261207-source-tables';
+} from './release.mjs?v=20261208-report-home';
 import { weeklyPlatformIcon } from './platform-icons.mjs';
 
 const { createElement: h, Fragment, useEffect, useMemo, useRef, useState } = React;

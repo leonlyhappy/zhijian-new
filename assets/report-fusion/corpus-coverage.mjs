@@ -1,9 +1,9 @@
 import {
   React, ResponsiveChart, ReportComposedChart, ChartGrid, ChartLine, ChartTooltip, ChartXAxis, ChartYAxis,
   ReportDropdown, ReportNumber, ReportPagination, WeeklyMetricHelp,
-} from './release.mjs?v=20261207-source-tables';
-import { AnalysisDialog, Panel, Pills, Table, countText, percentText } from './report-controls.mjs?v=20261207-source-tables';
-import { ChartLegend, MetricComparison, Sparkline } from './mention-overview.mjs?v=20261207-mention-trend-4';
+} from './release.mjs?v=20261208-report-home';
+import { AnalysisDialog, Panel, Pills, Table, countText, percentText } from './report-controls.mjs?v=20261208-report-home';
+import { ChartLegend, MetricComparison, Sparkline } from './mention-overview.mjs?v=20261208-report-home';
 import { corpusContentTypes, corpusCoverageReport, corpusPeriods, corpusStatuses, planStatuses } from './corpus-coverage-data.mjs?v=20261207-1';
 
 const { createElement: h, useMemo, useState } = React;

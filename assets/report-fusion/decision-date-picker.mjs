@@ -1,4 +1,4 @@
-import { React, ChevronDownIcon } from './release.mjs?v=20261207-source-tables';
+import { React, ChevronDownIcon } from './release.mjs?v=20261208-report-home';
 import { decisionDateBounds, latestDecisionRange } from './decision-chain-data.mjs?v=20261207-3';
 
 const { createElement: h, useEffect, useRef, useState } = React;

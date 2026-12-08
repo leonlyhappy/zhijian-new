@@ -4,7 +4,7 @@ import {
 } from './release.mjs?v=20261207-source-tables';
 import { demoArticle, geoDemoProfile } from './mock.mjs?v=20261207-advanced-access';
 import { enterpriseArticle } from './enterprise.mjs?v=20261207-2';
-import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261208-shared-basic';
+import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261208-overview-nav';
 
 const { createElement: h, useEffect, useState } = React;
 const roles = [['lite', '基础版'], ['enterprise', 'Ultra版']];
@@ -177,9 +177,8 @@ function ReportHeading({ title, audience, onAudience, showShare, chapter, chapte
   const heading = h('h1', { id: 'report-chapter-heading' }, title);
   const overview = chapter === 'overview';
   return h('div', { className: 'fusion-heading' },
-    chapterTab || overview ? h('div', { className: 'fusion-heading-title' }, heading,
-      overview ? h('span', { className: 'growth-overview-demo' }, '演示数据')
-        : h(ChapterTabs, { chapter, title, value: chapterTab, onChange: onChapterTab })) : heading,
+    chapterTab ? h('div', { className: 'fusion-heading-title' }, heading,
+      h(ChapterTabs, { chapter, title, value: chapterTab, onChange: onChapterTab })) : heading,
     h('div', { className: 'fusion-preview-actions' },
       showShare && h(ShareReport),
       overview && h('time', { className: 'growth-overview-period', dateTime: '2026-12-06',

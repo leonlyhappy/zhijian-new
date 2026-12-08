@@ -20,7 +20,9 @@
   font-size: 11px;
 }
 .growth-cards { --mention-kpi-columns: 3; }
-.growth-cards .mention-kpi { min-height: 170px; }
+.growth-cards .mention-kpi { --growth-goal-color: var(--publication-chart-blue); min-height: 170px; }
+.growth-cards [data-metric-tone='teal'] { --growth-goal-color: var(--publication-chart-green); }
+.growth-cards [data-metric-tone='purple'] { --growth-goal-color: var(--publication-chart-purple); }
 .growth-card-foot { display: grid; gap: 3px; }
 .growth-card-foot > small, .growth-goal-progress small { color: var(--clear-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .growth-goal-progress, .growth-goal-empty { margin-block-start: 4px; padding-block-start: 5px; border-block-start: 1px solid var(--clear-rule); }
@@ -28,7 +30,7 @@
 .growth-goal-progress strong { color: var(--clear-body); font-weight: 650; }
 .growth-goal-progress small[data-hit] { color: var(--journey-teal-ink); font-weight: 650; }
 .growth-goal-track { height: 4px; margin-top: 4px; border-radius: 6px; background: var(--clear-rule); overflow: hidden; }
-.growth-goal-track i { display: block; height: 100%; border-radius: inherit; background: var(--metric-ink); }
+.growth-goal-track i { display: block; height: 100%; border-radius: inherit; background: var(--growth-goal-color); }
 .growth-platform { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .growth-platform img { border-radius: 4px; flex: none; object-fit: contain; }
 .growth-table, .growth-evidence { min-width: 0; }

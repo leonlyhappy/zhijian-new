@@ -10,18 +10,18 @@ import { weeklyReportResponse } from './enterprise.mjs?v=20261207-2';
 import { SentimentMonitor, CompetitorMonitor } from './monitoring.mjs?v=20261207-source-tables';
 import { CompetitorOvertakeReport } from './competitor-overtake.mjs?v=20261207-mention-trend-4';
 import { ProductCardAnalysis } from './product-card-analysis.mjs?v=20261207-source-tables';
-import { ProductCommerceReport } from './product-commerce.mjs?v=20261207-mention-trend-4';
+import { ProductCommerceReport } from './product-commerce.mjs?v=20261208-commerce-funnel';
 import { WebsiteAnalysis } from './website-analysis.mjs?v=20261207-source-tables';
 import { WebsiteGrowthReport } from './website-growth.mjs?v=20261207-mention-trend-4';
 import { MentionOverview } from './mention-overview.mjs?v=20261207-mention-trend-4';
 import { DecisionChain } from './decision-chain.mjs?v=20261207-mention-trend-4';
 import { AdvancedAccess } from './advanced-access.mjs?v=20261207-advanced-access';
 import { reportChapters } from './chapters.mjs?v=20261207-14';
-import { AcquisitionReport } from './acquisition.mjs?v=20261207-mention-trend-4';
+import { AcquisitionReport } from './acquisition.mjs?v=20261208-chart-palette';
 import { ContentExposureReport } from './content-exposure.mjs?v=20261207-mention-trend-4';
 import { OwnedSourceReport } from './owned-source.mjs?v=20261207-mention-trend-4';
 import { CorpusCoverageReport } from './corpus-coverage.mjs?v=20261207-mention-trend-4';
-import { GrowthOverview } from './growth-overview.mjs?v=20261208-shared-basic';
+import { GrowthOverview } from './growth-overview.mjs?v=20261208-unlock-cta';
 
 const { createElement: h, useEffect, useState } = React;
 const corpId = geoDemoProfile.corp_id;
@@ -44,13 +44,13 @@ function ChapterNav({ chapters, active, onChapter, collapsed, onToggle }) {
   }, h(Icon, { size: 17, strokeWidth: 1.8, 'aria-hidden': true }), h('span', { className: 'unified-nav-label' }, label));
   return h('aside', { className: 'unified-sidebar' },
     h('nav', { id: 'report-chapter-nav', className: 'unified-nav', 'aria-label': '报告章节' },
-      h('div', { className: 'unified-nav-chapters' }, chapters.map(item => link(item))),
-      h('div', { className: 'unified-nav-footer' }, link(overviewChapter, '总览'))),
+      h('div', { className: 'unified-nav-overview' }, link(overviewChapter, '总览')),
+      h('div', { className: 'unified-nav-chapters' }, chapters.map(item => link(item)))),
     h('button', { type: 'button', className: 'unified-sidebar-toggle', onClick: onToggle,
       'aria-controls': 'report-chapter-nav', 'aria-expanded': !collapsed, 'aria-label': toggleLabel, title: toggleLabel },
       h(ChevronDownIcon, { size: 15, 'aria-hidden': true })),
     h('div', { className: 'unified-mobile-nav' },
-      h(Select, { label: '报告章节', value: active, options: [...chapters, ['overview', '总览']], onChange: onChapter })));
+      h(Select, { label: '报告章节', value: active, options: [['overview', '总览'], ...chapters], onChange: onChapter })));
 }
 
 const chapterIcons = {

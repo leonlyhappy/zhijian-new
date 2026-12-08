@@ -7,6 +7,7 @@ body.fusion-page {
   --clear-border: var(--workspace-border, #dce7f2);
   --clear-rule: var(--workspace-rule, #e6edf6);
   --clear-accent: var(--workspace-primary, #165dce);
+  --mention-trend-bar-fill: color-mix(in srgb, var(--journey-blue-ink) 69%, var(--clear-card));
   --clear-accent-hover: #104eb2;
   --clear-tint: #e8f2ff;
   --clear-hover: var(--workspace-soft, #f3f8ff);
@@ -346,13 +347,12 @@ html.dark .fusion-page .unified-report .lite-weekly-panel-title > span:first-chi
 }
 
 .mention-overview {
-  --mention-trend-bar-fill: var(--mention-rank-top-three);
   --mention-trend-volume-axis: #466283;
   --mention-trend-rate-axis: #685a8a;
   --mention-rate-line: var(--journey-purple-ink);
   --mention-rank-line: var(--journey-purple-ink);
   --mention-rank-first: var(--journey-blue-ink);
-  --mention-rank-top-three: color-mix(in srgb, var(--journey-blue-ink) 69%, var(--clear-card));
+  --mention-rank-top-three: var(--mention-trend-bar-fill);
   --mention-rank-top-five: color-mix(in srgb, var(--journey-blue-ink) 46%, var(--clear-card));
   --mention-rank-other: color-mix(in srgb, var(--journey-blue-ink) 25%, var(--clear-card));
   --mention-rank-unmentioned: color-mix(in srgb, var(--clear-muted) 11%, var(--clear-card));

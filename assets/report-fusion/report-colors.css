@@ -8,6 +8,12 @@ body.fusion-page {
   --journey-teal-tint: #dcf8f1;
   --journey-orange-ink: var(--workspace-orange);
   --journey-orange-tint: var(--workspace-orange-tint);
+  /* The five segment colors of 发布媒体类型分布. */
+  --publication-chart-purple: #8b60eb;
+  --publication-chart-cyan: #43bad1;
+  --publication-chart-blue: #638cf0;
+  --publication-chart-coral: #e98672;
+  --publication-chart-green: #58bd93;
   --module-heading-surface: var(--workspace-heading-band);
   --module-heading-border: 1px solid #edf0f8;
   --module-heading-height: 56px;

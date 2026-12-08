@@ -19,7 +19,8 @@ const productOptions = [['', '全部商品'], ...commerceProducts.map(({ id, nam
 const scopeItems = [
   ['periodId', '统计周期', periodOptions], ['platform', 'AI 平台', platformOptions], ['productId', '商品', productOptions],
 ];
-const orderColor = 'var(--journey-blue-ink)';
+const orderColor = 'var(--mention-trend-bar-fill)';
+const orderBarWidth = 42;
 const actualColor = 'var(--journey-teal-ink)';
 const expectedColor = 'var(--journey-orange-ink)';
 
@@ -72,6 +73,7 @@ function CommerceOverview({ report, scope, onScope }) {
 
 function CommerceTrend({ report, estimates = false, onMethod, platform }) {
   const title = estimates ? '增量 GMV 趋势' : '商品卡下单量趋势';
+  const axisPadding = estimates ? 17 : orderBarWidth / 2 + 16;
   const chartRows = estimates ? report.daily.filter(item => item.gmv).map(({ date, gmv }) => ({
     date, ...gmv, gap: [Math.min(gmv.actual, gmv.expected), Math.max(gmv.actual, gmv.expected)],
   })) : report.daily;
@@ -91,7 +93,7 @@ function CommerceTrend({ report, estimates = false, onMethod, platform }) {
         h(ReportComposedChart, { data: chartRows, margin: { top: 12, right: 12, bottom: 3, left: 0 }, accessibilityLayer: true },
           h(ChartGrid, { vertical: false, stroke: 'var(--clear-rule)' }),
           h(ChartXAxis, { dataKey: 'date', tickFormatter: shortDate, tick, tickLine: false, tickMargin: 10, interval: 'preserveStartEnd',
-            axisLine: { stroke: 'var(--clear-rule)' }, minTickGap: 17, scale: 'point', padding: { left: 17, right: 17 } }),
+            axisLine: { stroke: 'var(--clear-rule)' }, minTickGap: 17, scale: 'point', padding: { left: axisPadding, right: axisPadding } }),
           h(ChartYAxis, { tick, tickLine: false, axisLine: false, width: 64, allowDecimals: false,
             tickFormatter: estimates ? amountAxis : value => `${value} 笔` }),
           h(ChartTooltip, { labelFormatter: shortDate, formatter: estimates ? amountTooltip : (value, label) => [`${countText(value)} 笔`, label],
@@ -105,7 +107,7 @@ function CommerceTrend({ report, estimates = false, onMethod, platform }) {
               dot: { r: 3, fill: actualColor, strokeWidth: 0 }, isAnimationActive: false }),
             h(ChartLine, { key: 'expected', dataKey: 'expected', type: 'linear', name: '未优化预期 GMV', stroke: expectedColor, strokeWidth: 1.7,
               strokeDasharray: '6 4', dot: false, isAnimationActive: false }),
-          ] : h(ChartBar, { dataKey: 'orders', name: '商品卡有效支付订单', fill: orderColor, radius: [4, 4, 0, 0], maxBarSize: 42,
+          ] : h(ChartBar, { dataKey: 'orders', name: '商品卡有效支付订单', fill: orderColor, radius: [4, 4, 0, 0], maxBarSize: orderBarWidth,
             isAnimationActive: false })))),
     h('figcaption', null, h(ChartLegend, { items: legend })))
     : h('div', { className: 'commerce-chart-empty' }, h('strong', null, '增量 GMV 待估算'), h('p', null, pendingReason(platform))));
@@ -114,20 +116,20 @@ function CommerceTrend({ report, estimates = false, onMethod, platform }) {
 function CommerceFunnel({ report }) {
   const { funnel, cardSightings, platformNames } = report;
   const steps = funnel ? [
-    ['真实卡片曝光', funnel.impressions, 'blue'],
-    ['点击商品卡', funnel.clicks, 'purple'],
-    ['提交订单', funnel.submitted, 'orange'],
-    ['有效支付订单', funnel.orders, 'teal'],
+    ['真实卡片曝光', funnel.impressions, orderColor],
+    ['点击商品卡', funnel.clicks, 'var(--journey-purple-ink)'],
+    ['提交订单', funnel.submitted, 'var(--journey-orange-ink)'],
+    ['有效支付订单', funnel.orders, 'var(--journey-teal-ink)'],
   ] : [];
   return h(Panel, { title: '商品卡转化漏斗', titleIcon: 'chart' },
     h('div', { className: 'commerce-funnel' },
       h('div', null,
         funnel ? h('ol', { className: 'analysis-funnel', 'aria-label': '商品卡曝光至支付' },
-          steps.map(([label, count, tone], index) =>
+          steps.map(([label, count, color], index) =>
             h('li', { key: label },
               h('div', null, h('span', null, label), h('strong', null, countText(count))),
               h('div', { className: 'analysis-funnel-track' }, h('i', { style: {
-                width: percentText(rate(count, funnel.impressions)), background: `var(--journey-${tone}-ink)`,
+                width: percentText(rate(count, funnel.impressions)), background: color,
               } })),
               index > 0 && h('p', { className: 'commerce-step-rate' }, '较上一步 ', percentText(rate(count, steps[index - 1][1]))))))
           : h('p', { className: 'commerce-funnel-empty' }, '当前平台暂无真实曝光回传，已归因成交可在下方明细查看。'),

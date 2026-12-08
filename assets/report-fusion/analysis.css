@@ -98,11 +98,15 @@
 button.analysis-heat-cell { cursor: pointer; font-weight: 650; }
 button.analysis-heat-cell:hover { outline: 1px solid var(--clear-accent); }
 .analysis-web-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: var(--clear-gap); }
-.analysis-web-trend { margin: 0; }
+.analysis-web-trend {
+  --web-exposure-color: var(--publication-chart-blue);
+  --web-visits-color: var(--publication-chart-green);
+  margin: 0;
+}
 .analysis-web-trend figcaption { display: flex; flex-wrap: wrap; gap: 14px; color: var(--clear-muted); font-size: 12px; }
 .analysis-web-trend figcaption span { display: flex; align-items: center; gap: 6px; }
-.analysis-web-trend figcaption i { width: 8px; height: 8px; border-radius: 2px; background: var(--clear-accent); }
-.analysis-web-trend figcaption span + span i { background: var(--clear-green); }
+.analysis-web-trend figcaption i { width: 8px; height: 8px; border-radius: 2px; background: var(--web-exposure-color); }
+.analysis-web-trend figcaption span + span i { background: var(--web-visits-color); }
 .analysis-web-plot { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding-top: 20px; }
 .analysis-web-column { display: grid; justify-items: stretch; text-align: center; gap: 5px; min-width: 0; }
 .analysis-web-column small { color: var(--clear-muted); font-size: 10px; white-space: nowrap; }
@@ -113,9 +117,9 @@ button.analysis-heat-cell:hover { outline: 1px solid var(--clear-accent); }
 }
 .analysis-web-bar {
   position: relative; width: min(30%, 18px); border-radius: 3px 3px 0 0;
-  background: var(--clear-accent);
+  background: var(--web-exposure-color);
 }
-.analysis-web-bar + .analysis-web-bar { background: var(--clear-green); }
+.analysis-web-bar + .analysis-web-bar { background: var(--web-visits-color); }
 .analysis-web-bar span {
   position: absolute; inset: auto auto calc(100% + 2px) 50%; transform: translateX(-50%);
   color: var(--clear-heading); font-size: 9px; font-variant-numeric: tabular-nums;
@@ -126,8 +130,9 @@ button.analysis-heat-cell:hover { outline: 1px solid var(--clear-accent); }
 .analysis-funnel li strong { color: var(--clear-heading); font-size: 16px; font-variant-numeric: tabular-nums; }
 .analysis-funnel-track { height: 7px; border-radius: 4px; background: var(--clear-tint); overflow: hidden; }
 .analysis-funnel-track i { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--clear-accent) 54%, var(--clear-card)); }
-.analysis-funnel-track i[data-step="1"] { background: var(--clear-accent); }
-.analysis-funnel-track i[data-step="2"] { background: var(--clear-green); }
+#website .analysis-funnel-track i[data-step="0"] { background: var(--publication-chart-cyan); }
+#website .analysis-funnel-track i[data-step="1"] { background: var(--publication-chart-blue); }
+#website .analysis-funnel-track i[data-step="2"] { background: var(--publication-chart-green); }
 .analysis-url { color: var(--clear-body); white-space: nowrap; font-size: 12px; }
 .analysis-dialog .analysis-context, .analysis-dialog-subhead { margin-block: 7px 10px; }
 .analysis-dialog-subhead { font-size: 14px; font-weight: 650; }

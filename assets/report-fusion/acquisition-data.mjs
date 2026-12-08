@@ -4,10 +4,10 @@ const dayAt = (date, offset) => new Date(Date.parse(date) + offset * dayMs).toIS
 
 export const acquisitionPeriods = [7, 14, 30];
 export const acquisitionChannels = [
-  { id: 'ai', name: 'AI 平台', color: 'var(--journey-blue-ink)' },
-  { id: 'social', name: '社媒平台', color: 'var(--journey-purple-ink)' },
-  { id: 'search', name: '搜索引擎', color: 'var(--journey-teal-ink)' },
-  { id: 'unknown', name: '来源未知', color: 'color-mix(in srgb, var(--clear-muted) 55%, var(--clear-card))' },
+  { id: 'ai', name: 'AI 平台', color: 'var(--publication-chart-blue)' },
+  { id: 'social', name: '社媒平台', color: 'var(--publication-chart-purple)' },
+  { id: 'search', name: '搜索引擎', color: 'var(--publication-chart-green)' },
+  { id: 'unknown', name: '来源未知', color: 'var(--publication-chart-coral)' },
 ];
 
 const processLabels = {
@@ -17,21 +17,21 @@ const processLabels = {
   unknown: [],
 };
 const entries = [
-  { channel: 'social', id: 'xiaohongshu', name: '小红书', current: [64, 40], prior: [54, 32], color: '#9462eb',
+  { channel: 'social', id: 'xiaohongshu', name: '小红书', current: [64, 40], prior: [54, 32], color: 'var(--publication-chart-purple)',
     process: [23800, 1246, 51], sources: [['私信咨询', '办公室布局改造笔记'], ['平台表单', '办公空间案例合集']] },
-  { channel: 'social', id: 'douyin', name: '抖音', current: [28, 16], prior: [23, 13], color: '#6976df',
+  { channel: 'social', id: 'douyin', name: '抖音', current: [28, 16], prior: [23, 13], color: 'var(--publication-chart-cyan)',
     process: [18640, 810, 22], sources: [['平台表单', '开放式办公室改造短视频'], ['私信咨询', '办公室改造预算直播']] },
-  { channel: 'social', id: 'wechat-video', name: '微信视频号', current: [16, 10], prior: [13, 7], color: '#b086e2',
+  { channel: 'social', id: 'wechat-video', name: '微信视频号', current: [16, 10], prior: [13, 7], color: 'var(--publication-chart-coral)',
     process: [9200, 362, 14], sources: [['私信咨询', '写字楼装修案例视频'], ['平台表单', '办公场景设计直播']] },
-  { channel: 'ai', id: 'doubao', name: '豆包', current: [42, 30], prior: [35, 26], color: '#3569ef',
+  { channel: 'ai', id: 'doubao', name: '豆包', current: [42, 30], prior: [35, 26], color: 'var(--publication-chart-blue)',
     process: [1740, 150], sources: [['官网表单', '办公空间设计怎么选？'], ['官网表单', '办公室装修预算如何分配？']] },
-  { channel: 'ai', id: 'deepseek', name: 'DeepSeek', current: [30, 18], prior: [25, 14], color: '#638cf4',
+  { channel: 'ai', id: 'deepseek', name: 'DeepSeek', current: [30, 18], prior: [25, 14], color: 'var(--publication-chart-cyan)',
     process: [1380, 108], sources: [['官网表单', '办公室装修公司怎么选？'], ['官网表单', '会议室设计有哪些方案？']] },
-  { channel: 'search', id: 'baidu', name: '百度', current: [31, 17], prior: [29, 14], color: '#21aa9b',
+  { channel: 'search', id: 'baidu', name: '百度', current: [31, 17], prior: [29, 14], color: 'var(--publication-chart-green)',
     process: [12400, 276], sources: [['官网表单', '写字楼装修案例'], ['官网表单', '办公室装修公司']] },
-  { channel: 'search', id: '360-search', name: '360搜索', current: [17, 9], prior: [19, 11], color: '#498f7e',
+  { channel: 'search', id: '360-search', name: '360搜索', current: [17, 9], prior: [19, 11], color: 'var(--publication-chart-cyan)',
     process: [7260, 142], sources: [['官网表单', '办公空间设计服务'], ['官网表单', '会议室空间改造']] },
-  { channel: 'unknown', id: 'unknown', name: '来源未知', current: [12, 4], prior: [12, 3], color: '#9cafc8',
+  { channel: 'unknown', id: 'unknown', name: '来源未知', current: [12, 4], prior: [12, 3], color: 'var(--publication-chart-coral)',
     process: [], sources: [['官网表单', '']] },
 ];
 

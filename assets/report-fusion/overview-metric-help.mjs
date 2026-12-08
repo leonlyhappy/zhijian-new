@@ -1,6 +1,7 @@
 import { React } from './release.mjs?v=20261207-source-tables';
 
 const { cloneElement, createElement: h, useEffect, useId, useRef, useState } = React;
+const allChannelLeads = '统计期内由 AI 平台、社媒平台、搜索引擎等渠道产生的新增线索，按线索记录去重，含来源未知的线索。';
 
 const definitions = {
   '核心词': '截至统计结束日，已加入词库的核心关键词数量，覆盖品牌、产品或服务的主要搜索需求。',
@@ -37,10 +38,12 @@ const definitions = {
   '商品卡曝光率': '出现目标商品卡的监测对话数 ÷ 当前范围内全部监测对话数。',
   '商品卡下单量': '用户点击商品卡后，在 7 天归因窗口内支付的去重订单数，剔除全额退款订单。',
   '增量 GMV': '对有可比对照的商品，用实际净支付 GMV 减去按同期对照估出的未优化 GMV。两者采用同一覆盖范围并扣除退款。',
-  '线索量': '统计期内由 AI 平台、社媒平台、搜索引擎等渠道产生的新增线索，按线索记录去重，含来源未知的线索。',
+  '下单量 · 增量 GMV': '下单量统计商品卡归因的有效支付订单。增量 GMV 对同一范围内商品的实际净支付额与未优化预期作差估算。',
+  '线索量': allChannelLeads,
+  '全渠道新增线索': allChannelLeads,
 };
 
-export function OverviewMetricHelp({ label, children }) {
+export function OverviewMetricHelp({ label, locked, children }) {
   const id = useId();
   const button = useRef(null);
   const tooltip = useRef(null);
@@ -136,5 +139,6 @@ export function OverviewMetricHelp({ label, children }) {
         if (!visible) pinned.current = false;
         setOpen(visible);
       },
-    }, h('span', { className: 'ov-tooltip-title' }, label), h('span', null, definitions[label])));
+    }, h('span', { className: 'ov-tooltip-title' }, label), h('span', null, definitions[label]),
+    locked && h('span', { className: 'ov-tooltip-access' }, 'Ultra版可用')));
 }

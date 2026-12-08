@@ -4,7 +4,7 @@ import {
 } from './release.mjs?v=20261207-source-tables';
 import { AnalysisDialog, AnalysisMetrics, Panel, Table, countText, percentText, rate } from './report-controls.mjs?v=20261207-source-tables';
 import { ChartLegend, MetricComparison, Sparkline } from './mention-overview.mjs?v=20261207-mention-trend-4';
-import { acquisitionChannels, acquisitionPeriods, acquisitionReport, acquisitionWindow } from './acquisition-data.mjs?v=20261207-3';
+import { acquisitionChannels, acquisitionPeriods, acquisitionReport, acquisitionWindow } from './acquisition-data.mjs?v=20261208-chart-palette';
 import { weeklyPlatformIcon } from './platform-icons.mjs';
 
 const { createElement: h, useMemo, useState } = React;

@@ -31,10 +31,12 @@ let activeOrder = null;
 let customer = '';
 let customerInvalid = false;
 let pricing = createPricing();
+let pricingByVersion = {};
 let custom = createCustomQuote();
 let version = 'basic';
 let step = 'options';
 let openChapter = 'mention';
+let previewTier = null;
 let saveMessage = null;
 let listMessage = '';
 let statusFilter = 'all';
@@ -47,6 +49,23 @@ function selectedVersion(id) {
 
 function currentConfiguration() {
   return activeOrder?.status === 'submitted' ? createCustomQuote(activeOrder.configuration) : getVersionQuote(version, custom);
+}
+
+function pricingForVersion(id, saved) {
+  const previous = createPricing(saved);
+  if (id === 'custom') return previous;
+  const fixed = createPricing({ assessments: previous.assessments });
+  const { selections } = getVersionQuote(id, custom);
+  for (const chapter of quoteCatalog) {
+    const tier = selections.get(chapter.id);
+    const estimate = previous.wordEstimates[chapter.id];
+    if (!tier || !estimate) continue;
+    const { wordConfig } = getChapterPricing(chapter, tier, fixed);
+    if (wordConfig?.scope === estimate.scope && calculateWordEstimate(wordConfig, estimate.words).complete) {
+      fixed.wordEstimates[chapter.id] = estimate;
+    }
+  }
+  return fixed;
 }
 
 function snapshot({ selections }) {
@@ -93,7 +112,7 @@ function versionPicker() {
       <input type="radio" name="order-version" id="order-version-${option.id}" value="${option.id}" ${version === option.id ? 'checked' : ''}>
       <span><strong>${option.title}</strong><small>${option.description}</small></span>
     </label>`).join('')}</div>
-    ${version === 'custom' ? '' : '<p class="order-version-note">修改预设选项后将切换到自定义。</p>'}
+    ${version === 'custom' ? '' : '<p class="order-version-note">当前版本的交付配置已固定。展开章节可预览，选「自定义」可调整。</p>'}
   </fieldset>`;
 }
 
@@ -111,10 +130,11 @@ function reportExample(chapter, tier) {
   };
 }
 
-function tierButton(value, title, detail, selected) {
-  return `<button type="button" id="order-tier-${value}" data-action="tier" data-value="${value}" aria-pressed="${selected}">
+function tierButton(value, title, detail, { selected, previewing, included }) {
+  const status = previewing ? (included ? '本版包含' : selected ? '预览中' : '') : selected ? '已选' : '';
+  return `<button type="button" id="order-tier-${value}" data-action="${previewing ? 'preview-tier' : 'tier'}" data-value="${value}" aria-pressed="${selected}">
     <span class="order-tier-label"><strong>${title}</strong><small>${detail}</small></span>
-    ${selected ? '<span class="order-tier-selected" aria-hidden="true">已选</span>' : ''}
+    ${status ? `<span class="order-tier-selected"${previewing ? '' : ' aria-hidden="true"'}>${status}</span>` : ''}
   </button>`;
 }
 
@@ -170,36 +190,53 @@ function pricingNotes(chapter, tier, detail, reviewing) {
     : '<span class="order-pending">待选词估价</span>';
   const showWordLine = detail.wordEstimate || detail.adjustments.some(line => line.wordAssessment);
   const submitted = activeOrder?.status === 'submitted';
-  return `${showWordLine ? `<div class="order-param-evaluation"><span>${wordLine}</span>${reviewing && !submitted ? wordEstimateButton(chapter.id, 'summary') : ''}</div>` : ''}
+  return `${showWordLine ? `<div class="order-param-evaluation"><span>${wordLine}</span>${reviewing && version === 'custom' && !submitted ? wordEstimateButton(chapter.id, 'summary') : ''}</div>` : ''}
     ${!tier ? '<p class="order-param-note">选中本章节后计入报价。</p>' : evaluations.map(line => `
       <div class="order-param-evaluation"><span>${line.assessment.label} <span class="${line.price === null ? 'order-pending' : 'order-assessed'}">${line.price === null ? '待评估' : money(line.price)}</span></span>
       ${submitted ? '' : assessmentButton(line, 'panel')}</div>`).join('')}`;
 }
 
-function pricingPanel(chapter, tier, reviewing) {
-  const detail = getChapterPricing(chapter, tier ?? 'basic', pricing);
-  const fields = detail.fields.map(field => pricingControl(field, chapter.id));
-  if (detail.wordConfig) {
-    const lastField = fields.pop();
-    fields.push(`<div class="order-param-estimate-group">${lastField}${wordEstimateButton(chapter.id, 'field')}</div>`);
+function displayedTier(tier) {
+  return (version !== 'custom' && step === 'options' ? previewTier : null) ?? tier ?? 'basic';
+}
+
+function displayedPricingNotes(chapter, tier, detail) {
+  if (version !== 'custom' && step === 'options' && displayedTier(tier) !== tier) {
+    const note = tier === 'advanced' ? '当前查看基础档位，报价按高阶版配置。' : '当前预览档位未计入报价。';
+    return `<p class="order-param-note">${note}</p>`;
   }
+  return pricingNotes(chapter, tier, detail, step === 'review');
+}
+
+function pricingInputs(chapter, detail) {
+  const fields = detail.fields.map(field => pricingControl(field, chapter.id));
+  if (!detail.wordConfig) return fields.join('');
+  const lastField = fields.pop();
+  return `${fields.join('')}<div class="order-param-estimate-group">${lastField}${wordEstimateButton(chapter.id, 'field')}</div>`;
+}
+
+function pricingPanel(chapter, tier, reviewing) {
+  const detail = getChapterPricing(chapter, displayedTier(tier), pricing);
+  const readOnly = reviewing || version !== 'custom';
   return `<section class="order-detail-group" aria-labelledby="order-pricing-heading-${chapter.id}">
     <h4 id="order-pricing-heading-${chapter.id}">报价参数</h4>
     <div class="order-pricing-body">
-      ${reviewing ? `<dl class="order-param-grid order-param-summary">${detail.fields.map(field =>
-        `<div><dt>${field.label}</dt><dd>${field.display}</dd></div>`).join('')}</dl>` : `<div class="order-param-grid order-param-controls">${fields.join('')}</div>`}
-      <div id="order-pricing-notes">${pricingNotes(chapter, tier, detail, reviewing)}</div>
+      ${readOnly ? `<dl class="order-param-grid order-param-summary">${detail.fields.map(field =>
+        `<div><dt>${field.label}</dt><dd>${field.display}</dd></div>`).join('')}</dl>` : `<div class="order-param-grid order-param-controls">${pricingInputs(chapter, detail)}</div>`}
+      <div id="order-pricing-notes">${displayedPricingNotes(chapter, tier, detail)}</div>
     </div>
   </section>`;
 }
 
 function chapterDetails(chapter, tier) {
   const { id, basic, advanced } = chapter;
-  const upgraded = tier === 'advanced';
+  const shownTier = displayedTier(tier);
+  const upgraded = shownTier === 'advanced';
   const pending = upgraded && advanced.pending;
   const additions = upgraded && !pending ? advanced : null;
   const reviewing = step === 'review';
-  const example = reportExample(chapter, tier);
+  const previewing = version !== 'custom';
+  const example = reportExample(chapter, shownTier);
   const metrics = detailRows('交付指标', 'ClipboardCheck', basic.delivery, additions?.delivery ?? [])
     + detailRows('监控指标', 'Activity', basic.monitoring, additions?.monitoring ?? []);
   const work = workCategories.map(({ id: category, label, icon }) => detailRows(label, icon,
@@ -208,9 +245,9 @@ function chapterDetails(chapter, tier) {
   )).join('');
 
   return `<div class="order-chapter-expand" id="order-details-${id}"><div class="order-chapter-clip"><div class="order-chapter-details">
-    ${reviewing ? '' : `<div class="order-tier-tabs" role="group" aria-label="选择交付档位">
-      ${tierButton('basic', '基础版', basic.name, tier === 'basic')}
-      ${tierButton('advanced', '高阶版', advanced.name, upgraded)}
+    ${reviewing ? '' : `<div class="order-tier-tabs${previewing ? ' order-tier-preview' : ''}" role="group" aria-label="${previewing ? '预览交付档位' : '选择交付档位'}">
+      ${tierButton('basic', '基础版', basic.name, { selected: previewing ? shownTier === 'basic' : tier === 'basic', previewing, included: tier === 'basic' })}
+      ${tierButton('advanced', '高阶版', advanced.name, { selected: upgraded, previewing, included: tier === 'advanced' })}
     </div>`}
     ${pricingPanel(chapter, tier, reviewing)}
     <section class="order-detail-group" aria-labelledby="order-metrics-${id}">
@@ -238,14 +275,15 @@ function chapterRow(chapter, configuration) {
   const { id, title } = chapter;
   const tier = configuration.selections.get(id);
   const expanded = openChapter === id;
+  const preset = version !== 'custom';
   const advancedLabel = chapter.advanced.pending ? '高阶版 · 范围待确认' : '高阶版 · 含基础';
 
   return `<section class="order-chapter" data-expanded="${expanded}">
     <div class="order-chapter-row">
-      ${step === 'review' ? '' : `<label class="order-chapter-check"><input type="checkbox" id="order-select-${id}" aria-label="选择${title}" data-chapter="${id}" ${tier ? 'checked' : ''}></label>`}
+      ${step === 'review' ? '' : `<label class="order-chapter-check"><input type="checkbox" id="order-select-${id}" aria-label="${preset ? `${title}，${tier ? '当前版本包含' : '当前版本未包含'}` : `选择${title}`}" data-chapter="${id}" ${tier ? 'checked' : ''} ${preset ? 'disabled' : ''}></label>`}
       <h3><button type="button" id="order-chapter-${id}" data-action="chapter" data-value="${id}" aria-expanded="${expanded}" aria-controls="order-details-${id}">
         <span class="order-chapter-title">${title}</span>
-        <span class="order-chapter-trailing">${tier ? `<span class="order-badge order-tier-badge" data-tier="${tier}">${tier === 'advanced' ? advancedLabel : '基础版'}</span>` : ''}<i class="order-chevron" aria-hidden="true"></i></span>
+        <span class="order-chapter-trailing">${tier ? `<span class="order-badge order-tier-badge" data-tier="${tier}">${tier === 'advanced' ? advancedLabel : '基础版'}</span>` : preset ? '<span class="order-badge order-unincluded">未包含</span>' : ''}<i class="order-chevron" aria-hidden="true"></i></span>
       </button></h3>
     </div>
     ${expanded ? chapterDetails(chapter, tier) : collapsedChapterDetails(id)}
@@ -424,6 +462,7 @@ function showStep(next, focusId = 'order-screen-heading') {
   if (next === step || activeOrder?.status === 'submitted') return;
   if (next === 'review' && !validateCustomer()) return;
   step = next;
+  previewTier = null;
   if (next === 'review') {
     const { selections } = currentConfiguration();
     if (!selections.has(openChapter)) openChapter = selections.keys().next().value ?? '';
@@ -460,6 +499,7 @@ function toggleChapter(button, id) {
     document.getElementById(`order-details-${openChapter}`).outerHTML = collapsedChapterDetails(openChapter);
   }
   openChapter = next;
+  previewTier = null;
   if (openChapter) {
     const chapter = quoteCatalog.find(option => option.id === openChapter);
     const tier = currentConfiguration().selections.get(openChapter);
@@ -471,6 +511,18 @@ function toggleChapter(button, id) {
   }
   const offset = button.getBoundingClientRect().top - top;
   if (offset) window.scrollBy({ top: offset, behavior: 'instant' });
+}
+
+function showTierPreview(tier) {
+  if (version === 'custom' || step !== 'options') return;
+  const current = currentConfiguration().selections.get(openChapter);
+  if (displayedTier(current) === tier) return;
+  const chapter = quoteCatalog.find(option => option.id === openChapter);
+  const panel = document.getElementById(`order-details-${openChapter}`);
+  previewTier = tier;
+  panel.closest('.order-chapter').removeAttribute('data-chapter-opening');
+  panel.outerHTML = chapterDetails(chapter, current);
+  document.getElementById(`order-tier-${tier}`).focus({ preventScroll: true });
 }
 
 function updateQuote() {
@@ -490,8 +542,8 @@ function updatePricingResults() {
   saveMessage = null;
   if (chapter) {
     const tier = configuration.selections.get(openChapter);
-    const detail = getChapterPricing(chapter, tier ?? 'basic', pricing);
-    view.querySelector('#order-pricing-notes').innerHTML = pricingNotes(chapter, tier, detail, step === 'review');
+    const detail = getChapterPricing(chapter, displayedTier(tier), pricing);
+    view.querySelector('#order-pricing-notes').innerHTML = displayedPricingNotes(chapter, tier, detail);
     const reset = document.getElementById(`order-reset-${chapter.id}-words`);
     if (reset) {
       const words = detail.fields.find(field => field.id === 'words');
@@ -532,9 +584,18 @@ function showOrderRoute(focus = false) {
   customer = activeOrder?.customer ?? '';
   customerInvalid = false;
   version = selectedVersion(activeOrder?.version)?.id ?? preset?.id ?? 'basic';
-  pricing = createPricing(activeOrder?.pricing);
   custom = createCustomQuote(activeOrder?.custom);
   step = activeOrder?.status === 'submitted' ? 'review' : 'options';
+  pricingByVersion = {};
+  for (const { id: versionId } of quoteVersions) {
+    const savedPricing = versionId === version ? activeOrder?.pricing : activeOrder?.pricingByVersion?.[versionId];
+    if (savedPricing) pricingByVersion[versionId] = pricingForVersion(versionId, savedPricing);
+  }
+  if (version !== 'custom' && activeOrder?.pricing && !pricingByVersion.custom) {
+    pricingByVersion.custom = createPricing(activeOrder.pricing);
+  }
+  pricing = activeOrder?.status === 'submitted' ? createPricing(activeOrder.pricing) : (pricingByVersion[version] ??= createPricing());
+  previewTier = null;
   const { selections } = currentConfiguration();
   openChapter = step === 'review' && !selections.has('mention') ? selections.keys().next().value ?? '' : 'mention';
   saveMessage = null;
@@ -572,7 +633,7 @@ function saveOrder(status) {
       return;
     }
     const record = {
-      id: activeOrder?.id ?? crypto.randomUUID(), status, customer: customer.trim(), version, pricing,
+      id: activeOrder?.id ?? crypto.randomUUID(), status, customer: customer.trim(), version, pricing, pricingByVersion,
       createdAt: activeOrder?.createdAt ?? now, updatedAt: now, submittedAt: submitting ? now : undefined,
       configuration: snapshot(configuration), custom: snapshot(custom), quote: quoteSnapshot(quote),
     };
@@ -613,6 +674,7 @@ function controlField(input) {
 }
 
 function setPricingValue(input, value) {
+  if (version !== 'custom' || step !== 'options') return;
   const field = controlField(input);
   const normalized = readPricingValue(field, value);
   if (normalized === undefined || normalized === field.value) return;
@@ -623,13 +685,8 @@ function setPricingValue(input, value) {
   else updatePricingResults();
 }
 
-function editConfiguration() {
-  if (version === 'custom') return;
-  custom = getVersionQuote(version, custom);
-  version = 'custom';
-}
-
 function openWordEstimate(id, triggerId) {
+  if (version !== 'custom' || activeOrder?.status === 'submitted') return;
   const chapter = quoteCatalog.find(option => option.id === id);
   const selectedTier = getVersionQuote(version, custom).selections.get(id);
   const tier = selectedTier ?? 'basic';
@@ -781,8 +838,9 @@ root.addEventListener('change', event => {
   const { chapter } = event.target.dataset;
   if (event.target.name === 'order-version') {
     version = event.target.value;
-  } else if (chapter) {
-    editConfiguration();
+    pricing = pricingByVersion[version] ??= createPricing();
+    previewTier = null;
+  } else if (chapter && version === 'custom' && step === 'options') {
     if (event.target.checked) custom.selections.set(chapter, 'basic');
     else custom.selections.delete(chapter);
   } else return;
@@ -820,12 +878,15 @@ root.addEventListener('click', async event => {
       toggleChapter(control, value);
       break;
     case 'tier':
-      if (getVersionQuote(version, custom).selections.get(openChapter) === value) break;
-      editConfiguration();
+      if (version !== 'custom' || step !== 'options' || custom.selections.get(openChapter) === value) break;
       custom.selections.set(openChapter, value);
       updateQuote();
       break;
+    case 'preview-tier':
+      showTierPreview(value);
+      break;
     case 'change-quantity': {
+      if (version !== 'custom' || step !== 'options') break;
       const input = document.getElementById(control.dataset.field);
       const { value: current, min, max } = controlField(input);
       const next = Math.min(max, Math.max(min, current + Number(value)));
@@ -834,6 +895,7 @@ root.addEventListener('click', async event => {
       break;
     }
     case 'reset-words':
+      if (version !== 'custom' || step !== 'options') break;
       delete pricing.chapters[value].words;
       updateQuote();
       document.getElementById(`order-param-${value}-words`)?.focus({ preventScroll: true });
@@ -869,7 +931,7 @@ root.addEventListener('click', async event => {
     case 'example': {
       const chapter = quoteCatalog.find(option => option.id === openChapter);
       const configuration = currentConfiguration();
-      const example = reportExample(chapter, configuration.selections.get(openChapter));
+      const example = reportExample(chapter, displayedTier(configuration.selections.get(openChapter)));
       exampleDialog.querySelector('h2').textContent = example.title;
       const image = exampleDialog.querySelector('img');
       image.src = example.src;

@@ -8,58 +8,74 @@
   <title>360 AI营销</title>
   <link rel="icon" href="./assets/favicon.png">
   <link rel="stylesheet" href="./assets/product-navigation.css?v=20261208-rail-selected">
-  <link rel="stylesheet" href="./assets/ai-marketing.css?v=20261208-marketing-home">
+  <link rel="stylesheet" href="./assets/ai-marketing.css?v=20261209-natural-flow">
   <script>try { document.documentElement.classList.toggle('dark', localStorage.getItem('geo-fusion-theme') === 'dark'); } catch {}</script>
-  <script src="./assets/product-navigation.js?v=20261208-overview-entry" defer></script>
+  <script src="./assets/product-navigation.js?v=20261209-geo-home" defer></script>
+  <script src="./assets/ai-marketing-motion.js?v=20261209-natural-flow" defer></script>
 </head>
 <body class="product-workspace marketing-home" data-product="marketing">
-  <main aria-labelledby="marketing-title">
-    <header class="marketing-hero">
-      <div class="marketing-inner marketing-hero-layout">
-        <div>
-          <h1 id="marketing-title">360 AI营销</h1>
-          <p class="marketing-lead">面向 AI 搜索的企业营销平台</p>
-          <p class="marketing-intro">帮助企业把产品与服务资料整理成可被搜索和引用的内容，通过官网、社媒和智能体，让客户找到品牌、了解业务并发起咨询。</p>
-        </div>
-        <div class="marketing-brand" aria-hidden="true">
-          <img src="./assets/favicon.png" alt="" width="130" height="130">
-        </div>
-      </div>
-    </header>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-geo" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5M3 16l9 5 9-5"/>
+    </symbol>
+    <symbol id="icon-website" viewBox="0 0 24 24">
+      <path d="M12 19H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 9h18M6 6.5h.01m3 0h.01M14 12l7.5 4-3.5 1-1.5 3.5L14 12Z"/>
+    </symbol>
+    <symbol id="icon-social" viewBox="0 0 24 24">
+      <path d="M20 11.5a7 7 0 0 1-7 7h-4l-5 3 1.5-5A7 7 0 0 1 11 4.5h2a7 7 0 0 1 7 7ZM8 11.5h.01m3.5 0h.01m3.5 0h.01"/>
+    </symbol>
+    <symbol id="icon-agent" viewBox="0 0 24 24">
+      <path d="M12 7V3m0 0h.01M6 8h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM2 13h2m16 0h2m-13-1v2m6-2v2"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15m-6-6 6 6-6 6"/>
+    </symbol>
+  </svg>
 
-    <section class="marketing-inner marketing-portfolio" aria-labelledby="marketing-portfolio-title">
-      <h2 id="marketing-portfolio-title">产品矩阵</h2>
-      <ul class="marketing-products">
-        <li>
-          <a class="marketing-product" data-product-link="geo" href="./lite-report.html?tab=analysis#overview">
-            <h3>GEO</h3>
-            <p>查看品牌在 AI 回答中的提及、引用和排名，结合企业知识与内容改进品牌表现。</p>
-            <span class="marketing-product-action">进入 GEO <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="marketing-product" data-product-link="website" href="./ai-website.html">
-            <h3>AI官网</h3>
-            <p>用企业资料建设官网和城市分站，展示产品与服务，承接访问和咨询。</p>
-            <span class="marketing-product-action">进入 AI官网 <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="marketing-product" data-product-link="social" href="./social-marketing.html">
-            <h3>社媒营销</h3>
-            <p>围绕社交平台策划选题、制作品牌内容，维护日常发布和用户互动。</p>
-            <span class="marketing-product-action">了解社媒营销 <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="marketing-product" data-product-link="agent" href="./lite-agent.html?tab=jikeAgent">
-            <h3>Agent市场</h3>
-            <p>在客服、业务咨询等场景中使用智能体，帮助客户获得及时、准确的答复。</p>
-            <span class="marketing-product-action">进入 Agent市场 <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-      </ul>
-    </section>
+  <main class="stage" aria-labelledby="marketing-title">
+    <canvas class="tracks" aria-hidden="true"></canvas>
+    <canvas class="tracks ambient-tracks" aria-hidden="true"></canvas>
+    <div class="composition">
+      <header class="hero">
+        <div class="copy">
+          <h1 id="marketing-title">360 AI营销</h1>
+          <p class="lead">面向企业营销获客的AI营销产品中心</p>
+          <p class="intro">通过 GEO 优化，让企业的产品与服务内容更易被 AI 搜索和引用。<br class="desktop-break"><span class="keep-together">结合官网、</span>社媒和智能体，让客户找到品牌、了解业务并发起咨询。</p>
+        </div>
+        <div class="brand" aria-hidden="true">
+          <img class="orbit" src="./assets/ai-marketing-orbit.png" alt="" fetchpriority="high">
+          <img class="logo" src="./assets/favicon.png" alt="" width="200" height="200">
+        </div>
+      </header>
+
+      <nav class="products" aria-label="产品矩阵">
+        <a class="product geo" data-product-link="geo" href="./lite-report.html?tab=analysis#overview">
+          <svg class="product-icon" aria-hidden="true"><use href="#icon-geo"/></svg>
+          <span class="product-name">GEO</span>
+          <span class="product-summary">AI 搜索可见度</span>
+          <svg class="product-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+        <a class="product website" data-product-link="website" href="./ai-website.html">
+          <svg class="product-icon" aria-hidden="true"><use href="#icon-website"/></svg>
+          <span class="product-name">AI官网</span>
+          <span class="product-summary">建站与访客承接</span>
+          <svg class="product-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+        <a class="product social" data-product-link="social" href="./social-marketing.html">
+          <svg class="product-icon" aria-hidden="true"><use href="#icon-social"/></svg>
+          <span class="product-name">社媒营销</span>
+          <span class="product-summary">内容与渠道运营</span>
+          <svg class="product-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+        <a class="product agent" data-product-link="agent" href="./lite-agent.html?tab=jikeAgent">
+          <svg class="product-icon" aria-hidden="true"><use href="#icon-agent"/></svg>
+          <span class="product-name">Agent市场</span>
+          <span class="product-summary">智能咨询与服务</span>
+          <svg class="product-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+      </nav>
+
+    </div>
   </main>
 </body>
 </html>

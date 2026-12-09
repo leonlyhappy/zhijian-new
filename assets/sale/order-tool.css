@@ -275,6 +275,7 @@
   cursor: pointer;
 }
 .order-chapter-check { display: grid; place-items: center; flex: none; width: 28px; min-height: 32px; margin-inline-start: -6px; cursor: pointer; }
+.order-chapter-check:has(input:disabled), .order-chapter-check input:disabled { cursor: default; }
 .order-chapter-row h3 { flex: 1; min-width: 0; margin: 0; font-size: inherit; }
 #order-tool .order-chapter-row button {
   display: flex;
@@ -292,6 +293,7 @@
 .order-chapter-row button:hover .order-chapter-title { color: var(--order-accent-ink); }
 .order-chapter-trailing { display: flex; align-items: center; gap: 8px; flex: none; margin-inline-start: auto; }
 #order-tool .order-tier-badge[data-tier='basic'] { background: var(--sale-subtle); color: var(--sale-muted); box-shadow: none; }
+#order-tool .order-unincluded { background: var(--sale-surface); color: var(--sale-muted); box-shadow: inset 0 0 0 1px var(--sale-rule); }
 .order-chevron {
   flex: none;
   width: 18px;
@@ -335,6 +337,7 @@
     color-mix(in srgb, var(--sale-pink) 64%, var(--order-accent-ink)) 100%);
   color: var(--order-button-text);
 }
+#order-tool .order-tier-preview button[aria-pressed='true'] { border-color: var(--order-selected-rule); background: var(--order-selected); color: var(--order-accent-ink); }
 .order-tier-label { display: grid; gap: 1px; }
 .order-tier-label strong { font-size: 16px; font-weight: 680; line-height: 1.25; }
 .order-tier-label small { color: var(--sale-muted); font-size: var(--sale-caption-size); overflow-wrap: anywhere; }
@@ -350,10 +353,12 @@
   font-size: 11px;
   font-weight: 600;
 }
+.order-tier-preview .order-tier-selected { background: var(--order-selected); color: var(--order-accent-ink); }
+.order-tier-preview [aria-pressed='true'] .order-tier-selected { background: var(--sale-surface); }
 @media (prefers-reduced-motion: no-preference) {
   .order-chapter[data-chapter-opening] > .order-chapter-expand { animation: order-chapter-expand .18s ease-out both; }
   .order-chapter[data-chapter-opening] .order-chevron { animation: order-chevron-open .18s ease-out; }
-  .order-tier-tabs [aria-pressed='true']::after {
+  .order-tier-tabs:not(.order-tier-preview) [aria-pressed='true']::after {
     content: '';
     position: absolute;
     inset: -1px;

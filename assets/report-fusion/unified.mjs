@@ -69,7 +69,7 @@ const overviewChapter = ['overview', 'GEO 增长总览', NetworkIcon];
 export function getReportChapter(active) {
   if (active === 'overview') return overviewChapter;
   const chapter = active === 'citations' ? 'sources' : active;
-  return chapters.find(([id]) => id === chapter) ?? chapters[0];
+  return chapters.find(([id]) => id === chapter) ?? overviewChapter;
 }
 
 const mentionSections = ['overview', 'keywords'];

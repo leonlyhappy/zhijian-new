@@ -4,7 +4,7 @@ import {
 import { demoArticle } from './mock.mjs?v=20261207-advanced-access';
 import { enterpriseArticle } from './enterprise.mjs?v=20261207-2';
 import { isReportTierLocked } from './advanced-access.mjs?v=20261208-report-home';
-import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261208-report-home';
+import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261209-direct-overview';
 import { WorkspaceHeader } from './workspace-header.mjs';
 
 const { createElement: h, useEffect, useState } = React;
@@ -175,7 +175,7 @@ function App() {
   const showChapterTabs = !companyPage && !overview && report === 'unified';
 
   return h('div', { className: 'fusion', id: 'overview' },
-    h(Header, { audience, onReport: () => navigate(audience) }),
+    h(Header, { audience, onReport: () => navigate(audience, 'unified', 'overview') }),
     article ? h('main', { className: 'fusion-demo-page' },
       h('p', null, `${article.media_name} · 演示文章`), h('h1', null, article.title),
       h('p', null, '先梳理办公人数、预算和日常动线，再核对类似项目的选材、工期及交付清单。'),

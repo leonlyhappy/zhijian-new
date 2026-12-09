@@ -11,8 +11,8 @@
     var mode = new URLSearchParams(location.search).get('mode') === 'service' ? 'service' : 'lite';
     var session = { mode: mode, account: account, name: account, loginAt: Date.now() };
     try { localStorage.setItem('geo_html_session', JSON.stringify(session)); } catch (error) {}
-    var query = new URLSearchParams({ tab: 'analysis', demo: mode, account: account });
+    var query = new URLSearchParams({ tab: 'home', demo: mode, account: account });
     if (uiVersion) query.set('ui', uiVersion);
-    location.replace(mode + '-report.html?' + query + '#overview');
+    location.replace(mode + '-dashboard.html?' + query);
   }, true);
 })();

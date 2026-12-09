@@ -113,18 +113,12 @@ function workspaceHref(prefix, page, tab) {
   return `./${prefix}-${page}.html?${query}`;
 }
 
-function Header({ audience, isHome, onHome, onReport }) {
+function Header({ audience, onReport }) {
   const prefix = defaultAudience === 'lite' ? 'lite' : 'service';
-  const home = workspaceHref(prefix, 'report', 'analysis') + '#overview';
-  const openHome = event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (isHome) window.scrollTo(0, 0);
-    else onHome(home);
-  };
+  const home = workspaceHref(prefix, 'dashboard', 'home');
   return h(WorkspaceHeader, { home, navLabel: 'GEO 导航', salesURL: () => salesOrderURL(audience) },
-    h('a', { href: home, 'aria-current': isHome ? 'page' : undefined, onClick: openHome }, h('span', null, '首页')),
-    h('button', { type: 'button', 'aria-current': isHome ? undefined : 'page', onClick: onReport }, h('span', null, 'GEO增长看板')),
+    h('a', { href: home }, h('span', null, '首页')),
+    h('button', { type: 'button', 'aria-current': 'page', onClick: onReport }, h('span', null, 'GEO增长看板')),
     h('a', { href: workspaceHref(prefix, 'company', 'company') }, '知识库'),
     h('a', { href: workspaceHref(prefix, 'keywords', 'keywords') }, '工作台'));
 }
@@ -181,8 +175,7 @@ function App() {
   const showChapterTabs = !companyPage && !overview && report === 'unified';
 
   return h('div', { className: 'fusion', id: 'overview' },
-    h(Header, { audience, isHome: overview && !article,
-      onHome: home => openRoute(new URL(home, location.href)), onReport: () => navigate(audience) }),
+    h(Header, { audience, onReport: () => navigate(audience) }),
     article ? h('main', { className: 'fusion-demo-page' },
       h('p', null, `${article.media_name} · 演示文章`), h('h1', null, article.title),
       h('p', null, '先梳理办公人数、预算和日常动线，再核对类似项目的选材、工期及交付清单。'),

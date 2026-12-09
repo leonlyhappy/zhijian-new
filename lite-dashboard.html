@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lite版 - 汇优化 GEO</title>
+<link rel="icon" href="./assets/favicon.png">
+<link rel="stylesheet" href="./assets/cms/cms.css">
+<link rel="stylesheet" href="./assets/cms/workspace.css?v=20261209-restore-geo-home">
+<script>
+const homeURL = new URL(location.href);
+if (!homeURL.searchParams.has('tab')) {
+  homeURL.searchParams.set('tab', 'home');
+  history.replaceState(null, '', homeURL);
+}
+</script>
+<link rel="stylesheet" href="./assets/product-navigation.css?v=20261208-rail-selected">
+<script src="./assets/product-navigation.js?v=20261209-restore-geo-home" defer></script>
+</head>
+<body class="workspace-theme product-workspace"><div id="root"></div><script src="./assets/cms/cms.js?v=20261209-restore-geo-home"></script></body>
+</html>

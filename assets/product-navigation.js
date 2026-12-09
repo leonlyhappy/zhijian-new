@@ -7,9 +7,9 @@
   const modeQuery = service ? '?mode=service' : '';
   const script = document.currentScript;
   const revision = script?.src && new URL(script.src).searchParams.get('v');
-  const homeQuery = new URLSearchParams({ tab: 'analysis' });
+  const homeQuery = new URLSearchParams({ tab: 'home' });
   if (revision) homeQuery.set('ui', revision);
-  const geoHome = `./${prefix}-report.html?${homeQuery}#overview`;
+  const geoHome = `./${prefix}-dashboard.html?${homeQuery}`;
   const products = [
     { id: 'geo', label: 'GEO', href: geoHome,
       icon: 'M3 19h18M5 15l5-5 4 4 6-8m-5 0h5v5' },

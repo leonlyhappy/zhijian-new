@@ -105,11 +105,24 @@ html:has(body.workspace-theme) {
   background: var(--workspace-primary);
 }
 
-.workspace-theme .workspace-home {
+.workspace-theme .workspace-home,
+.workspace-home-entry #root:empty {
   --workspace-home-wash:
     linear-gradient(180deg, transparent 25vw, var(--workspace-page) 39vw),
     linear-gradient(90deg, var(--workspace-page) 12%,
       color-mix(in srgb, var(--workspace-page) 45%, transparent) 66%, var(--workspace-page));
+}
+
+.workspace-home-entry #root:empty {
+  --startup-header-height: var(--workspace-nav-height);
+  min-height: 100dvh;
+  background: linear-gradient(var(--workspace-header), var(--workspace-header)) top / 100% var(--startup-header-height) no-repeat,
+    var(--workspace-home-wash) center var(--startup-header-height) / 100% auto no-repeat,
+    var(--workspace-home-art) center var(--startup-header-height) / 100% auto no-repeat;
+}
+
+@media (max-width: 1024px) {
+  .workspace-home-entry #root:empty { --startup-header-height: calc(var(--workspace-nav-height) + 42px); }
 }
 
 .workspace-theme .workspace-home h1 { background: none; color: var(--workspace-accent); }

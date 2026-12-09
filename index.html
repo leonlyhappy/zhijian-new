@@ -10,7 +10,7 @@
       session = JSON.parse(localStorage.getItem('geo_html_session') || 'null');
     } catch {}
     const home = session?.mode === 'service' ? 'service-dashboard.html' : 'lite-dashboard.html';
-    location.replace(session ? home + '?tab=home&ui=20261209-restore-geo-home' : 'login.html');
+    location.replace(session ? home + '?tab=home&ui=20261209-default-light' : 'login.html');
   </script>
 </head>
 <body data-page="index"></body>

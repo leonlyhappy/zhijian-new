@@ -109,7 +109,7 @@ function Node({ id, tone, title, icon, chapter, tier, enterprise, onChapter, hel
 const routes = [
   { from: 'content', to: 'sources', direction: 'down', tone: 'violet', label: '发布分发', start: .42, end: .46 },
   { from: 'sources', to: 'answers', tone: 'violet', label: '回答引用', start: .53, end: .69 },
-  { from: 'search', to: 'answers', tone: 'blue', label: '搜索关注', start: .49, end: .97 },
+  { from: 'answers', to: 'search', direction: 'down', tone: 'blue', label: '带动搜索增长', start: .5, end: .5 },
   { from: 'answers', to: 'website', tone: 'teal', label: '官网链接', start: .28, end: .43 },
   { from: 'answers', to: 'touch', tone: 'orange', label: 'AI 直接展示', start: .53, end: .55 },
   { from: 'answers', to: 'product', tone: 'orange', label: '商品推荐', start: .85, end: .40 },
@@ -138,8 +138,14 @@ function Connections({ canvas, active }) {
     const cards = [...board.querySelectorAll('.ov-node')];
     const measure = () => setGeometry({
       width: board.clientWidth, height: board.clientHeight,
-      boxes: Object.fromEntries(cards.map(card => [card.dataset.node,
-        { x: card.offsetLeft, y: card.offsetTop, w: card.offsetWidth, h: card.offsetHeight }])),
+      boxes: Object.fromEntries(cards.map(card => {
+        const stack = card.offsetParent === board ? null : card.offsetParent;
+        return [card.dataset.node, {
+          x: card.offsetLeft + (stack?.offsetLeft ?? 0),
+          y: card.offsetTop + (stack?.offsetTop ?? 0),
+          w: card.offsetWidth, h: card.offsetHeight,
+        }];
+      })),
     });
     measure();
     const observer = new ResizeObserver(measure);
@@ -156,11 +162,13 @@ function Connections({ canvas, active }) {
         h('path', { d: 'M0 0 L7 3.5 L0 7 Z', fill: 'currentColor' })))),
       routes.map(route => h('path', { key: `${route.from}-${route.to}`, className: 'ov-route',
         d: routePoints(route, geometry.boxes).d, 'data-tone': route.tone,
+        'data-to': route.to,
         'data-active': route.from === active || route.to === active || undefined,
         markerEnd: `url(#ov-arrow-${route.tone})` }))),
     routes.filter(route => route.label).map(route => {
       const { x, y } = routePoints(route, geometry.boxes);
       return h('span', { key: route.label, className: 'ov-route-label', 'data-tone': route.tone,
+        'data-to': route.to,
         'data-active': route.from === active || route.to === active || undefined,
         'data-direction': route.direction, style: { left: x, top: y } }, route.label);
     }));
@@ -199,43 +207,44 @@ export function GrowthOverview({ enterprise, onChapter }) {
             metric('信源引用率', data.citation, { icon: 'Link2' }),
             h(AdvancedMetric, { label: '自有信源引用率', value: data.owned, chapter: 'sources', icon: 'Link2',
               className: 'ov-linked-line', ...details })))),
-        h(Node, node({ id: 'search', tone: 'blue', title: '搜索需求', icon: 'Search', chapter: 'journey' }),
-          h('div', { className: 'ov-surface' }, h(Grid, { cols: 1, className: 'ov-inline-value' },
-            metric('搜索量', data.search, { bars: 3 })))),
-        h(Node, node({ id: 'answers', tone: 'blue', title: 'AI 回答与推荐', icon: 'Activity', chapter: 'mention' }),
-          h('div', { className: 'ov-surface ov-answer-main' },
-            h(Grid, { cols: 1 }, metric('品牌收录次数', data.mentions, {
-              featured: true, bars: 4, icon: 'Layers',
-            })),
-            h(Grid, { cols: 3, className: 'ov-divided' },
-              metric('品牌提及率', data.mentionRate),
-              metric('前三率', data.topThree),
-              h(AdvancedMetric, { label: '全链提及率', value: data.chain, chapter: 'mention', ...details }))),
-          h('div', { className: 'ov-surface ov-answer-detail' },
-            h(CardTitle, { title: '舆情与内容', icon: 'MessageCircle', chapter: 'sentiment', sub: true, ...details }),
-            h(Grid, { cols: 3, className: 'ov-divided' },
-              metric('中正率', data.neutral), metric('正面提及率', data.positive), metric('负面提及率', data.negative)),
-            h('div', { className: 'ov-answer-extra', 'data-locked': !enterprise || undefined },
-              h(LinkedMetricLabel, { label: '目标信息曝光率', chapter: 'sentiment', tier: 'advanced', locked: !enterprise, ...details }),
-              enterprise ? h('strong', null, data.claim)
-                : h(LockedStatus, { link: { label: '目标信息曝光率', chapter: 'sentiment', tier: 'advanced', ...details } }))),
-          h('div', { className: 'ov-surface ov-answer-detail ov-rivals' },
-            h(CardTitle, { title: '竞品对比', icon: 'Swords', chapter: 'competitors', sub: true, ...details }),
-            h('dl', null,
-              h('div', null, h('dt', null, h(OverviewMetricHelp, { label: '竞品提及率' })),
-                h('dd', null, h('strong', null, data.rivalRate)),
-                h('dt', { className: 'ov-rival-gap-label' }, h(OverviewMetricHelp, { label: '提及差' })),
-                h('dd', { className: 'ov-rival-gap' },
-                  h('strong', null, data.rateGap), h('small', null, '个百分点'))),
-              h('div', null, h('dt', null, h(OverviewMetricHelp, { label: '平均排名' })),
-                h('dd', null, '本品 ', h('strong', null, data.ranks[0]),
-                ' 位 / 竞品 ', h('strong', null, data.ranks[1]), ' 位')),
-              h('div', { 'data-locked': !enterprise || undefined }, h('dt', null,
-                h(LinkedMetricLabel, { label: '赶超率', chapter: 'competitors', tier: 'advanced', locked: !enterprise, ...details })),
-                h('dd', null, enterprise
-                  ? h(Fragment, null, '提及 ', h('strong', null, data.overtake[0]), ' / 排名 ', h('strong', null, data.overtake[1]))
-                  : h(Fragment, null, h('span', { className: 'ov-locked-context' }, '提及 / 排名'),
-                    h(LockedStatus, { link: { label: '赶超率', chapter: 'competitors', tier: 'advanced', ...details } }))))))),
+        h('div', { className: 'ov-answer-stack' },
+          h(Node, node({ id: 'answers', tone: 'blue', title: 'AI 回答与推荐', icon: 'Activity', chapter: 'mention' }),
+            h('div', { className: 'ov-surface ov-answer-main' },
+              h(Grid, { cols: 1 }, metric('品牌收录次数', data.mentions, {
+                featured: true, bars: 4, icon: 'Layers',
+              })),
+              h(Grid, { cols: 3, className: 'ov-divided' },
+                metric('品牌提及率', data.mentionRate),
+                metric('前三率', data.topThree),
+                h(AdvancedMetric, { label: '全链提及率', value: data.chain, chapter: 'mention', ...details }))),
+            h('div', { className: 'ov-surface ov-answer-detail' },
+              h(CardTitle, { title: '舆情与内容', icon: 'MessageCircle', chapter: 'sentiment', sub: true, ...details }),
+              h(Grid, { cols: 3, className: 'ov-divided' },
+                metric('中正率', data.neutral), metric('正面提及率', data.positive), metric('负面提及率', data.negative)),
+              h('div', { className: 'ov-answer-extra', 'data-locked': !enterprise || undefined },
+                h(LinkedMetricLabel, { label: '目标信息曝光率', chapter: 'sentiment', tier: 'advanced', locked: !enterprise, ...details }),
+                enterprise ? h('strong', null, data.claim)
+                  : h(LockedStatus, { link: { label: '目标信息曝光率', chapter: 'sentiment', tier: 'advanced', ...details } }))),
+            h('div', { className: 'ov-surface ov-answer-detail ov-rivals' },
+              h(CardTitle, { title: '竞品对比', icon: 'Swords', chapter: 'competitors', sub: true, ...details }),
+              h('dl', null,
+                h('div', null, h('dt', null, h(OverviewMetricHelp, { label: '竞品提及率' })),
+                  h('dd', null, h('strong', null, data.rivalRate)),
+                  h('dt', { className: 'ov-rival-gap-label' }, h(OverviewMetricHelp, { label: '提及差' })),
+                  h('dd', { className: 'ov-rival-gap' },
+                    h('strong', null, data.rateGap), h('small', null, '个百分点'))),
+                h('div', null, h('dt', null, h(OverviewMetricHelp, { label: '平均排名' })),
+                  h('dd', null, '本品 ', h('strong', null, data.ranks[0]),
+                  ' 位 / 竞品 ', h('strong', null, data.ranks[1]), ' 位')),
+                h('div', { 'data-locked': !enterprise || undefined }, h('dt', null,
+                  h(LinkedMetricLabel, { label: '赶超率', chapter: 'competitors', tier: 'advanced', locked: !enterprise, ...details })),
+                  h('dd', null, enterprise
+                    ? h(Fragment, null, '提及 ', h('strong', null, data.overtake[0]), ' / 排名 ', h('strong', null, data.overtake[1]))
+                    : h(Fragment, null, h('span', { className: 'ov-locked-context' }, '提及 / 排名'),
+                      h(LockedStatus, { link: { label: '赶超率', chapter: 'competitors', tier: 'advanced', ...details } }))))))),
+          h(Node, node({ id: 'search', tone: 'blue', title: '搜索需求', icon: 'Search', chapter: 'journey' }),
+            h('div', { className: 'ov-surface' }, h(Grid, { cols: 1, className: 'ov-inline-value' },
+              metric('搜索量', data.search, { bars: 3 }))))),
         h(Node, node({ id: 'website', tone: 'teal', title: '官网承接', icon: 'Globe', chapter: 'website' }),
           h('div', { className: 'ov-surface' },
             h(Grid, { cols: 2, className: 'ov-divided' },

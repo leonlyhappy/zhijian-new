@@ -385,6 +385,26 @@ html.dark .mention-overview {
   font-size: 13px;
   font-weight: 650;
 }
+.fusion-page .unified-report button[aria-label$="指标说明"] {
+  --wr-icon-muted: #7fa6ca;
+  --wr-primary-bg: var(--clear-tint);
+  --wr-primary-text: var(--clear-accent);
+}
+.fusion-page .unified-report button[aria-label$="指标说明"] + [role="tooltip"] {
+  --wr-tooltip-bg: #283e57;
+  box-shadow: 0 6px 22px #1b344029;
+  transform: translate(var(--metric-tooltip-x, 0px), var(--metric-tooltip-y, 0px));
+}
+.dark .fusion-page .unified-report button[aria-label$="指标说明"] {
+  --wr-icon-muted: var(--clear-muted);
+}
+.dark .fusion-page .unified-report button[aria-label$="指标说明"] + [role="tooltip"] {
+  --wr-tooltip-bg: #1f1f1f;
+  box-shadow: 0 6px 22px #0009;
+}
+.unified-journey article > div:has(> a[data-company-address-entry]) {
+  top: 34px;
+}
 .mention-kpi-label [role="tooltip"] { max-width: min(245px, 70vw); }
 .mention-kpi-main {
   display: flex;

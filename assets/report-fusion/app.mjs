@@ -4,7 +4,7 @@ import {
 import { demoArticle } from './mock.mjs?v=20261207-advanced-access';
 import { enterpriseArticle } from './enterprise.mjs?v=20261207-2';
 import { isReportTierLocked } from './advanced-access.mjs?v=20261208-report-home';
-import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261209-direct-overview';
+import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261209-overview-search-flow';
 import { WorkspaceHeader } from './workspace-header.mjs';
 
 const { createElement: h, useEffect, useState } = React;
@@ -162,7 +162,51 @@ function CompanyDemo({ focus, onClose }) {
     h('button', { type: 'button', className: 'fusion-button', onClick: onClose }, '返回数据报告'));
 }
 
+function useMetricTooltipBounds() {
+  useEffect(() => {
+    let trigger;
+    let frame;
+    const measure = () => {
+      const tooltip = trigger?.nextElementSibling;
+      if (!tooltip?.matches('[role="tooltip"]') || !tooltip.getClientRects().length) return;
+      tooltip.style.removeProperty('--metric-tooltip-x');
+      tooltip.style.removeProperty('--metric-tooltip-y');
+      const rect = tooltip.getBoundingClientRect();
+      const edge = 8;
+      const contentRight = document.body.getBoundingClientRect().right;
+      const x = Math.max(edge - rect.left, Math.min(0, contentRight - edge - rect.right));
+      const y = rect.bottom > window.innerHeight - edge
+        ? Math.max(edge - rect.top, trigger.getBoundingClientRect().top - edge - rect.bottom)
+        : 0;
+      tooltip.style.setProperty('--metric-tooltip-x', `${x}px`);
+      tooltip.style.setProperty('--metric-tooltip-y', `${y}px`);
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    };
+    const activate = event => {
+      const button = event.target.closest('.unified-report button[aria-label$="指标说明"]');
+      if (!button) return;
+      trigger = button;
+      schedule();
+    };
+    document.addEventListener('pointerover', activate);
+    document.addEventListener('focusin', activate);
+    window.addEventListener('scroll', schedule, true);
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener('pointerover', activate);
+      document.removeEventListener('focusin', activate);
+      window.removeEventListener('scroll', schedule, true);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+}
+
 function App() {
+  useMetricTooltipBounds();
   const [route, navigate, switchAudience, switchChapterTab, switchAccessView, openRoute] = useReportRoute();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const query = new URLSearchParams(location.search);

@@ -4,7 +4,7 @@ import {
 import { demoArticle } from './mock.mjs?v=20261207-advanced-access';
 import { enterpriseArticle } from './enterprise.mjs?v=20261207-2';
 import { isReportTierLocked } from './advanced-access.mjs?v=20261208-report-home';
-import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261209-overview-search-flow';
+import { getReportChapter, UnifiedReport } from './unified.mjs?v=20261211-search-compact';
 import { WorkspaceHeader } from './workspace-header.mjs';
 
 const { createElement: h, useEffect, useState } = React;

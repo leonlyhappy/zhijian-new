@@ -1,7 +1,7 @@
 import {
   React, ReportMotionScope, ReportNumber, ResponsiveChart, ReportComposedChart, ChartBar, ChevronDownIcon,
 } from './release.mjs?v=20261208-report-home';
-import { OverviewMetricHelp } from './overview-metric-help.mjs?v=20261208-report-home';
+import { OverviewMetricHelp } from './overview-metric-help.mjs?v=20261211-domestic-search';
 
 const { createElement: h, Fragment, useEffect, useRef, useState } = React;
 const trend = [3, 4, 4, 6, 8, 8, 12, 11, 15, 17, 17, 21];
@@ -10,7 +10,12 @@ const icons = './assets/sale/quote-icons.svg?v=20261207-1';
 // Shares the illustrative values and scope of the approved overview design.
 const data = {
   core: 36, expanded: 288, published: 86, indexed: 61, coverage: '79.4%',
-  sources: 24, citation: '27.9%', owned: '40.6%', search: '4,380',
+  sources: 24, citation: '27.9%', owned: '40.6%',
+  domesticSearchVolume: '5,280',
+  searchIndices: [
+    { label: '百度搜索指数', value: '286' },
+    { label: '360 搜索指数', value: '118' },
+  ],
   mentions: '1,184', mentionRate: '64.0%', topThree: '38.0%', chain: '51.0%',
   neutral: '91.0%', positive: '71.0%', negative: '9.0%', claim: '46.2%',
   rivalRate: '55.0%', rateGap: '+9.0', ranks: ['2.3', '3.0'], overtake: ['58.3%', '83.3%'],
@@ -44,6 +49,15 @@ function Metric({ label, value, unit, icon, bars, featured = false }) {
 
 function Grid({ cols = 2, children, className = '' }) {
   return h('dl', { className: `ov-grid ${className}`, style: { '--ov-cols': cols } }, children);
+}
+
+function SearchDemand() {
+  return h('div', { className: 'ov-surface' },
+    h(Grid, { cols: 1, className: 'ov-search-total' },
+      h(Metric, { label: '搜索量合计', value: data.domesticSearchVolume, unit: '次' })),
+    h('p', { className: 'ov-search-note' }, '国内搜索引擎'),
+    h(Grid, { className: 'ov-search-indices ov-divided' }, data.searchIndices.map(({ label, value }) =>
+      h(Metric, { key: label, label, value }))));
 }
 
 function ReportLink({ chapter, tier = 'basic', enterprise, onChapter, children, ...attributes }) {
@@ -243,8 +257,7 @@ export function GrowthOverview({ enterprise, onChapter }) {
                     : h(Fragment, null, h('span', { className: 'ov-locked-context' }, '提及 / 排名'),
                       h(LockedStatus, { link: { label: '赶超率', chapter: 'competitors', tier: 'advanced', ...details } }))))))),
           h(Node, node({ id: 'search', tone: 'blue', title: '搜索需求', icon: 'Search', chapter: 'journey' }),
-            h('div', { className: 'ov-surface' }, h(Grid, { cols: 1, className: 'ov-inline-value' },
-              metric('搜索量', data.search, { bars: 3 }))))),
+            h(SearchDemand))),
         h(Node, node({ id: 'website', tone: 'teal', title: '官网承接', icon: 'Globe', chapter: 'website' }),
           h('div', { className: 'ov-surface' },
             h(Grid, { cols: 2, className: 'ov-divided' },

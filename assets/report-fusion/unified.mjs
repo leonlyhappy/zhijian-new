@@ -21,7 +21,7 @@ import { AcquisitionReport } from './acquisition.mjs?v=20261208-report-home';
 import { ContentExposureReport } from './content-exposure.mjs?v=20261208-report-home';
 import { OwnedSourceReport } from './owned-source.mjs?v=20261208-report-home';
 import { CorpusCoverageReport } from './corpus-coverage.mjs?v=20261208-report-home';
-import { GrowthOverview } from './growth-overview.mjs?v=20261209-overview-search-flow';
+import { GrowthOverview } from './growth-overview.mjs?v=20261211-search-compact';
 
 const { createElement: h, useEffect, useState } = React;
 const corpId = geoDemoProfile.corp_id;

@@ -322,4 +322,9 @@ window.addEventListener("focus", async () => {
   }
 });
 await route();
+const outerFrame = window.frameElement;
+if (outerFrame?.classList.contains('website-module')) {
+  outerFrame.dataset.rendered = 'true';
+  outerFrame.dispatchEvent(new Event('zj-rendered'));
+}
 if (u.page === "sites" && new URLSearchParams(location.search).get("create") === "1") A.create();

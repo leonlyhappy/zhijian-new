@@ -91,8 +91,8 @@ export function splitCMS(source, asset, optimize) {
       })));
       return props => w.jsx(b.Suspense,{
         fallback:group === "keywords"
-          ? w.jsx("div",{role:"status",style:{height:40,lineHeight:"40px",fontSize:14,opacity:0.72},children:"正在加载筛选条件…"})
-          : w.jsx("div",{role:"status",style:{padding:32,textAlign:"center"},children:"正在加载，请稍候…"}),
+          ? w.jsx("zj-filter-loading",{})
+          : w.jsx("zj-loading",{label:group==="marketing"?"营销分析":id==="Ttt"?"定时发布":id==="V9e"?"创作发布管理":"账户信息"}),
         children:w.jsx(View,props)
       });
     }

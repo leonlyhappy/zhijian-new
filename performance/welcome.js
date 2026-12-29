@@ -29,7 +29,7 @@
     }
   }
   const scroller = view.querySelector('.workspace-home');
-  let queued;
+  let queued, finish;
   const runtime = document.getElementById('cms-runtime');
   // Keep the latest intent even when the user clicks during the first transfer.
   view.addEventListener('click', event => {
@@ -38,28 +38,25 @@
     queued = [...view.querySelectorAll('button')].indexOf(button);
     view.querySelector('[aria-busy]')?.removeAttribute('aria-busy');
     button.setAttribute('aria-busy', 'true');
-    status.style.padding = '8px 16px';
-    status.textContent = '正在加载，请稍候…';
+    const feature = {marketing:'营销分析', 'ai-create':'创作发布管理', 'ai-words':'工作台'};
+    const name = feature[button.dataset.workspaceFeature] || button.textContent.trim() || '首页';
+    finish = window.zjLoading?.begin('queued', name);
     runtime.fetchPriority = 'high';
   });
-  const status = document.createElement('div');
-  status.setAttribute('role', 'status');
-  status.style.cssText = 'position:fixed;top:72px;left:50%;z-index:50;background:var(--workspace-card);color:var(--workspace-accent);border-radius:8px;font-size:14px';
   runtime.addEventListener('error', () => {
-    status.style.padding = '8px 16px';
-    const retry = document.createElement('a');
-    retry.href = location.href;
-    retry.textContent = '加载中断，点击重试';
-    status.replaceChildren(retry);
+    window.zjLoading?.begin('queued','工作台');
+    window.zjLoading?.fail();
   });
-  view.append(status);
   root.append(view);
   const observer = new MutationObserver(() => {
     if (view.isConnected || !root.querySelector('header')) return;
     observer.disconnect();
     const home = root.querySelector('.workspace-home');
     if (home) home.scrollTop = scroller.scrollTop;
-    if (queued != null) root.querySelectorAll('button')[queued]?.click();
+    if (queued != null) {
+      root.querySelectorAll('button')[queued]?.click();
+      requestAnimationFrame(() => finish?.());
+    }
   });
   observer.observe(root, { childList: true });
 })();

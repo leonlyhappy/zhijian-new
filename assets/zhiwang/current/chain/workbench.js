@@ -161,8 +161,12 @@ export function mountChain() {
   delete v.gcLocate;
   delete v.gcRoute;
   const cleanup = fullscreen(el);
+  const finish = window.frameElement?.classList.contains('website-module')
+    ? parent.zjLoading?.begin('canvas', '目标关键词') : null;
+  if (finish) el.addEventListener('load', finish, { once: true });
   el.src = "current/chain/index.html?v=20261229-chain-selection";
   ui.geoCleanup = () => {
+    finish?.();
     cleanup();
     if (g === site()?.geo && el.chain.snapshot) v.gcState = el.chain.snapshot();
   };

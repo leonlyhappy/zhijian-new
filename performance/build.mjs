@@ -1,5 +1,5 @@
 // Build the public static site from the checked-in files, never from local QA output.
-import { build } from 'esbuild';
+import { build, transformSync } from 'esbuild';
 import sharp from 'sharp';
 import { splitCMS, reportOnly } from './cms.mjs';
 import fs from 'node:fs';
@@ -157,8 +157,14 @@ function scriptURL(ref) {
   }
   return scripts.get(file) + (version ? '?' + version : '');
 }
+// Start the feedback timer before network-bound modules, without a new request.
+// The website CSP allows this exact script only.
+const loader = transformSync(read('assets/page-loading.js'), {minify:true, charset:'utf8'}).code;
+const digest = createHash('sha256').update(loader).digest('base64');
 for (const page of pages) {
-  let html = read(page);
+  let html = read(page)
+    .replace("script-src 'self';", "script-src 'self' 'sha256-" + digest + "';")
+    .replace('<script src="./assets/page-loading.js?v=20261229"></script>', () => '<script>' + loader + '</script>');
   if (page === 'index.html' || page === 'sale.html') {
     fs.writeFileSync(out + '/' + page, html);
     continue;
@@ -195,8 +201,7 @@ for (const page of pages) {
   }
   html = packStyles(html, '.', 'href');
   if (page.endsWith('-report.html')) {
-    html = html.replace('</head>', linksFor('assets/report-fusion/app.mjs') + '</head>')
-      .replace('<div id="root"></div>', '<div id="root"><div role="status" style="padding:15vh 0;text-align:center;color:#718096">正在加载增长看板…</div></div>');
+    html = html.replace('</head>', linksFor('assets/report-fusion/app.mjs') + '</head>');
   }
   if (page.endsWith('-dashboard.html')) {
     const welcome = read('performance/welcome.html') + '<script>' + read('performance/welcome.js') + '</script>';

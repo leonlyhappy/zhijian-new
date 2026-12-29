@@ -8,12 +8,12 @@ import { createHash } from 'node:crypto';
 const reviewed = 'b2e844926fb673ad4076a0861cda6664ab2296b40488ae52922f8f174e3a250b';
 const groups = {
   controls: [[1087,2274], [2280,2297], [2405,2520], [3067,3098]],
-  keywords: [[2298,2346]],
+  keywords: [[2298,2344]],
   editor: [[2347,2404], [2521,3066], [3099,3489], [8237,8243]],
   marketing: [[3513,8236], [8244,8325], [8328,8481], [8521,8521]],
 };
 const views = {
-  keywords: ['mHe'],
+  keywords: ['fHe'],
   editor: ['V9e', 'Ttt', 'Pwn', 'Hwn'],
   marketing: ['yOn', 'Okn', 'mAn'],
 };
@@ -33,6 +33,11 @@ export function splitCMS(source, asset, optimize) {
     console.warn('New CMS build. Retaining the original runtime until its component boundaries are reviewed.');
     return optimize(source);
   }
+  // The list only needs the initial filter values. Move that one initializer
+  // next to the page size, keeping the date picker and dictionary off its path.
+  const initial = source.match(/,dHe=\{type:``,name:``,coreKeyword:``,createdAtStart:``,createdAtEnd:``\}/);
+  if (!initial) throw Error('Missing keyword filter defaults');
+  source = source.replace(initial[0], '').replace('var pHe=20;function mHe', 'var pHe=20' + initial[0] + ';function mHe');
   const tree = parse(source, { ecmaVersion: 'latest', ranges: true });
   const scope = analyze(tree, { ecmaVersion: 2024 }).scopes[1];
   const body = scope.block.body.body;
@@ -85,7 +90,9 @@ export function splitCMS(source, asset, optimize) {
         default:() => w.jsx("a",{href:location.href,children:"加载中断，点击重试"})
       })));
       return props => w.jsx(b.Suspense,{
-        fallback:w.jsx("div",{role:"status",style:{padding:32,textAlign:"center"},children:"正在加载，请稍候…"}),
+        fallback:group === "keywords"
+          ? w.jsx("div",{role:"status",style:{height:40,lineHeight:"40px",fontSize:14,opacity:0.72},children:"正在加载筛选条件…"})
+          : w.jsx("div",{role:"status",style:{padding:32,textAlign:"center"},children:"正在加载，请稍候…"}),
         children:w.jsx(View,props)
       });
     }

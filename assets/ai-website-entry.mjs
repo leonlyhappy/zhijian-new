@@ -4,14 +4,14 @@ const query = new URLSearchParams(location.search);
 const [tab, title] = websiteTabs.find(([id]) => id === query.get('tab')) ?? websiteTabs[0];
 const [section, label] = workbenchSections.find(([id]) => id === query.get('section')) ?? workbenchSections[0];
 
-if (tab === 'knowledge' || (tab === 'workspace' && section !== 'branches')) {
-  mountFrame(tab === 'knowledge' ? 'knowledge' : section);
+if (tab === 'home' || tab === 'knowledge' || (tab === 'workspace' && section !== 'branches')) {
+  mountPage(tab === 'workspace' ? section : tab);
 } else {
   // Only React pages need the report component library and its stylesheet.
   for (const link of document.querySelectorAll('link[data-report-style]')) {
     link.href = link.dataset.reportStyle;
   }
-  await import('./ai-website.mjs?v=20261229-fast');
+  await import('./ai-website.mjs?v=20261229-home');
 }
 
 function navigation(nav, items, selected, linkFor) {
@@ -26,7 +26,7 @@ function navigation(nav, items, selected, linkFor) {
   }
 }
 
-function mountFrame(page) {
+function mountPage(page) {
   const root = document.documentElement;
   root.classList.add('website-embedded');
   const shell = document.getElementById('website-frame').content.cloneNode(true);
@@ -39,17 +39,29 @@ function mountFrame(page) {
     shell.querySelector('.website-workbench-nav').remove();
   }
 
-  const frame = document.createElement('iframe');
-  frame.className = 'website-module';
-  frame.title = page === 'knowledge' ? '官网知识库' : label;
-  frame.src = moduleHref(page, query.get('create') === '1');
   const main = shell.querySelector('main');
-  main.setAttribute('aria-label', title);
-  main.append(frame);
+  let frame;
+  if (page === 'home') {
+    main.removeAttribute('class');
+    main.setAttribute('aria-labelledby', 'website-heading');
+    main.append(document.getElementById('website-home').content.cloneNode(true));
+    for (const link of main.querySelectorAll('a')) {
+      const params = new URL(link.getAttribute("href"), location.href).searchParams;
+      const target = params.get('section');
+      link.href = websiteHref(params.get('tab'), target ? { section: target } : {});
+    }
+  } else {
+    frame = document.createElement('iframe');
+    frame.className = 'website-module';
+    frame.title = page === 'knowledge' ? '官网知识库' : label;
+    frame.src = moduleHref(page, query.get('create') === '1');
+    main.setAttribute('aria-label', title);
+    main.append(frame);
+  }
 
   const toggle = shell.querySelector('.fusion-top-appearance');
   const logo = shell.querySelector('.website-wordmark img');
-  const syncFrame = () => frame.contentDocument?.documentElement.classList.toggle('dark', root.classList.contains('dark'));
+  const syncFrame = () => frame?.contentDocument?.documentElement.classList.toggle('dark', root.classList.contains('dark'));
   function setTheme(dark) {
     root.classList.toggle('dark', dark);
     root.classList.toggle('light', !dark);
@@ -59,7 +71,7 @@ function mountFrame(page) {
     syncFrame();
   }
   setTheme(root.classList.contains('dark'));
-  frame.addEventListener('load', syncFrame);
+  frame?.addEventListener('load', syncFrame);
   window.addEventListener('storage', event => {
     if (event.key === 'geo-fusion-theme') {
       setTheme(event.newValue === 'dark' || (event.newValue === 'system' && matchMedia('(prefers-color-scheme: dark)').matches));

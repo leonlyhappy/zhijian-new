@@ -1,0 +1,9 @@
+{
+  "name": "zhijian-static-build",
+  "private": true,
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "sharp": "0.34.5"
+  }
+}

@@ -1,0 +1,505 @@
+.go-overview {
+  display: grid;
+  gap: 14px;
+  container: overview / inline-size;
+  color: var(--workspace-heading);
+  font-size: 14px;
+}
+.go-overview :is(h2, h3, p) {
+  margin: 0;
+}
+.go-overview h2 {
+  font-size: 16px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.go-overview h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.go-overview small,
+.go-overview p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-weight: 400;
+}
+.go-card {
+  min-width: 0;
+  background: var(--workspace-card);
+  border: 1px solid var(--workspace-rule);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.go-card header,
+.go-compare footer,
+.go-compare footer > div,
+.go-shots .go-shot > div,
+.go-caption,
+.go-amount,
+.go-wave span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.go-card header {
+  position: static;
+  border: 0;
+  background: transparent;
+  z-index: auto;
+  padding: 0;
+  min-height: 30px;
+  gap: 12px;
+}
+.go-card header > :last-child:not(:first-child),
+.go-compare footer > .go-link {
+  margin-left: auto;
+}
+.go-overview button.go-link {
+  font-size: 13px;
+  gap: 4px;
+  padding: 2px;
+  min-height: 26px;
+  white-space: nowrap;
+}
+.go-link svg,
+.go-caption svg:last-child,
+.go-task svg,
+.go-wave svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.go-overview :is(.go-metric, .go-task, .go-wave, .go-question, .go-screen) {
+  height: auto;
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  text-align: left;
+  white-space: normal;
+  color: var(--workspace-heading);
+  font-weight: 500;
+  justify-content: flex-start;
+}
+.go-overview :is(.go-metric, .go-task, .go-wave, .go-question):hover:not(:disabled) {
+  color: var(--blue);
+  background: var(--workspace-header);
+}
+.go-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0;
+  overflow: hidden;
+}
+.go-overview .go-metric {
+  display: grid;
+  gap: 5px;
+  padding: 16px clamp(14px, 1.65vw, 26px);
+  position: relative;
+}
+.go-metric + .go-metric:before,
+.go-wave + .go-wave:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  border-left: 1px solid var(--workspace-rule);
+}
+.go-caption {
+  font-weight: 600;
+  font-size: 14px;
+  gap: 7px;
+}
+.go-caption > svg:first-child {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+}
+.go-caption > svg:last-child,
+.go-wave svg {
+  color: var(--muted);
+}
+.go-amount {
+  font-size: 13px;
+  gap: 6px;
+  min-height: 35px;
+  white-space: nowrap;
+}
+.go-amount b {
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+}
+.go-amount svg {
+  height: 18px;
+  width: 18px;
+  color: light-dark(#069875, #57dbb7);
+}
+.go-ring {
+  width: 24px;
+  height: 24px;
+  background: conic-gradient(var(--blue) var(--ready), var(--workspace-rule) 0);
+  border-radius: 50%;
+  mask: radial-gradient(circle, transparent 47%, #000 51%);
+}
+.go-middle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(345px, 1fr);
+  gap: 14px;
+}
+.go-compare,
+.go-next,
+.go-prep {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.go-compare #go-select {
+  width: auto;
+  max-width: 48%;
+  height: 30px;
+  min-height: 30px;
+  font-size: 13px;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 6px;
+  color: var(--workspace-text);
+}
+.go-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  flex: 1;
+}
+.go-shot {
+  border: 1px solid var(--workspace-rule);
+  border-radius: 8px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.go-shot:last-child {
+  border-color: color-mix(in srgb, var(--blue) 27%, var(--workspace-rule));
+}
+.go-shot > div {
+  padding: 6px 12px;
+  background: var(--workspace-header);
+  border-bottom: 1px solid var(--workspace-rule);
+}
+.go-shot:last-child > div {
+  color: var(--blue);
+  background: var(--workspace-accent-tint);
+}
+.go-shot b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.go-shot small {
+  font-size: 12px;
+  margin-left: auto;
+}
+.go-overview button.go-screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: clamp(180px, 16cqw, 290px);
+  overflow: hidden;
+  background: var(--workspace-card);
+}
+.go-screen iframe {
+  border: none;
+  width: 1280px;
+  max-width: none;
+  height: 1600px;
+  transform: scale(var(--fit, 0.24));
+  transform-origin: top left;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.go-screen:hover iframe {
+  filter: brightness(0.96);
+}
+.go-excerpt {
+  display: block;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.75;
+  font-weight: 400;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  position: absolute;
+  inset: 0;
+}
+.go-compare footer {
+  margin: 0;
+  padding: 0;
+  justify-content: space-between;
+  border: none;
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.go-compare footer > div {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.go-compare footer span {
+  border-inline: 1px solid var(--workspace-rule);
+  padding: 0 12px;
+}
+.go-focus,
+.go-progress {
+  padding: 16px 18px;
+  background: linear-gradient(115deg, var(--workspace-accent-tint), var(--workspace-header));
+  border-radius: 9px;
+}
+.go-focus p,
+.go-progress p {
+  margin: 6px 0 13px;
+}
+.go-focus h3 {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.go-overview .go-primary {
+  min-height: 32px;
+  height: auto;
+  padding: 6px 15px;
+  font-size: 13px;
+  border-radius: 18px;
+  gap: 6px;
+}
+.go-primary svg {
+  width: 15px;
+  height: 15px;
+}
+.go-next .go-actions {
+  margin-top: -6px;
+}
+.go-overview .go-task {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 10px 0;
+  gap: 8px;
+  min-height: 42px;
+  font-size: 13px;
+}
+.go-task + .go-task {
+  border-top: 1px solid var(--workspace-rule);
+}
+.go-task small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  flex: none;
+}
+.go-overview .go-plan {
+  padding-bottom: 12px;
+}
+.go-plan > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  margin: 6px -12px 0;
+}
+.go-overview .go-wave {
+  display: grid;
+  padding: 8px 16px;
+  gap: 5px;
+  position: relative;
+}
+.go-wave span {
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.go-wave i {
+  font-style: normal;
+  display: inline-grid;
+  place-items: center;
+  background: var(--workspace-accent-tint);
+  color: var(--blue);
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  font-size: 12px;
+}
+.go-wave b,
+.go-wave small {
+  padding-left: 28px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.go-wave b {
+  color: var(--workspace-text);
+}
+.go-wave small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.go-prep ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.go-overview .go-question {
+  width: 100%;
+  padding: 8px 0;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.go-question small {
+  color: var(--blue);
+  width: 25px;
+  flex: none;
+}
+.go-progress {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  align-content: center;
+  flex: 1;
+  min-height: 210px;
+}
+.go-progress svg {
+  color: var(--blue);
+  width: 32px;
+  height: 32px;
+  margin-bottom: 6px;
+}
+.go-busy header small {
+  font-size: 12px;
+}
+.go-busy .go-progress small {
+  margin-top: 7px;
+  font-size: 12px;
+}
+.go-segments {
+  display: flex;
+  gap: 5px;
+  width: min(80%, 340px);
+}
+.go-segments i {
+  height: 5px;
+  flex: 1;
+  border-radius: 5px;
+  background: var(--workspace-rule);
+}
+.go-segments .on {
+  background: var(--blue);
+}
+.go-history {
+  max-height: 60vh;
+  overflow: auto;
+}
+@container overview (max-width:1010px) {
+  .go-middle {
+    grid-template-columns: minmax(0, 1.5fr) minmax(305px, 1fr);
+  }
+  .go-card:not(.go-metrics) {
+    padding: 12px 14px;
+  }
+  .go-overview .go-metric {
+    padding: 13px 11px;
+  }
+  .go-metric small {
+    font-size: 12px;
+  }
+  .go-overview .go-wave {
+    padding: 8px 12px;
+  }
+  .go-plan > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .go-wave:nth-child(odd):before {
+    display: none;
+  }
+  .go-focus {
+    padding: 12px;
+  }
+}
+@container overview (max-width:810px) {
+  .go-middle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .go-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .go-overview .go-metric {
+    border-bottom: 1px solid var(--workspace-rule);
+  }
+  .go-metric:nth-child(4):before {
+    display: none;
+  }
+  .go-next {
+    grid-row: 1;
+  }
+}
+@container overview (max-width:540px) {
+  .go-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .go-metric:nth-child(odd):before {
+    display: none;
+  }
+  .go-metric:nth-child(4):before {
+    display: block;
+  }
+  .go-overview .go-metric:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: center;
+  }
+  .go-metric .go-amount b {
+    font-size: 22px;
+  }
+  .go-card header {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .go-compare #go-select {
+    order: 3;
+    max-width: 100%;
+    width: 100%;
+  }
+  .go-shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .go-overview button.go-screen {
+    min-height: 45cqw;
+  }
+  .go-compare footer > div {
+    gap: 6px;
+  }
+  .go-compare footer span {
+    padding: 0 6px;
+  }
+  .go-plan > div {
+    grid-template-columns: 1fr;
+  }
+  .go-wave + .go-wave:before {
+    display: none;
+  }
+  .go-overview .go-wave {
+    gap: 4px;
+  }
+  .go-focus h3 {
+    font-size: 14px;
+  }
+}

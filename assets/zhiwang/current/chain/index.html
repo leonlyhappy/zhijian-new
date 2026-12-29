@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">
+<title>目标关键词 · 追问链</title>
+<link rel="stylesheet" href="./canvas.css?v=20261227-stages"></head>
+<body>
+
+<div class="work">
+ <div id="shade" hidden></div>
+ <aside id="rail" aria-label="产品与客群">
+  <div id="railContent">
+   <div class="product-filter">
+    <div class="product-select"><select id="productSelect" aria-label="候选产品"><option value="">全部产品</option></select><i ic="chev"></i></div>
+   </div>
+   <div class="fhead audience-title"><i ic="user"></i><b>用户画像</b><button class="flat" id="clearAudience">清空</button></div>
+   <div class="filters" id="filters"></div>
+  </div>
+  <div id="railShortcuts" hidden>
+   <button id="showProduct" title="候选产品" aria-label="候选产品"><i ic="product"></i></button>
+   <button id="showAudience" title="用户画像" aria-label="用户画像"><i ic="user"></i></button>
+  </div>
+  <button id="collapse" aria-controls="railContent" aria-expanded="true" title="收起筛选" aria-label="收起筛选"><i ic="chev"></i></button>
+ </aside>
+ <main id="main">
+  <section id="board" aria-label="扫地机器人追问关系图">
+   <div class="space" id="space"><div class="sky"></div><div class="print"></div></div>
+   <section id="legend" aria-label="决策阶段"></section>
+   <div id="graph" tabindex="0" aria-label="可拖拽和缩放的追问画布">
+    <div id="world">
+     <svg id="edges" xmlns="http://www.w3.org/2000/svg" overflow="visible" aria-hidden="true"></svg>
+     <div id="points"></div>
+    </div>
+   </div>
+   <div id="across" role="scrollbar" tabindex="0" aria-label="横向浏览追问" aria-orientation="horizontal" aria-controls="graph" aria-valuemin="0" aria-valuemax="100" hidden><div><i></i></div></div>
+   <div id="canvasTools" role="group" aria-label="画布视图控制">
+      <div class="zoom"><button id="minus" aria-label="缩小" title="缩小"><i ic="minus"></i></button><button id="zoomVal" aria-label="还原缩放" title="还原缩放">100%</button><button id="plus" aria-label="放大" title="放大"><i ic="plus"></i></button><i class="separator short"></i><button id="fit" aria-label="适应画布" title="适应画布"><i ic="fit"></i></button></div>
+      <button id="fullscreen" hidden aria-label="全屏画布"><i ic="maximize"></i></button>
+   </div>
+    <button id="gcNext" class="primary" aria-controls="drawer" disabled>
+     <span id="wordCount" aria-live="polite">已选 0 个词</span>查看并生成语料库<i ic="arrow"></i>
+    </button>
+   <div id="scrollGuide" aria-hidden="true" hidden></div>
+  </section>
+  <div class="empty" hidden id="empty"><i ic="search"></i><b>没有匹配的追问</b><p id="emptyText">减少一个筛选条件再试试。</p><button class="tool" id="clearAll">清空条件</button></div>
+ </main>
+ <section id="drawer" aria-label="问题详情" hidden></section>
+</div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="./canvas.js?v=20261227-stages"></script></body></html>

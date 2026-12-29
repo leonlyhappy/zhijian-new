@@ -3,7 +3,6 @@ import { branchLimit, timestamp } from './ai-website-data.mjs';
 import { Action, Dialog, formValues } from './ai-website-ui.mjs';
 
 const { createElement: h, useState } = React;
-export const workbenchSections = [['sites', 'AI官网'], ['branches', '城市分站'], ['geo', 'GEO优化']];
 
 const summaries = [['all', '全部'], ['online', '已上线'], ['pending', '审核中'], ['rejected', '审核驳回'], ['draft', '未提交'], ['failed', '发布失败']];
 const reviews = { online: '审核通过', approved: '审核通过', failed: '审核通过', draft: '未提交', pending: '审核中', rejected: '审核驳回' };

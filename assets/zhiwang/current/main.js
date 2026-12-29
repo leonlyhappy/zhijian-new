@@ -1,5 +1,3 @@
-import { geoView, enterGeo, afterGeo } from "./geo.js?v=20261229-chain-selection";
-import { pageCount } from "./site.js";
 import {
   $,
   esc,
@@ -24,43 +22,96 @@ import {
   changes,
   load,
 } from "./core.js";
-import { knowledge } from "./knowledge.js";
-import { editor, preview, deploy } from "./editor.js";
 import { navigate } from "../routes.mjs";
 document.body.prepend($("#icon-sprite").content.cloneNode(true));
 document.body.insertAdjacentHTML(
   "beforeend",
   '<dialog id="modal"></dialog><div id="toast" role="status" hidden></div>',
 );
+function pageCount(c) {
+  if (c.geoFiles) return Object.keys(c.geoFiles).filter(k=>k.endsWith(".html")).length;
+  if (c.native) return [7, 7, 7, 7, 10, 6, 7, 6, 8, 7, 7, 9][c.t];
+  if (c.t < 4) return 1;
+  const keys = [
+    "home",
+    "about",
+    "contact",
+    ...["products", "cases", "news", "awards"].filter((key) =>
+      c.data[key].some((row) => row.status !== "草稿"),
+    ),
+  ];
+  return Math.max(1, keys.filter((key) => !c.hidden.includes(key)).length);
+}
 function sites() {
   return `<main class="sites"><div class="row bottom"><div><b class="eyebrow">官网资产</b><h1>我的官网 <small>(${m.sites.length})</small></h1><p>点击“创建官网”新建官网，也可以进入已有官网继续修改页面、内容和发布配置。</p></div>${btn("create", ic("plus") + "创建官网", "gradient big push")}</div>
 <div class="grid sites-grid"><article class="add" data-act="create"><i>${ic("plus")}</i><h3>添加官网</h3><p>基于企业知识库创建一个新的企业官网。</p><footer>${btn("create", "创建官网" + ic("arrow"), "gradient", 'aria-label="添加官网"')}</footer></article>
 ${m.sites.map((s) => `<article><div class="row between"><span class="badge ${s.online ? "green" : "orange"}">${s.online ? (s.dirty ? "有未发布的改动" : "已发布") : ["待配置域名", "待实名认证", "待备案", "待解析", "待上线"][s.step]}</span><small>企业官网</small></div><div class="row name"><h3>${esc(s.content.name)}</h3>${btn("rename:" + s.id, ic("edit"), "quiet", 'aria-label="修改官网名称"')}</div><p>${esc(s.content.data.desc)}</p>${s.domain ? `<div class="notice green">正式域名　<b>${esc(s.domain)}</b></div>` : ""}<div class="meta"><strong>${pageCount(s.content)}</strong> 页面　<strong>${m.leads.filter((x) => x.sid === s.id).length}</strong> 留资<time>${s.content.updated}</time></div><footer>${btn("deploy:" + s.id, s.domain ? "查看配置" : "发布上线", "primary")}${btn("go:edit/" + s.id, "编辑官网")}${btn("remove:" + s.id, ic("trash"), "danger", 'aria-label="删除官网"')}</footer></article>`).join("")}</div></main>`;
 }
 
+// Each page registers its own actions. Keep the editor and the GEO graph
+// off the other routes, including an initial visit to the site list.
+let geo, editor, knowledge, geoStyles;
+function loadGeoStyles() {
+  return geoStyles ??= Promise.all([...document.querySelectorAll('link[data-geo-style]')].map(link =>
+    new Promise((resolve, reject) => {
+      link.onload = resolve;
+      link.onerror = () => reject(new Error(link.href));
+      link.href = link.dataset.geoStyle;
+    })
+  ));
+}
+
+async function loadPage(page, id) {
+  if (page === "geo") {
+    const [module] = await Promise.all([import("./geo.js?v=20261229-fast"), loadGeoStyles()]);
+    geo = module;
+    if (id === "chain-demo" || m.sites.some(s => s.id === "chain-demo" || s.geo?.chainExample)) {
+      await geo.loadExample();
+    }
+  } else if (page === "edit") {
+    // The editor reuses the knowledge record forms to manage news.
+    [editor, knowledge] = await Promise.all([import("./editor.js"), import("./knowledge.js")]);
+  } else if (page === "knowledge") {
+    knowledge = await import("./knowledge.js");
+  } else if (["preview", "template", "published"].includes(page)) {
+    editor = await import("./editor.js");
+  }
+}
+
 function render() {
   u.geoCleanup?.();
   delete u.geoCleanup;
   const page = u.page;
-  const view = { knowledge, sites, edit: editor, geo: geoView }[page] || sites;
+  const view = { knowledge: knowledge?.knowledge, sites, edit: editor?.editor, geo: geo?.geoView }[page] || sites;
   $("#app").innerHTML = view();
   u.after?.();
-  if (page === "geo") afterGeo();
+  if (page === "geo") geo.afterGeo();
 }
 u.render = render;
-function route() {
+let navigation = 0;
+async function route() {
   close();
   const [page = "sites", id] = location.hash.slice(1).split("/");
+  const current = ++navigation;
+  try {
+    await loadPage(page, id);
+  } catch (error) {
+    if (current !== navigation) return;
+    console.error(error);
+    $("#app").innerHTML = '<p class="notice" role="alert">页面加载失败，请检查网络后重试。 <button data-act="retryPage">重新加载</button></p>';
+    return;
+  }
+  if (current !== navigation) return;
   u.detail = null;
   u.stack = [];
   u.page = page || "sites";
   u.changed = false;
   document.title = "360智网｜AI建站与SEO/GEO优化平台";
   if (["preview", "template", "published"].includes(page)) {
-    preview(page, id);
+    editor.preview(page, id);
     return;
   }
-  if (u.page === "geo") enterGeo(id);
+  if (u.page === "geo") geo.enterGeo(id);
   if (page === "edit") {
     const s = m.sites.find((x) => x.id === id);
     if (!s) {
@@ -210,12 +261,21 @@ function finish(s, op) {
     A.go("edit/" + s.id);
   });
 }
-A.deploy = deploy;
+A.retryPage = () => location.reload();
+A.deploy = async (id) => {
+  const current = navigation;
+  try {
+    editor ??= await import("./editor.js");
+  } catch {
+    return toast("发布配置加载失败，请刷新后重试");
+  }
+  if (current === navigation) editor.deploy(id);
+};
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]");
   if (!b || b.disabled) return;
   const [a, ...args] = b.dataset.act.split(":");
-  if (a === "create" && !A.keepCompany()) return;
+  if (a === "create" && u.page === "knowledge" && !A.keepCompany()) return;
   if (
     ["delAward", "unpic", "contactImage"].includes(a) &&
     b.closest("#company")
@@ -261,5 +321,5 @@ window.addEventListener("focus", async () => {
     }
   }
 });
-route();
+await route();
 if (u.page === "sites" && new URLSearchParams(location.search).get("create") === "1") A.create();

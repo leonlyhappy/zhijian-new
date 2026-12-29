@@ -1,8 +1,8 @@
 import { actions as A, btn, esc, ic, modal, site, ui } from "./core.js";
 import { geo, go, v, steps, covered } from "./geo-state.js";
 import { assess } from "./chain/requirements.js";
-import { preparedSite, originalSource, pendingUpdates } from "./geo-rebuild.js?v=20261229-overview";
-import { hasRestrictedEvidence } from "./geo-delivery.js?v=20261227-results";
+import { preparedSite, originalSource, pendingUpdates } from "./geo-rebuild.js?v=20261229-fast";
+import { hasRestrictedEvidence } from "./geo-delivery.js";
 import { running, currentPhase } from "./rebuild-progress.js?v=20261229-overview";
 import { strategy, mediaOutdated, mediaInfo, grouped } from "./media-model.js?v=20261229-media8";
 import { MEDIA_VERSION } from "./media-network.js";

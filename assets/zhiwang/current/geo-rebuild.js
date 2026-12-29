@@ -1,5 +1,5 @@
 import { prepare } from "./rebuild-output.js";
-import { enrichPages, renderGuide, layouts, guideStyle } from "./rebuild-guides.js?v=20261227-stages";
+import { enrichPages, renderGuide, layouts, guideStyle } from "./rebuild-guides.js?v=20261229-fast";
 import { mountPreviews, zoomTools } from "./rebuild-viewport.js";
 import { coursePages, courseHTML, bindCourse } from "./rebuild-example.js";
 import {

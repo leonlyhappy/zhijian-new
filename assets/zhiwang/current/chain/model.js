@@ -1,7 +1,11 @@
 // The supplied example and each site's question bank feed the same renderer.
 // All interpolated business text is escaped here, before crossing into the canvas.
 import { esc } from "../core.js";
-import { exampleGraph } from "./example.js";
+// Only the vacuum-cleaner walkthrough needs this sample graph.
+let exampleGraph;
+export async function loadExample() {
+  exampleGraph ??= (await import("./example.js")).exampleGraph;
+}
 
 const uniq = (xs) => [...new Set(xs)];
 const endings = [

@@ -7,17 +7,20 @@
     <meta name="description" content="AI 驱动的企业官网生成与发布平台" />
     <meta name="theme-color" content="#2a91f2" />
     <link rel="icon" href="../favicon.png" />
+    <link rel="modulepreload" href="current/main.js?v=20261229-fast" />
+    <link rel="modulepreload" href="current/core.js" />
+    <link rel="modulepreload" href="routes.mjs" />
     <link rel="stylesheet" href="current/main.css" />
-    <link rel="stylesheet" href="current/geo.css?v=20261224-stage" />
-    <link rel="stylesheet" href="current/geo-questions.css?v=20261224-added-filter" />
-    <link rel="stylesheet" href="current/geo-facts.css?v=20261227-stages" />
-    <link rel="stylesheet" href="current/chain/evidence.css?v=20261227-stages" />
-    <link rel="stylesheet" href="current/geo-rebuild.css?v=20261227-stages" />
+    <link rel="stylesheet" data-geo-style="current/geo.css?v=20261224-stage" />
+    <link rel="stylesheet" data-geo-style="current/geo-questions.css?v=20261224-added-filter" />
+    <link rel="stylesheet" data-geo-style="current/geo-facts.css?v=20261227-stages" />
+    <link rel="stylesheet" data-geo-style="current/chain/evidence.css?v=20261227-stages" />
+    <link rel="stylesheet" data-geo-style="current/geo-rebuild.css?v=20261227-stages" />
     <link rel="stylesheet" href="embedded.css?v=20261224-added-filter" />
-    <link rel="stylesheet" href="current/geo-workspace.css?v=20261229-overview" />
-    <link rel="stylesheet" href="current/technical-results.css?v=20261227-results" />
-    <link rel="stylesheet" href="current/geo-media.css?v=20261229-overview" />
-    <link rel="stylesheet" href="current/geo-overview.css?v=20261229-overview" />
+    <link rel="stylesheet" data-geo-style="current/geo-workspace.css?v=20261229-overview" />
+    <link rel="stylesheet" data-geo-style="current/technical-results.css?v=20261227-results" />
+    <link rel="stylesheet" data-geo-style="current/geo-media.css?v=20261229-overview" />
+    <link rel="stylesheet" data-geo-style="current/geo-overview.css?v=20261229-overview" />
   </head>
   <body>
     <div id="app"></div>
@@ -86,8 +89,8 @@
         <symbol id="i-file-up" viewBox="0 0 24 24">  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />  <path d="M14 2v5a1 1 0 0 0 1 1h5" />  <path d="M12 12v6" />  <path d="m15 15-3-3-3 3" /></symbol>
       </svg>
     </template>
-    <script src="current/vendor/fflate.js"></script>
-    <script src="current/vendor/dompurify.js"></script>
-    <script type="module" src="current/main.js?v=20261229-chain-selection"></script>
+    <script defer src="current/vendor/fflate.js"></script>
+    <script defer src="current/vendor/dompurify.js"></script>
+    <script type="module" src="current/main.js?v=20261229-fast"></script>
   </body>
 </html>

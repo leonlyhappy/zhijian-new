@@ -8,7 +8,7 @@ import {
   go,
 } from "./geo-state.js";
 import { $, ic, ui, btn, esc, actions as A, modal, toast } from "./core.js";
-import { audit } from "./geo-tech.js?v=20261227-results";
+import { audit } from "./geo-tech.js?v=20261229-fast";
 
 const norm = (s) =>
   String(s ?? "")

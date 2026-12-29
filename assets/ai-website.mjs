@@ -1,21 +1,23 @@
 import {
-  React, ReactDOM, ThemeProvider, UIProvider, useTheme, FileTextIcon, GlobeIcon, NetworkIcon, TrendingUpIcon, ChevronDownIcon,
+  React, ReactDOM, ThemeProvider, UIProvider, FileTextIcon, GlobeIcon, NetworkIcon, TrendingUpIcon, ChevronDownIcon,
 } from './report-fusion/release.mjs?v=20261208-report-home';
 import { WorkspaceHeader } from './report-fusion/workspace-header.mjs';
-import { WebsiteGrowthReport } from './report-fusion/website-growth.mjs?v=20261208-report-home';
-import { useWebsiteWorkspace } from './ai-website-data.mjs';
-import { edition, websiteHref, moduleHref } from './zhiwang/routes.mjs?v=20261229-chain-selection';
-import { WebsiteBranches, workbenchSections } from './ai-website-workbench.mjs?v=20261223';
+import { edition, websiteHref, websiteTabs as tabs, workbenchSections } from './zhiwang/routes.mjs?v=20261229-fast';
 
 const { createElement: h } = React;
-const tabs = [
-  ['home', '首页'], ['growth', '官网增长看板'], ['knowledge', '知识库'], ['workspace', '工作台'],
-];
 const query = new URLSearchParams(location.search);
 const [active, title] = tabs.find(([id]) => id === query.get('tab')) ?? tabs[0];
 
-const section = workbenchSections.find(([id]) => id === query.get('section'))?.[0] ?? 'sites';
-const embedded = active === 'knowledge' || (active === 'workspace' && section !== 'branches');
+// The independent editor, GEO and knowledge routes start in ai-website-entry.mjs.
+const { WebsiteGrowthReport } = active === 'growth'
+  ? await import('./report-fusion/website-growth.mjs?v=20261208-report-home') : {};
+let WebsiteBranches, useWebsiteWorkspace;
+if (active === 'workspace') {
+  [{ WebsiteBranches }, { useWebsiteWorkspace }] = await Promise.all([
+    import('./ai-website-workbench.mjs?v=20261229-fast'),
+    import('./ai-website-data.mjs'),
+  ]);
+}
 
 function websiteLogo(logoSrc) {
   return h('span', { className: 'website-wordmark', role: 'img', 'aria-label': '360智网' },
@@ -53,27 +55,6 @@ function Home() {
           h('span', { className: 'website-feature-action' }, action, h(ChevronDownIcon, { size: 15, 'aria-hidden': true })))))));
 }
 
-function WebsiteModule({ page, initialCreate }) {
-  const { isDark } = useTheme();
-  const ref = React.useRef(null);
-  const label = page === 'knowledge' ? '官网知识库' : workbenchSections.find(([id]) => id === page)[1];
-  const syncTheme = () => ref.current?.contentDocument?.documentElement.classList.toggle('dark', isDark);
-  React.useEffect(() => { syncTheme(); }, [isDark]);
-  React.useEffect(() => {
-    if (page !== 'geo') return;
-    const onSearch = event => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        ref.current?.contentDocument?.dispatchEvent(new KeyboardEvent('keydown', event));
-      }
-    };
-    document.addEventListener('keydown', onSearch);
-    return () => document.removeEventListener('keydown', onSearch);
-  }, [page]);
-  return h('iframe', { ref, className: 'website-module', title: label,
-    src: moduleHref(page, initialCreate), onLoad: syncTheme });
-}
-
 function Branches({ initialCreate }) {
   const [workspace, update, persistent] = useWebsiteWorkspace(edition);
   return h(React.Fragment, null,
@@ -84,7 +65,7 @@ function Branches({ initialCreate }) {
 function WorkbenchNav() {
   return h('nav', { className: 'website-segmented', 'aria-label': '官网工作台二级导航' },
     workbenchSections.map(([id, label]) => h('a', {
-      key: id, href: websiteHref('workspace', { section: id }), 'aria-current': id === section ? 'page' : undefined,
+      key: id, href: websiteHref('workspace', { section: id }), 'aria-current': id === 'branches' ? 'page' : undefined,
     }, label)));
 }
 
@@ -98,13 +79,11 @@ function Workbench() {
   }, [initialCreate]);
   return h(React.Fragment, null,
     h('div', { className: 'website-workbench-nav' }, h(WorkbenchNav)),
-    section === 'branches' ? h(Branches, { initialCreate })
-      : h(WebsiteModule, { page: section, initialCreate }));
+    h(Branches, { initialCreate }));
 }
 
 function Channel() {
   if (active === 'home') return h(Home);
-  if (active === 'knowledge') return h(WebsiteModule, { page: 'knowledge' });
   if (active === 'workspace') return h(Workbench);
   return h(React.Fragment, null,
     h('div', { className: 'fusion-heading' }, h('h1', { id: 'website-heading' }, title)),
@@ -117,7 +96,7 @@ function App() {
       tabs.map(([id, label]) => h('a', {
         key: id, href: websiteHref(id), 'aria-current': active === id ? 'page' : undefined,
       }, h('span', null, label)))),
-    h('main', embedded ? { className: 'website-module-layout', 'aria-label': title } : { 'aria-labelledby': 'website-heading' }, h(Channel)));
+    h('main', { 'aria-labelledby': 'website-heading' }, h(Channel)));
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(

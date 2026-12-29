@@ -1,0 +1,277 @@
+@import url('../workspace-palette.css?v=2');
+
+/* Reuse the host workspace palette inside the isolated admin document. */
+:root {
+  --line: var(--workspace-border);
+  --muted: var(--workspace-muted);
+  --blue: var(--workspace-accent);
+  --light: var(--workspace-accent-tint);
+  --shadow: var(--workspace-shadow);
+  /* The outer workspace includes the 82px product rail in its viewport. */
+  --host-width: calc(100vw + 82px);
+  --gutter: clamp(12px, var(--host-width) * .02, 32px);
+  --selected-tab: linear-gradient(115deg, var(--light), var(--workspace-purple-tint));
+  --danger: light-dark(#ba2546, #ff91a8);
+  --success: light-dark(#087969, #72dfc9);
+  --success-bg: light-dark(#def8f1, #123932);
+  font: 14px/1.5 "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+:root.dark { color-scheme: dark; }
+:root, body:has(.sites), body:has(.gz) {
+  background: var(--workspace-page);
+  color: var(--workspace-heading);
+}
+.kb.wide, .sites, .gz {
+  max-width: 1480px;
+  padding-inline: var(--gutter);
+}
+.kb.wide { padding-top: 28px; }
+.sites, .gz { padding-top: 8px; }
+.kb > .row > h2, .sites h1 {
+  margin: 0;
+  font-size: clamp(23px, var(--host-width) * .021, 30px);
+  line-height: 1.3;
+  letter-spacing: normal;
+  font-weight: 700;
+}
+.kb > p, .sites .bottom p, .split section > p, .gq-head p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.kb .split section h3, .kb .notice h3, .sites article h3,
+.gz-pad h2, .gz-box h2, .gz-list h3, .gq-head h2, .gq-grid h3, .ev-wrap h3, dialog h3 {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--workspace-heading);
+}
+small, time, .origin { color: var(--muted); }
+svg { stroke-width: 1.55; }
+
+/* Match 智见 controls while preserving the editor and canvas tool sizes. */
+button, .filebtn, .upload {
+  font-weight: 500;
+  color: var(--workspace-text);
+  border-radius: 9px;
+}
+button { min-height: 36px; }
+button:disabled { opacity: .54; }
+button:hover:not(:disabled), .filebtn:hover {
+  background-color: var(--workspace-soft);
+  border-color: var(--line);
+}
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+:root :is(.primary, .gradient, .upload), #modal .primary {
+  background: var(--workspace-primary) !important;
+  color: var(--workspace-card) !important;
+  border-color: transparent !important;
+  box-shadow: none;
+  border-radius: 999px;
+}
+:root :is(.primary, .gradient, .upload):hover:not(:disabled), #modal .primary:hover:not(:disabled) {
+  background: var(--blue) !important;
+  filter: none;
+}
+.kb .tools > *, .kb > .notice button, .sites .bottom .big,
+.gq-end .primary, .gq-head .gq-upload {
+  min-height: 36px;
+  height: auto;
+  font-size: 14px;
+}
+.kb .tools > *, .kb > .notice button, .sites .bottom .big, .gq-head .gq-upload {
+  border-radius: 999px;
+  padding-inline: 18px;
+}
+.danger, .kb > .row:first-child .danger { color: var(--danger); }
+.danger:not(.link) {
+  background: transparent;
+  border-color: var(--line);
+}
+.danger:not(:disabled):hover, .kb > .row:first-child .danger:hover {
+  background-color: color-mix(in srgb, var(--danger) 8%, var(--workspace-card));
+  border-color: color-mix(in srgb, var(--danger) 30%, var(--line));
+}
+:where(.kb, .gz, dialog) :is(input:not([type=radio], [type=checkbox], [type=file], [type=range], [type=color]), select, textarea) {
+  border-color: var(--line);
+  border-radius: 10px;
+  background: var(--workspace-soft);
+  color: var(--workspace-heading);
+  font-size: 14px;
+}
+:where(.kb, .gz, dialog) :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 0;
+  border-color: var(--blue);
+}
+:is(input, textarea)::placeholder { color: var(--muted); }
+:is(.kb .panel, .sites article, .gz-box, .gq-info,
+    .gf-summary, .gf-main, .gf-cats, .ev-stats, .ev-aside, .ev-detail, .ev-empty,
+    .gr-root:not(.gr-full), dialog, .gallery article) {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--workspace-card);
+  box-shadow: var(--shadow);
+}
+dialog { border-radius: 14px; box-shadow: 0 14px 44px #10264426; }
+dialog::backdrop { background: #0a183852; }
+dialog h2 { font-size: 18px; line-height: 1.4; font-weight: 650; }
+dialog p, .notice p { font-size: 13px; }
+dialog .notice, .radios { background: var(--workspace-soft); }
+footer, .tabs, .split section { border-color: var(--workspace-rule); }
+.badge { font-size: 12px; font-weight: 500; border-radius: 6px; line-height: 18px; padding: 2px 8px; }
+.orange { background: var(--workspace-orange-tint); color: var(--workspace-orange); border-color: transparent; }
+.green { background: var(--success-bg) !important; color: var(--success) !important; border-color: transparent !important; }
+
+/* 官网知识库 */
+.notice.blue {
+  background: var(--workspace-soft) !important;
+  color: var(--workspace-heading) !important;
+  border-color: var(--line);
+}
+.kb > .notice { padding: 14px 20px; margin: 16px 0 12px; border-radius: 12px; }
+.kb .tabs button { font-weight: 600; min-height: 38px; }
+.kb .tools { margin: 16px 0; gap: 12px; }
+.split aside { top: 12px; }
+.split aside small { font-size: 13px; font-weight: 500; border-color: var(--workspace-rule); }
+.kb .split aside button {
+  position: relative;
+  min-height: 40px;
+  font-size: 14px;
+  border-radius: 6px;
+  color: var(--workspace-text);
+  border: 0;
+}
+.kb .split aside button.primary, .kb .split aside button.primary:hover,
+.gf-cats button.gf-picked, .gf-cats button.gf-picked:hover {
+  position: relative;
+  border-radius: 6px;
+  color: var(--workspace-purple) !important;
+  background: var(--workspace-purple-tint) !important;
+  font-weight: 600;
+}
+.split aside .primary::before, .gf-cats .gf-picked::before {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px 0;
+  width: 3px;
+  background: currentColor;
+  border-radius: 0 3px 3px 0;
+}
+.kb .split .panel > section { padding: 18px 24px; }
+.kb .padded { padding: 20px 24px; }
+.kb .sub { border-left: 3px solid var(--blue); padding-left: 9px; }
+.kb #company h3 { font-size: 15px; font-weight: 600; }
+.kb #company label:not(.upload) { font-weight: 400; color: var(--muted); }
+.kb #company :is(input:not([type=file]), textarea) {
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 22px;
+  border-color: transparent;
+}
+.kb #company :is(input, textarea):focus-visible { border-color: var(--blue); }
+.origin { background: var(--workspace-soft); font-size: 12px; }
+.pic label, .recordImg { color: var(--muted); background: var(--workspace-soft); border-color: var(--line); }
+
+/* AI官网 */
+.sites .bottom { align-items: center; }
+.sites .eyebrow { display: block; font-size: 12px; font-weight: 500; margin-bottom: 3px; }
+.sites h1 small { color: var(--muted); font-size: .65em; font-weight: 500; }
+.sites-grid { margin-top: 16px; gap: 16px; }
+.sites .sites-grid > article, .sites article:has(.green.notice) { min-height: 0; padding: 20px; }
+.sites .add, .sites article:hover, .gallery article:hover {
+  border-color: color-mix(in srgb, var(--blue) 26%, var(--line));
+  box-shadow: var(--shadow);
+}
+.sites .add i { width: 38px; height: 38px; border-radius: 10px; color: var(--blue); background: var(--light); box-shadow: none; }
+.sites .name, .sites .add h3 { margin: 16px 0 8px; }
+.sites .name { align-items: center; }
+.sites article p { font-size: 14px; line-height: 22px; color: var(--workspace-text); }
+.sites article:not(.add) > p { min-height: 44px; }
+.sites .notice { margin-top: 12px; border-radius: 8px; padding: 6px 10px; }
+.sites article .meta { padding: 16px 0 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sites .meta strong { font-size: 18px; font-weight: 650; color: var(--workspace-heading); }
+.sites article footer { padding-top: 14px; }
+.sites article footer button { height: 34px; min-height: 34px; border-radius: 999px; font-size: 13px; }
+.sites article footer .danger { flex-basis: 34px; }
+.sites .add p { margin-bottom: 16px; }
+
+/* GEO 优化 · guide, overview and detail panels */
+.gz-top, .gz-bottom { gap: 16px; }
+.gz-switch { background: var(--workspace-card); border-color: var(--line); }
+.gz-tabs button { border-bottom-width: 2px; color: var(--muted); font-weight: 500; }
+.gz-tabs button.gz-current { color: var(--blue); font-weight: 600; border-bottom-color: currentColor; }
+.gz .gz-tabs button:hover:not(:disabled) { color: var(--blue); background: transparent; }
+.gz .gz-tabs button:hover:not(:disabled) { border-bottom-color: currentColor; }
+.gz :is(.gz-start, .gz-first, .gz-media-summary), .gr-summary { background: var(--workspace-soft); }
+.gz-start b { font-size: 22px; font-weight: 650; }
+.gz-first b { font-size: 16px; }
+.gz-kpis { margin-block: 16px; }
+.gz-kpis b, .gf-stat b, .ev-stat strong { font-size: 24px; font-weight: 650; letter-spacing: normal; }
+.gz-kpis span, .gz-kpis small, .gz-first p, .gz-media-summary p { color: var(--muted); }
+.gz-guidefoot { border-color: var(--line); box-shadow: var(--shadow); }
+.gz-todo h3 svg, .notice h3 svg { color: var(--blue); }
+.gq-info .gq-grid, .gq-company, .gq-end { border-color: var(--workspace-rule); }
+.gq-company label { color: var(--muted); font-weight: 400; font-size: 14px; }
+.gq-company :is(input:not([type=file]), textarea) {
+  background: var(--workspace-soft);
+  color: var(--workspace-heading);
+  padding: 9px 12px;
+  border-color: transparent;
+  border-radius: 12px;
+}
+.gq-company :is(input, textarea):focus-visible { border-color: var(--blue); }
+.gq-url button { min-height: 40px; }
+.gq-item { background: var(--workspace-soft); border-color: var(--workspace-rule); border-radius: 12px; }
+.gq-item input[name] { background: var(--workspace-card); color: var(--workspace-heading); }
+.gq-item details { color: var(--muted); }
+.ev-wrap, .gf-view, .gr-root {
+  --stroke: var(--line);
+  --accent: var(--blue);
+  --gf-border: var(--line);
+  --gf-secondary: var(--muted);
+  --gf-mint: var(--success);
+  --gf-amber: var(--workspace-orange);
+  color: var(--workspace-heading);
+}
+.ev-wrap {
+  --muted: var(--workspace-muted);
+  --tone: var(--workspace-heading);
+  --tint: var(--workspace-soft);
+}
+.ev-ready, .ev-full { --tone: var(--success); --tint: var(--success-bg); }
+.ev-review { --tone: var(--workspace-purple); --tint: var(--workspace-purple-tint); }
+.ev-missing, .ev-part { --tone: var(--workspace-orange); --tint: var(--workspace-orange-tint); }
+.ev-private { --tone: var(--muted); --tint: var(--workspace-soft); }
+.ev-key { --tone: var(--danger); --tint: color-mix(in srgb, var(--danger) 10%, var(--workspace-card)); }
+.gf-head, .ev-head, th { background: var(--workspace-heading-band); color: var(--workspace-text); }
+.gr-tabs, .ev-tabs {
+  padding: 4px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--workspace-card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.gr-tabs button, .ev-wrap .ev-tabs button { padding-block: 4px; min-height: 32px; border-radius: 6px; color: var(--workspace-heading); }
+.gr-tabs button.gr-current, .ev-wrap .ev-tabs [aria-pressed=true], .gf-tablist button.gf-current {
+  background: var(--selected-tab);
+  color: var(--blue);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+@media (max-width: 870px) {
+  .kb .padded, .kb .split .panel > section, .sites .sites-grid > article { padding: 16px; }
+}
+@media (max-width: 650px) {
+  :root { --host-width: calc(100vw + 66px); }
+  .kb.wide { padding-top: 16px; }
+  .kb > p { margin-bottom: 12px; }
+  .sites, .gz { padding-top: 2px; }
+  .kb .tools { gap: 6px; flex-wrap: wrap; }
+  .kb .tools > * { padding-inline: 8px; font-size: 12px; }
+  .kb > .notice { padding: 14px; }
+  .gq-head .gq-upload, .gq-end button { padding-inline: 10px; font-size: 13px; }
+}

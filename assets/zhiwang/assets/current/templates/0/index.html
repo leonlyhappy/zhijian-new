@@ -1,0 +1,4247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="智川工业虚构演示官网，展示 AI 视觉质检、设备预测性维护与工业能源管理解决方案。" />
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+    <meta name="theme-color" content="#1468f2" />
+    <title>智川工业 - 工业智能化解决方案演示站</title>
+    <style>
+:root {
+  --blue: #1468f2;
+  --blue-2: #0a55db;
+  --cyan: #10b8ff;
+  --green: #26d07c;
+  --ink: #111827;
+  --text: #435067;
+  --muted: #6f7b90;
+  --line: #dbe6f7;
+  --soft: #f3f8ff;
+  --paper: #ffffff;
+  --night: #061a3a;
+  --header: 64px;
+  --container: 1180px;
+  --radius: 8px;
+  --shadow: 0 18px 48px rgba(20, 104, 242, 0.14);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.container {
+  width: min(100% - 48px, var(--container));
+  margin: 0 auto;
+}
+
+.site-header {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: var(--header);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 0 max(24px, calc((100vw - var(--container)) / 2));
+  border-bottom: 1px solid rgba(219, 230, 247, 0.82);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 138px;
+  font-weight: 800;
+}
+
+.brand-logo {
+  width: 37px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #18d56a, var(--blue));
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.site-nav a {
+  position: relative;
+  padding: 20px 12px;
+  color: #26354d;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform 0.22s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--blue);
+}
+
+.site-nav a.active::after,
+.site-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #0c356d;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.header-phone span {
+  color: var(--blue);
+}
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.menu-toggle span {
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+}
+
+.hero {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  padding: calc(var(--header) + 60px) 0 68px;
+  background:
+    radial-gradient(circle at 82% 30%, rgba(20, 104, 242, 0.22), transparent 28%),
+    linear-gradient(116deg, #f8fbff 0%, #eef6ff 52%, #ddecff 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: var(--header) 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(20, 104, 242, 0.35), transparent);
+}
+
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-copy {
+  animation: rise 0.55s ease both;
+}
+
+.kicker {
+  margin: 0 0 12px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  max-width: 590px;
+  margin: 0;
+  color: #0f1f3d;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.14;
+  font-weight: 880;
+  letter-spacing: 0;
+}
+
+.hero-copy > p:not(.kicker) {
+  max-width: 560px;
+  margin: 20px 0 0;
+  color: #4a5b78;
+  font-size: 18px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 0;
+}
+
+.chip-row span {
+  border: 1px solid #bfddff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  color: var(--blue);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  padding: 11px 20px;
+  font-weight: 800;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn.primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), var(--blue-2));
+  box-shadow: 0 16px 32px rgba(20, 104, 242, 0.25);
+}
+
+.btn.ghost {
+  border: 1px solid #bfd8ff;
+  color: var(--blue);
+  background: #fff;
+}
+
+.btn.light {
+  color: var(--blue);
+  background: #fff;
+}
+
+.visual {
+  position: relative;
+  min-height: 360px;
+  isolation: isolate;
+}
+
+.image-visual {
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+}
+
+.image-visual img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 8px;
+  filter: drop-shadow(0 24px 46px rgba(20, 104, 242, 0.18));
+}
+
+.visual::before {
+  content: "";
+  position: absolute;
+  inset: 42px 30px 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 104, 242, 0.16), transparent 68%);
+  filter: blur(2px);
+  z-index: -1;
+}
+
+.browser-shell {
+  position: absolute;
+  left: 12%;
+  top: 8%;
+  width: 66%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid rgba(120, 169, 245, 0.36);
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(90deg, #2f80ff, #79b4ff);
+  box-shadow: var(--shadow);
+}
+
+.browser-shell span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.9;
+}
+
+.screen-card {
+  position: absolute;
+  left: 12%;
+  top: calc(8% + 32px);
+  width: 66%;
+  min-height: 230px;
+  border: 1px solid rgba(120, 169, 245, 0.38);
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow);
+}
+
+.screen-top {
+  height: 58px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(20, 104, 242, 0.22), transparent),
+    #eaf4ff;
+}
+
+.screen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.screen-grid b {
+  min-height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d8e8ff;
+  border-radius: 8px;
+  color: var(--blue);
+  background: #f7fbff;
+  font-size: 13px;
+}
+
+.screen-bars {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.screen-bars i {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: #dceaff;
+}
+
+.screen-bars i:nth-child(1) {
+  width: 86%;
+}
+
+.screen-bars i:nth-child(2) {
+  width: 70%;
+}
+
+.screen-bars i:nth-child(3) {
+  width: 52%;
+}
+
+.float-card {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(182, 213, 255, 0.78);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  color: #0d4ec8;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 36px rgba(20, 104, 242, 0.15);
+  font-size: 13px;
+  font-weight: 850;
+  animation: float 4.8s ease-in-out infinite;
+}
+
+.float-a {
+  right: 3%;
+  top: 22%;
+}
+
+.float-b {
+  left: 0;
+  bottom: 25%;
+  animation-delay: -1.4s;
+}
+
+.float-c {
+  right: 9%;
+  bottom: 10%;
+  animation-delay: -2.3s;
+}
+
+.ring {
+  position: absolute;
+  right: 8%;
+  top: 4%;
+  width: 132px;
+  aspect-ratio: 1;
+  border: 2px solid rgba(20, 104, 242, 0.18);
+  border-radius: 50%;
+}
+
+.section {
+  padding: 78px 0;
+  background: #fff;
+}
+
+.section-alt {
+  background:
+    linear-gradient(180deg, rgba(243, 248, 255, 0.75), rgba(255, 255, 255, 0.9)),
+    #f7fbff;
+}
+
+.section-heading {
+  max-width: 720px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #111f3b;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.18;
+  font-weight: 880;
+}
+
+.section-heading p:last-child {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.about-layout,
+.detail-panel,
+.faq-layout,
+.cta-inner {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: 52px;
+}
+
+.about-layout .section-heading,
+.detail-panel .section-heading,
+.faq-layout .section-heading {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.large-copy {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.service-card,
+.case-card,
+.article-card,
+.contact-cards article,
+.lead-form {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(15, 49, 105, 0.06);
+}
+
+.service-card {
+  padding: 18px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.service-card:hover,
+.case-card:hover,
+.article-card:hover {
+  transform: translateY(-4px);
+  border-color: #9fc8ff;
+  box-shadow: 0 18px 42px rgba(20, 104, 242, 0.13);
+}
+
+.card-visual {
+  height: 118px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--blue);
+  background:
+    radial-gradient(circle at 70% 24%, rgba(38, 208, 124, 0.22), transparent 26%),
+    linear-gradient(135deg, #eaf4ff, #f7fbff);
+}
+
+.card-visual svg {
+  width: 42px;
+  height: 42px;
+}
+
+.service-card span,
+.case-card span {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 820;
+}
+
+.service-card h3,
+.case-card h3,
+.article-card h3,
+.process-item h3,
+.contact-cards h3 {
+  margin: 10px 0 8px;
+  color: #14233f;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.service-card p,
+.case-card p,
+.article-card p,
+.process-item p,
+.contact-cards p,
+.lead-form p {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.service-card a,
+.case-card a,
+.article-card a,
+.more-link,
+.footer a {
+  display: inline-flex;
+  margin-top: 16px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 820;
+}
+
+.footer a {
+  display: inline;
+  margin-top: 0;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.section-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.case-grid,
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.case-card {
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.case-card > div:last-child,
+.article-card {
+  padding: 20px;
+}
+
+.case-visual {
+  height: 168px;
+  overflow: hidden;
+  background: #eef6ff;
+}
+
+.case-visual .visual {
+  min-height: 168px;
+  height: 168px;
+}
+
+.case-visual .image-visual img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0;
+  filter: none;
+}
+
+.article-cover {
+  height: 142px;
+  display: grid;
+  place-items: center;
+  margin: -20px -20px 18px;
+  color: var(--blue);
+  background:
+    linear-gradient(135deg, rgba(20, 104, 242, 0.16), rgba(38, 208, 124, 0.12)),
+    #eff7ff;
+}
+
+.article-cover svg {
+  width: 48px;
+  height: 48px;
+}
+
+.tag-line {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag-line span {
+  border-radius: 999px;
+  padding: 3px 9px;
+  color: var(--blue);
+  background: #eef6ff;
+  font-size: 12px;
+  font-weight: 780;
+}
+
+.ability-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.ability-list div {
+  min-height: 116px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  background: linear-gradient(180deg, #fff, #f6fbff);
+}
+
+.ability-list b {
+  display: block;
+  color: var(--blue);
+  font-size: 13px;
+}
+
+.ability-list span {
+  display: block;
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 850;
+}
+
+.process-line {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.process-item {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  background: #fff;
+}
+
+.process-item b {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--blue);
+  font-size: 13px;
+}
+
+.trust-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.trust-list p {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  color: var(--text);
+  background: #fff;
+}
+
+.trust-list svg {
+  flex: 0 0 auto;
+  color: var(--blue);
+}
+
+.info-grid,
+.scenario-grid,
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.category-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.info-grid article,
+.scenario-grid article,
+.category-grid article,
+.fact-panel,
+.result-panel,
+.answer-box,
+.success-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(15, 49, 105, 0.06);
+}
+
+.info-grid b,
+.scenario-grid b,
+.category-grid b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--blue);
+  font-size: 13px;
+}
+
+.info-grid h3,
+.scenario-grid h3,
+.category-grid h3 {
+  margin: 14px 0 8px;
+  color: #14233f;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.info-grid p,
+.scenario-grid p,
+.category-grid p,
+.fact-panel p,
+.result-panel p,
+.answer-box p,
+.success-panel p {
+  margin: 0;
+  color: var(--text);
+}
+
+.category-grid a {
+  display: inline-flex;
+  margin-top: 12px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 820;
+}
+
+.fact-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.overview-facts {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.overview-facts p {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: var(--text);
+  background: #fff;
+}
+
+.overview-facts b {
+  color: var(--blue);
+}
+
+.case-detail-layout {
+  display: grid;
+  gap: 28px;
+}
+
+.case-detail-layout > div > h3 {
+  margin: 0 0 16px;
+  color: #14233f;
+  font-size: 24px;
+}
+
+.fact-panel p {
+  display: grid;
+  gap: 5px;
+  border-bottom: 1px solid #edf3fc;
+  padding-bottom: 12px;
+}
+
+.fact-panel p:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.fact-panel b {
+  color: var(--blue);
+  font-size: 13px;
+}
+
+.result-panel,
+.answer-box,
+.success-panel {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.result-panel.compact {
+  max-width: none;
+  text-align: left;
+}
+
+.result-panel.compact h3 {
+  margin: 0 0 10px;
+  color: #14233f;
+  font-size: 24px;
+}
+
+.article-body {
+  max-width: 860px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(24px, 5vw, 52px);
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(15, 49, 105, 0.06);
+}
+
+.article-body h2 {
+  margin: 0 0 14px;
+  color: #14233f;
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.article-body h3 {
+  margin: 34px 0 10px;
+  color: #14233f;
+  font-size: 24px;
+}
+
+.article-body p {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.direct-answer {
+  border-left: 4px solid var(--blue);
+  padding-left: 18px;
+  font-weight: 650;
+}
+
+.result-panel .section-heading,
+.answer-box .section-heading {
+  margin-bottom: 20px;
+}
+
+.result-panel p,
+.answer-box p {
+  font-size: 18px;
+}
+
+.success-panel svg {
+  width: 62px;
+  height: 62px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  padding: 14px;
+  color: #fff;
+  background: var(--green);
+  stroke-width: 2.6;
+}
+
+.success-panel h2 {
+  margin: 0 0 10px;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.summary-table {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(15, 49, 105, 0.06);
+}
+
+.summary-table > div {
+  display: grid;
+  grid-template-columns: 0.9fr 1.2fr 1.1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-table > div:last-child {
+  border-bottom: 0;
+}
+
+.summary-table b,
+.summary-table span {
+  padding: 16px 18px;
+  color: var(--text);
+}
+
+.summary-table b {
+  color: #14233f;
+  background: #f0f7ff;
+}
+
+.download-strip {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.download-strip .section-heading {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.faq-list-full details summary {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.faq-list-full summary span {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 2px 9px;
+  color: var(--blue);
+  background: #eef6ff;
+  font-size: 12px;
+}
+
+.toast {
+  position: fixed;
+  z-index: 80;
+  top: calc(var(--header) + 18px);
+  right: max(18px, calc((100vw - var(--container)) / 2));
+  max-width: min(420px, calc(100vw - 32px));
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid rgba(38, 208, 124, 0.38);
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: #0f5132;
+  background: rgba(240, 255, 247, 0.96);
+  box-shadow: 0 18px 42px rgba(15, 49, 105, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast svg {
+  flex: 0 0 auto;
+  color: #19b86b;
+}
+
+.faq-section {
+  background: linear-gradient(180deg, #f7fbff, #fff);
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 18px;
+  background: #fff;
+}
+
+summary {
+  cursor: pointer;
+  padding: 18px 0;
+  color: #14233f;
+  font-weight: 820;
+}
+
+details p {
+  margin: -4px 0 18px;
+  color: var(--text);
+}
+
+.faq-visual {
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.faq-visual .visual {
+  min-height: 300px;
+  transform-origin: left center;
+}
+
+.faq-visual .image-visual img {
+  max-height: 300px;
+}
+
+.cta-band {
+  overflow: hidden;
+  padding: 56px 0;
+  color: #fff;
+  background:
+    radial-gradient(circle at 76% 16%, rgba(16, 184, 255, 0.28), transparent 30%),
+    linear-gradient(135deg, #0752de, #06275f 76%);
+}
+
+.cta-inner h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.16;
+}
+
+.cta-inner p {
+  margin: 14px 0 24px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cta-inner .visual {
+  min-height: 260px;
+}
+
+.cta-inner .visual .screen-card,
+.cta-inner .visual .float-card {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.contact-cards article {
+  min-height: 170px;
+  padding: 24px;
+  text-align: center;
+}
+
+.contact-cards svg {
+  width: 34px;
+  height: 34px;
+  color: var(--blue);
+}
+
+.lead-form {
+  padding: 26px;
+}
+
+.lead-form h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.lead-form label {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+  color: #14233f;
+  font-size: 14px;
+  font-weight: 760;
+}
+
+.lead-form input,
+.lead-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 13px;
+  color: var(--ink);
+  background: #fbfdff;
+  outline: none;
+}
+
+.lead-form input:focus,
+.lead-form textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(20, 104, 242, 0.1);
+}
+
+.lead-form button {
+  width: 100%;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 18px;
+  color: #fff;
+  background: var(--blue);
+  font-weight: 850;
+}
+
+.footer {
+  padding: 42px 0;
+  color: rgba(255, 255, 255, 0.82);
+  background: #061a3a;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 28px;
+}
+
+.footer .brand {
+  color: #fff;
+}
+
+.footer h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.footer p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.footer small {
+  display: block;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.qr {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  border: 6px solid #fff;
+  border-radius: 4px;
+  color: var(--night);
+  background:
+    linear-gradient(90deg, #061a3a 8px, transparent 8px) 0 0 / 18px 18px,
+    linear-gradient(#061a3a 8px, transparent 8px) 0 0 / 18px 18px,
+    #fff;
+  font-size: 12px;
+  font-weight: 850;
+  text-align: center;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 1020px) {
+  .site-header {
+    grid-template-columns: auto auto 1fr;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    inset: var(--header) 0 auto;
+    display: none;
+    padding: 12px 24px 24px;
+    flex-direction: column;
+    align-items: stretch;
+    background: #fff;
+    box-shadow: 0 20px 36px rgba(15, 49, 105, 0.12);
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 12px 4px;
+  }
+
+  .site-nav a::after {
+    left: 0;
+    right: auto;
+    width: 28px;
+  }
+
+  .header-phone {
+    justify-self: end;
+  }
+
+  .hero-inner,
+  .about-layout,
+  .detail-panel,
+  .faq-layout,
+  .cta-inner,
+  .contact-layout,
+  .download-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: calc(var(--header) + 38px);
+  }
+
+  .hero h1 {
+    max-width: none;
+  }
+
+  .visual {
+    min-height: 320px;
+  }
+
+  .card-grid,
+  .process-line {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .case-grid,
+  .article-grid,
+  .info-grid,
+  .scenario-grid,
+  .category-grid,
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary-table {
+    overflow-x: auto;
+  }
+
+  .summary-table > div {
+    min-width: 760px;
+  }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --header: 60px;
+  }
+
+  .container {
+    width: min(100% - 28px, var(--container));
+  }
+
+  .site-header {
+    gap: 10px;
+    padding: 0 14px;
+  }
+
+  .brand {
+    min-width: auto;
+  }
+
+  .header-phone {
+    font-size: 0;
+  }
+
+  .header-phone span {
+    font-size: 18px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-bottom: 42px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero-copy {
+    animation: none;
+  }
+
+  .hero-copy > p:not(.kicker) {
+    font-size: 16px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .visual {
+    min-height: 270px;
+  }
+
+  .image-visual img {
+    max-height: 270px;
+  }
+
+  .browser-shell,
+  .screen-card {
+    left: 4%;
+    width: 82%;
+  }
+
+  .float-a {
+    right: 0;
+    top: 18%;
+  }
+
+  .float-b {
+    left: 0;
+    bottom: 16%;
+  }
+
+  .float-c {
+    display: none;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .card-grid,
+  .case-grid,
+  .article-grid,
+  .ability-list,
+  .process-line,
+  .trust-list,
+  .info-grid,
+  .scenario-grid,
+  .category-grid,
+  .contact-cards,
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .download-strip .section-heading {
+    text-align: left;
+  }
+
+  .overview-facts p {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .toast {
+    top: calc(var(--header) + 10px);
+    right: 14px;
+    left: 14px;
+  }
+
+  .section-heading,
+  .about-layout .section-heading,
+  .detail-panel .section-heading,
+  .faq-layout .section-heading {
+    text-align: left;
+  }
+
+  .footer-inner {
+    gap: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+.brand-logo-image {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.menu-article-section { background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%); }
+.menu-article-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.menu-article-card {
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  border: 1px solid #dbe8fb;
+  border-radius: 18px;
+  padding: 28px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 14px 35px rgba(31, 83, 158, .08);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.menu-article-card:hover {
+  transform: translateY(-4px);
+  border-color: #9fc3ff;
+  box-shadow: 0 18px 42px rgba(31, 83, 158, .13);
+}
+.menu-article-card[hidden] { display: none; }
+.menu-article-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #7184a3;
+  font-size: 13px;
+}
+.menu-article-meta span {
+  border-radius: 999px;
+  padding: 5px 10px;
+  color: #1769f6;
+  background: #edf5ff;
+  font-weight: 700;
+}
+.menu-article-card h3 { margin: 22px 0 12px; color: #14233f; font-size: 22px; line-height: 1.48; }
+.menu-article-card:hover h3 { color: #1769f6; }
+.menu-article-card > p { margin: 0; color: #536681; font-size: 15px; line-height: 1.8; }
+.menu-article-read { margin-top: auto; padding-top: 20px; color: #1769f6; font-weight: 750; text-decoration: none; }
+.menu-article-more {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(110deg, #1769f6, #14b8b0);
+  box-shadow: 0 10px 24px rgba(23, 105, 246, .24);
+}
+.menu-article-more:hover { color: #fff; filter: brightness(1.04); }
+.article-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+}
+.article-pagination[hidden] { display: none; }
+.article-pagination button {
+  min-width: 42px;
+  height: 42px;
+  border: 1px solid #c9dcfb;
+  border-radius: 10px;
+  padding: 0 14px;
+  color: #28568f;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.article-pagination button:hover:not(:disabled) { border-color: #1769f6; color: #1769f6; }
+.article-pagination button.active { border-color: transparent; color: #fff; background: linear-gradient(110deg, #1769f6, #14b8b0); }
+.article-pagination button:disabled { cursor: not-allowed; opacity: .42; }
+.page-home .hero-title-line {
+  display: block;
+  white-space: nowrap;
+}
+.article-cover {
+  position: relative;
+  overflow: hidden;
+  background: #eef6ff;
+}
+.article-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.article-card { min-width: 0; overflow: hidden; }
+.article-cover img {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.9) contrast(.97);
+  transform: scale(1.01);
+  transition: transform .35s ease, filter .35s ease;
+}
+.article-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(238,246,255,.2));
+}
+.article-card:hover .article-cover img {
+  transform: scale(1.05);
+  filter: saturate(.98) contrast(.99);
+}
+.article-card-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: -2px 0 12px !important;
+  color: #6d7f9d !important;
+  font-size: 13px !important;
+}
+.article-editorial-header {
+  padding-bottom: 28px;
+  border-bottom: 0;
+}
+.article-editorial-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 18px !important;
+  color: #627492 !important;
+  font-size: 14px !important;
+}
+.article-lead {
+  color: #263b5f !important;
+  font-size: 19px !important;
+  line-height: 1.85 !important;
+}
+.article-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 30px 0 12px;
+  border-left: 3px solid #1769f6;
+  padding: 14px 18px;
+  background: #f5f9ff;
+}
+.article-toc strong { width: 100%; color: #10203d; }
+.article-toc a { color: #1769f6; font-size: 14px; }
+.article-content-section {
+  scroll-margin-top: calc(var(--header) + 24px);
+  padding-top: 34px;
+}
+.article-content-section h2 {
+  margin: 0 0 16px;
+  font-size: clamp(26px, 3vw, 34px);
+}
+.article-content-section p + p { margin-top: 14px; }
+.article-body p { line-height: 1.9; }
+.article-step-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: article-step;
+}
+.article-step-list li {
+  display: grid;
+  grid-template-columns: 34px minmax(100px, 160px) 1fr;
+  gap: 14px;
+  border-top: 0;
+  padding: 18px 0;
+  color: #465a79;
+  counter-increment: article-step;
+}
+.article-step-list li::before {
+  content: counter(article-step, decimal-leading-zero);
+  color: #1769f6;
+  font-weight: 850;
+}
+.article-step-list strong { color: #14233f; }
+.article-table-wrap { overflow-x: auto; }
+.article-table-wrap table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.article-table-wrap th,
+.article-table-wrap td {
+  border: 1px solid #dce8f8;
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+.article-table-wrap thead th { color: #fff; background: #1769f6; }
+.article-table-wrap tbody th { color: #14233f; background: #f5f9ff; }
+.article-sources ol { margin: 0; padding-left: 22px; }
+.article-sources li + li { margin-top: 10px; }
+.article-sources a { color: #1769f6; text-decoration: underline; text-underline-offset: 3px; }
+.article-note {
+  margin-top: 38px !important;
+  border-top: 1px solid #dce8f8;
+  padding-top: 22px;
+  color: #6d7f9d !important;
+  font-size: 14px !important;
+}
+.service-article {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  color: #435473;
+}
+.service-article-header {
+  padding-bottom: 42px;
+}
+.service-article-header h2 {
+  max-width: 820px;
+  margin: 0;
+  color: #10203d;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+.service-article-header > p:not(.kicker) {
+  max-width: 830px;
+  margin: 20px 0 0;
+  font-size: 18px;
+  line-height: 1.95;
+}
+.service-article-header .service-answer {
+  color: #243b62;
+  font-size: 21px;
+  line-height: 1.85;
+  font-weight: 650;
+}
+.service-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  border-block: 1px solid #dce8f8;
+  padding: 18px 0;
+}
+.service-toc a {
+  color: #1769f6;
+  font-size: 14px;
+  font-weight: 800;
+}
+.service-toc a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.service-facts {
+  margin: 38px 0 0;
+}
+.service-facts > div {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 24px;
+  border-bottom: 0;
+  padding: 18px 0;
+}
+.service-facts dt {
+  color: #1769f6;
+  font-weight: 850;
+}
+.service-facts dd {
+  margin: 0;
+  color: #435473;
+  line-height: 1.85;
+}
+.service-chapter {
+  scroll-margin-top: calc(var(--header) + 24px);
+  padding: 64px 0 0;
+}
+.service-chapter-header {
+  max-width: 800px;
+  margin-bottom: 26px;
+}
+.service-chapter-header h2 {
+  margin: 0;
+  color: #10203d;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.25;
+  letter-spacing: -.018em;
+}
+.service-chapter-header p {
+  margin: 12px 0 0;
+  color: #65758f;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.service-entry-list {
+  border-top: 0;
+}
+.service-entry {
+  display: grid;
+  grid-template-columns: minmax(220px, .72fr) 1.45fr;
+  gap: 40px;
+  border-bottom: 0;
+  padding: 28px 0;
+}
+.service-entry h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  color: #14233f;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.service-entry h3 span {
+  flex: 0 0 auto;
+  color: #1769f6;
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: .06em;
+}
+.service-entry p {
+  margin: 0;
+  color: #435473;
+  font-size: 17px;
+  line-height: 1.9;
+}
+.service-boundaries {
+  margin: 0;
+  border-top: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: boundary;
+}
+.service-boundaries li {
+  position: relative;
+  border-bottom: 0;
+  padding: 22px 0 22px 44px;
+  color: #435473;
+  font-size: 17px;
+  line-height: 1.9;
+  counter-increment: boundary;
+}
+.service-boundaries li::before {
+  content: counter(boundary, decimal-leading-zero);
+  position: absolute;
+  top: 25px;
+  left: 0;
+  color: #1769f6;
+  font-size: 13px;
+  font-weight: 850;
+}
+.service-article-end {
+  margin-top: 64px;
+  border-top: 0;
+  padding-top: 28px;
+}
+.service-article-end p {
+  max-width: 760px;
+  margin: 0 0 18px;
+  color: #6b7b94;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.service-article-end .text-link {
+  display: inline-flex;
+  color: #1769f6;
+  font-weight: 820;
+}
+.case-story {
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+.case-story-header {
+  padding-bottom: 42px;
+  border-bottom: 0;
+}
+.case-story-header h2 {
+  max-width: 820px;
+  margin: 0;
+  color: #10203d;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+.case-story-lead {
+  max-width: 780px;
+  margin: 22px 0 0;
+  color: #435473;
+  font-size: 20px;
+  line-height: 1.9;
+}
+.case-story-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 24px 0 0;
+  color: #5a6b85;
+  font-size: 14px;
+  font-weight: 760;
+}
+.case-story-chapter {
+  position: relative;
+  padding: 46px 0 46px 72px;
+  border-bottom: 0;
+}
+.case-story-index {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  margin: 0;
+  color: #1c6cf3;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: .08em;
+}
+.case-story-chapter h3 {
+  margin: 0 0 20px;
+  color: #14233f;
+  font-size: 28px;
+  line-height: 1.35;
+}
+.case-story-chapter > p:not(.case-story-index) {
+  margin: 0;
+  color: #435473;
+  font-size: 18px;
+  line-height: 1.95;
+}
+.case-story-chapter > p:not(.case-story-index) + p {
+  margin-top: 16px;
+}
+.case-story-end {
+  padding-top: 42px;
+}
+.case-story-end p {
+  max-width: 720px;
+  margin: 0 0 18px;
+  color: #435473;
+  font-size: 17px;
+  line-height: 1.85;
+}
+.case-story-end .text-link {
+  display: inline-flex;
+  color: #1769f6;
+  font-weight: 820;
+}
+.footer-brand {
+  display: inline-grid;
+  grid-template-columns: 48px max-content;
+  align-items: center;
+  column-gap: 10px;
+  min-width: 0;
+  line-height: 1;
+}
+.footer-brand .brand-logo-image {
+  width: 48px;
+  height: 48px;
+  vertical-align: middle;
+}
+.footer-brand strong {
+  display: block;
+  align-self: center;
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+.trust-showcase {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  grid-template-rows: repeat(2, minmax(160px, auto));
+  gap: 18px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.trust-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 18px;
+  overflow: hidden;
+  border: 1px solid #d5e4fb;
+  border-radius: 18px;
+  padding: 28px 30px;
+  background: linear-gradient(145deg, #fff 30%, #f4f9ff 100%);
+  box-shadow: 0 16px 42px rgba(15, 74, 150, .07);
+}
+.trust-card::after {
+  content: "";
+  position: absolute;
+  right: -58px;
+  bottom: -72px;
+  width: 180px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(23, 105, 246, .12);
+  border-radius: 50%;
+}
+.trust-primary {
+  grid-row: 1 / -1;
+  align-content: center;
+  padding: 40px;
+  background: linear-gradient(145deg, #edf6ff 0%, #fff 58%, #effcf9 100%);
+}
+.trust-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #1769f6, #13b8a6);
+  box-shadow: 0 10px 24px rgba(23, 105, 246, .2);
+}
+.trust-icon svg { width: 24px; height: 24px; }
+.trust-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #1769f6;
+  font-size: 14px;
+  font-weight: 800;
+}
+.trust-card h3 {
+  margin: 0 0 10px;
+  color: #10213f;
+  font-size: 21px;
+  line-height: 1.35;
+}
+.trust-primary h3 { max-width: 430px; font-size: clamp(24px, 2.4vw, 34px); }
+.trust-card p { position: relative; z-index: 1; margin: 0; color: #52627c; }
+.card-grid { grid-template-columns: repeat(3, 1fr); }
+.service-card,
+.case-card,
+.article-card,
+.category-grid article:has(> a[href]) {
+  position: relative;
+  cursor: pointer;
+}
+.service-card > a[href^="/products/"]::after,
+.case-card a[href^="/cases/"]::after,
+.article-card > a[href^="/articles/"]::after,
+.category-grid article > a[href]::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.service-card:has(> a:focus-visible),
+.case-card:has(a:focus-visible),
+.article-card:has(> a:focus-visible),
+.category-grid article:has(> a:focus-visible) {
+  outline: 3px solid rgba(23, 105, 246, .42);
+  outline-offset: 3px;
+  border-color: #78afff;
+}
+.product-photo {
+  position: relative;
+  height: 172px;
+  overflow: hidden;
+  padding: 0;
+  background: #eef6ff;
+}
+.product-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.88) contrast(.96);
+  transform: scale(1.015);
+  transition: transform .35s ease, filter .35s ease;
+}
+.product-photo::after,
+.case-visual::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(234,244,255,.28));
+}
+.service-card:hover .product-photo img {
+  transform: scale(1.055);
+  filter: saturate(.96) contrast(.98);
+}
+.hero .image-visual img,
+.about-layout .image-visual img,
+.faq-visual .image-visual img,
+.download-strip .image-visual img,
+.contact-layout > div > .image-visual img {
+  background: transparent;
+  mix-blend-mode: multiply;
+  border-radius: 0;
+  opacity: .96;
+  filter: saturate(.92) contrast(.96) drop-shadow(0 22px 42px rgba(20,104,242,.1));
+  -webkit-mask-image: radial-gradient(ellipse 72% 69% at 54% 52%, #000 0 46%, rgba(0,0,0,.92) 58%, rgba(0,0,0,.48) 76%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 69% at 54% 52%, #000 0 46%, rgba(0,0,0,.92) 58%, rgba(0,0,0,.48) 76%, transparent 100%);
+}
+.hero .image-visual,
+.about-layout .image-visual,
+.faq-visual .image-visual,
+.download-strip .image-visual,
+.contact-layout > div > .image-visual {
+  overflow: visible;
+  background: radial-gradient(ellipse 66% 58% at 56% 54%, rgba(61,139,255,.13), rgba(131,184,255,.06) 46%, transparent 76%);
+}
+.hero .image-visual img {
+  width: 108%;
+  max-width: none;
+  transform: translateX(1.5%);
+}
+.about-layout .image-visual img,
+.faq-visual .image-visual img {
+  width: 106%;
+  max-width: none;
+}
+.cta-inner .image-visual img {
+  background: transparent;
+  mix-blend-mode: screen;
+  border-radius: 0;
+  opacity: .88;
+  filter: saturate(.98) drop-shadow(0 24px 46px rgba(0,20,80,.12));
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 56% 52%, #000 0 45%, rgba(0,0,0,.86) 58%, rgba(0,0,0,.28) 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 60% at 56% 52%, #000 0 45%, rgba(0,0,0,.86) 58%, rgba(0,0,0,.28) 72%, transparent 100%);
+}
+.cta-inner .image-visual {
+  overflow: visible;
+  background: radial-gradient(ellipse 68% 58% at 58% 52%, rgba(0,166,255,.22), transparent 72%);
+}
+.case-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eef6ff;
+}
+.case-card .image-visual img { object-fit: cover; filter: saturate(.88) contrast(.96); }
+.contact-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.contact-cards article {
+  min-height: 184px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.contact-cards p { overflow-wrap: anywhere; }
+.more-link {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  margin: 22px auto 0;
+  border-radius: 999px;
+  padding: 11px 24px;
+  color: #fff !important;
+  background: linear-gradient(135deg, #1769f6, #13b8a6);
+  box-shadow: 0 10px 24px rgba(23,105,246,.2);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.more-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(23,105,246,.28);
+}
+.article-category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 30px;
+}
+.article-category-filter {
+  min-height: 38px;
+  border: 1px solid #c9dcfa;
+  border-radius: 999px;
+  padding: 7px 15px;
+  color: #245084;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.article-category-filter:hover {
+  transform: translateY(-1px);
+  border-color: #7fb3ff;
+}
+.article-category-filter.active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #1769f6, #13b8a6);
+  box-shadow: 0 8px 20px rgba(23,105,246,.18);
+}
+.article-card[hidden] { display: none; }
+.article-content-heading {
+  margin-top: 48px !important;
+  font-size: 28px !important;
+}
+.article-step-list {
+  display: grid;
+  gap: 12px;
+}
+.article-step-list > div {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 14px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding: 16px 0 4px;
+}
+.article-step-list b {
+  color: var(--blue);
+  font-size: 14px;
+}
+.article-step-list span {
+  color: var(--text);
+  line-height: 1.75;
+}
+.article-step-list strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #14233f;
+}
+.article-body .summary-table { margin-top: 14px; }
+.faq-layout > .more-link { grid-column: 1 / -1; }
+.faq-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.faq-filter {
+  min-width: 118px;
+  border: 1px solid #c9dcfa;
+  border-radius: 999px;
+  padding: 11px 18px;
+  color: #245084;
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.faq-filter:hover { transform: translateY(-2px); border-color: #7fb3ff; }
+.faq-filter.active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #1769f6, #13b8a6);
+  box-shadow: 0 10px 24px rgba(23,105,246,.2);
+}
+.page-article-detail.hero {
+  min-height: 430px;
+  padding-bottom: 54px;
+}
+.page-article-detail .hero-inner { gap: 42px; }
+.page-article-detail .hero-copy h1 {
+  max-width: 700px;
+  font-size: clamp(34px, 3.6vw, 50px);
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+.page-article-detail .hero-copy > p:not(.kicker) {
+  max-width: 650px;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.page-article-detail .chip-row { margin-top: 20px; }
+.article-body {
+  width: min(100%, 1120px);
+  max-width: 1120px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.article-editorial-header {
+  max-width: 900px;
+  margin: 0 auto 38px;
+  border-bottom: 1px solid #dce8f8;
+  padding: 0 0 28px;
+}
+.article-tldr {
+  max-width: 900px;
+  scroll-margin-top: calc(var(--header) + 28px);
+  margin: 0 auto 44px;
+  border: 1px solid #cfe0f7;
+  border-left: 5px solid #1769f6;
+  border-radius: 10px;
+  padding: 24px 28px 26px;
+  background: linear-gradient(135deg, #f2f7ff, #f8fcff);
+  box-shadow: 0 10px 28px rgba(31, 83, 158, .07);
+}
+.article-tldr h2 {
+  margin: 0 0 10px;
+  color: #1769f6;
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: .04em;
+}
+.article-tldr p {
+  margin: 0;
+  color: #263b5f;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.82;
+}
+.article-editorial-meta {
+  gap: 7px 18px;
+  margin-bottom: 13px !important;
+  font-size: 13px !important;
+}
+.article-lead {
+  margin: 0 !important;
+  color: #2f4365 !important;
+  font-size: 18px !important;
+  line-height: 1.78 !important;
+}
+.article-reading-layout {
+  display: block;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.article-toc {
+  position: sticky;
+  top: calc(var(--header) + 28px);
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 0;
+  border: 0;
+  border-top: 3px solid #1769f6;
+  padding: 17px 0 0;
+  background: transparent;
+}
+.article-toc strong {
+  width: auto;
+  margin-bottom: 9px;
+  color: #10203d;
+  font-size: 15px;
+}
+.article-toc a {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  align-items: start;
+  border-bottom: 1px solid #e5edf8;
+  padding: 9px 0;
+  color: #526581;
+  font-size: 13px;
+  line-height: 1.55;
+  transition: color .18s ease, padding-left .18s ease;
+}
+.article-toc a span {
+  color: #1769f6;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .05em;
+}
+.article-toc a:hover {
+  padding-left: 4px;
+  color: #1769f6;
+}
+.article-reading-column { min-width: 0; }
+.article-content-section {
+  scroll-margin-top: calc(var(--header) + 28px);
+  margin: 0 0 36px;
+  border-bottom: 0;
+  padding: 0 0 36px;
+}
+.article-section-heading {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 16px;
+}
+.article-section-heading > span {
+  color: #1769f6;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .06em;
+}
+.article-content-section h2 {
+  margin: 0;
+  color: #14233f;
+  font-size: clamp(22px, 2.25vw, 29px);
+  line-height: 1.38;
+  letter-spacing: -.012em;
+}
+.article-content-section p {
+  margin: 0;
+  color: #4b5e7b;
+  font-size: 16px;
+  line-height: 1.86;
+}
+.article-content-section p + p { margin-top: 12px; }
+.article-answer-section {
+  margin-bottom: 40px;
+  border: 0;
+  border-left: 4px solid #1769f6;
+  border-radius: 0 8px 8px 0;
+  padding: 23px 26px 25px;
+  background: linear-gradient(135deg, #f4f8ff, #f8fcff);
+}
+.article-answer-section .article-section-heading { margin-bottom: 11px; }
+.article-answer-section .direct-answer {
+  border: 0;
+  padding: 0;
+  color: #2b4165;
+  font-size: 17px;
+  line-height: 1.82;
+  font-weight: 650;
+}
+.article-step-list li {
+  grid-template-columns: 32px minmax(100px, 140px) 1fr;
+  gap: 12px;
+  padding: 15px 0;
+  font-size: 15px;
+  line-height: 1.72;
+}
+.article-step-list strong {
+  color: #14233f;
+  font-size: 15px;
+}
+.article-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #dce8f8;
+  border-radius: 7px;
+}
+.article-table-wrap table { border-style: hidden; font-size: 14px; }
+.article-table-wrap th,
+.article-table-wrap td {
+  padding: 12px 14px;
+  line-height: 1.65;
+}
+.article-conclusion {
+  border-bottom: 0;
+  border-radius: 8px;
+  padding: 24px 26px;
+  background: #f6fafc;
+}
+.article-note {
+  margin-top: 18px !important;
+  border-top: 0;
+  padding-top: 18px;
+  color: #71819a !important;
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+}
+.article-content-section {
+  animation: article-rise .45s ease both;
+}
+@keyframes article-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.faq-list-full details[hidden] { display: none; }
+@media (max-width: 1020px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trust-showcase { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .trust-primary { grid-column: 1 / -1; grid-row: auto; }
+  .article-editorial-header { margin-left: 0; }
+  .article-tldr { margin-left: 0; }
+  .article-reading-layout { grid-template-columns: 1fr; gap: 34px; }
+  .article-toc {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+  .article-toc strong { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .card-grid, .contact-cards { grid-template-columns: 1fr; }
+  .menu-article-grid { grid-template-columns: 1fr; }
+  .menu-article-card { min-height: 0; padding: 24px; }
+  .trust-showcase { grid-template-columns: 1fr; }
+  .trust-primary { grid-column: auto; padding: 28px 24px; }
+  .trust-card { grid-template-columns: 1fr; padding: 26px 24px; }
+  .page-home h1 { font-size: clamp(29px, 8.6vw, 32px); }
+  .page-article-detail.hero { min-height: auto; padding-bottom: 38px; }
+  .page-article-detail .hero-copy h1 { font-size: 32px; }
+  .page-article-detail .hero-copy > p:not(.kicker) { font-size: 16px; line-height: 1.7; }
+  .article-editorial-header { margin-bottom: 28px; padding-bottom: 22px; }
+  .article-tldr { margin-bottom: 32px; padding: 20px; }
+  .article-tldr p { font-size: 16px; line-height: 1.78; }
+  .article-lead { font-size: 17px !important; line-height: 1.72 !important; }
+  .article-reading-layout { gap: 28px; }
+  .article-toc { grid-template-columns: 1fr; }
+  .article-toc strong { grid-column: auto; }
+  .article-content-section { margin-bottom: 30px; padding-bottom: 30px; }
+  .article-section-heading { grid-template-columns: 30px minmax(0, 1fr); gap: 8px; margin-bottom: 13px; }
+  .article-content-section h2 { font-size: 23px; }
+  .article-content-section p { font-size: 16px; line-height: 1.78; }
+  .article-answer-section { margin-bottom: 32px; padding: 20px; }
+  .article-answer-section .direct-answer { font-size: 16px; line-height: 1.78; }
+  .article-step-list li { grid-template-columns: 30px 1fr; }
+  .article-step-list li span { grid-column: 2; }
+  .hero .image-visual img,
+  .about-layout .image-visual img,
+  .faq-visual .image-visual img { width: 100%; transform: none; }
+  .case-story-header { padding-bottom: 32px; }
+  .service-article-header { padding-bottom: 32px; }
+  .service-article-header h2 { font-size: 32px; }
+  .service-article-header .service-answer { font-size: 18px; line-height: 1.8; }
+  .service-toc { gap: 8px 18px; }
+  .service-facts > div { grid-template-columns: 1fr; gap: 5px; }
+  .service-chapter { padding-top: 48px; }
+  .service-chapter-header h2 { font-size: 28px; }
+  .service-entry { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+  .service-entry p, .service-boundaries li { font-size: 16px; line-height: 1.85; }
+  .case-story-header h2 { font-size: 32px; }
+  .case-story-lead { font-size: 18px; line-height: 1.8; }
+  .case-story-chapter { padding: 34px 0; }
+  .case-story-index {
+    position: static;
+    margin: 0 0 8px;
+  }
+  .case-story-chapter h3 { margin-bottom: 14px; font-size: 24px; }
+  .case-story-chapter > p:not(.case-story-index) { font-size: 17px; line-height: 1.85; }
+  .brand-logo-image { width: 34px; height: 34px; }
+  .brand strong { font-size: 15px; }
+  .faq-tabs {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+  .faq-filter { flex: 0 0 auto; min-width: auto; }
+  .article-category-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+  .article-category-filter { flex: 0 0 auto; }
+}
+
+/* Editorial content refresh · 2026-09-08 */
+.article-card {display:flex;flex-direction:column;overflow:hidden;}
+.article-card > a:last-child {margin-top:auto;padding-top:18px;}
+.article-card h3 {line-height:1.55;}
+.article-card > p:last-of-type {margin-bottom:12px;line-height:1.85;}
+.article-card-date {margin:8px 0 12px !important;}
+.article-breadcrumb {margin-bottom:18px;font-size:14px;color:var(--blue);}
+.editorial-disclosure {font-size:13px !important;color:var(--muted);margin-top:12px !important;}
+.article-source-context {margin:0 0 32px;padding-bottom:24px;border-bottom:1px solid var(--line);scroll-margin-top:90px;}
+.article-source-context h2 {font-size:20px;}
+.article-source-context p {font-size:16px;line-height:1.9;}
+.source-inline,.editorial-sources a {color:var(--blue);text-decoration:underline;text-underline-offset:3px;}
+.editorial-toc {display:flex;flex-wrap:wrap;gap:9px 20px;margin-bottom:40px;padding:18px 0;border-bottom:1px solid var(--line);}
+.editorial-toc strong {width:100%;font-size:14px;}
+.editorial-toc a {font-size:14px;color:var(--blue);}
+.article-content-section p {max-width:46em;line-height:1.95;margin:0 0 18px;}
+.article-content-section h2 {line-height:1.45;}
+.article-reading-layout,.article-tldr,.article-editorial-header {max-width:820px;}
+.editorial-question {padding:24px;background:#f5f9ff;border-radius:8px;}
+.editorial-question h2 {font-size:18px;color:var(--blue);}
+.editorial-question h3 {font-size:19px;line-height:1.6;}
+.editorial-sources {border-top:1px solid var(--line);padding-top:28px;}
+.editorial-sources ol {padding-left:24px;}
+.editorial-sources a {overflow-wrap:anywhere;}
+.editorial-sources li p {font-size:13px;color:var(--muted);margin-top:7px;}
+.article-table-wrap table {min-width:560px;}
+.article-table-wrap {overflow-x:auto;}
+.article-note {font-size:13px !important;line-height:1.8 !important;color:var(--muted);}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+[hidden] {display:none !important;}
+@media(max-width:680px){.editorial-toc{display:grid;gap:10px}.article-content-section h2{font-size:23px}.article-source-context p{font-size:16px}.editorial-question{padding:20px}.article-content-section p{line-height:1.9}.menu-article-card h3{line-height:1.55}}
+
+</style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="智川工业首页">
+        <img class="brand-logo-image" src="assets/e8ed7c89b4cf81.png" alt="" aria-hidden="true" width="1024" height="1024" />
+        <strong>智川工业</strong>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="主导航"></nav>
+
+      <a class="header-phone" href="tel:4000002028" aria-label="拨打电话">
+        <span aria-hidden="true">☎</span>
+        400-000-2028
+      </a>
+    </header>
+
+    <main id="app"></main>
+
+    <script>window.__STANDALONE__ = true;</script>
+    <script id="embedded-customer-data">/* global window */
+(() => {
+  const demoNote = "本页面属于智川工业虚构演示站，企业名称、场景、地址和联系信息均用于展示网站结构，不代表真实公司、客户或实际项目结果。";
+  const sharedMethod = [
+    ["01", "需求与现场确认", "确认业务问题、工艺节拍、设备条件、数据来源、网络限制和验收口径，形成项目边界。"],
+    ["02", "小范围验证", "选择代表性工位或设备建立基线，用真实样本验证识别、预警或计量逻辑。"],
+    ["03", "部署与联调", "完成采集、算法、平台、权限和接口配置，并与现场人员共同处理异常。"],
+    ["04", "试运行与验收", "按约定周期记录准确性、稳定性、响应时间和业务闭环，依据证据完成验收。"],
+    ["05", "运维与迭代", "保留版本、告警和处置记录，根据新增产品、设备状态和生产变化持续调整。"],
+  ];
+  const sharedBoundaries = [
+    "所有效果均受现场数据质量、设备状态、工艺稳定性、样本覆盖和人员执行影响，演示站不承诺固定收益。",
+    "涉及生产控制、设备停机或安全联锁的动作，应由客户授权人员确认，软件建议不能替代企业安全制度。",
+    "项目范围、接口、周期、验收指标和双方责任，以实际勘察后确认的技术协议为准。",
+  ];
+
+  const products = [
+    {
+      slug: "product-1",
+      title: "AI 视觉质检系统",
+      seoTitle: "AI 视觉质检系统完整方案：缺陷识别、工位部署与验收方法",
+      tag: "质量检测",
+      image: "assets/4148617133f79b.jpeg",
+      text: "面向表面缺陷、尺寸偏差、漏装错装、字符与包装检测，建立可追溯的在线质量检查流程。",
+      intro: "智川工业 AI 视觉质检系统将工业相机、光学成像、算法模型和产线联动组合起来，帮助制造企业稳定识别人工目检容易遗漏的质量问题。",
+      definition: "AI 视觉质检系统是一套利用工业相机采集产品图像，并通过规则算法或机器学习模型判断缺陷、装配和外观是否符合标准的在线检测方案。",
+      overview: "项目从缺陷定义和样本标准开始，而不是先购买设备。团队会核对产品材质、外观变化、节拍、安装空间和误检漏检代价，再完成光源镜头选型、样本采集、模型训练、工位部署和结果追溯。系统可独立运行，也可按授权与 PLC、MES 或质量系统交换工单、产品和判定信息。",
+      audience: "有稳定生产节拍、明确质量标准，希望提升关键工位一致性和追溯能力的制造企业。",
+      problem: "人工目检疲劳、缺陷标准不统一、抽检覆盖不足、结果难追溯以及新品换型周期长。",
+      result: "形成图像、判定、缺陷类型、时间与产品批次可对应的检查记录，为质量改进提供事实基础。",
+      scenarios: [
+        ["表面缺陷检测", "适用于划伤、污渍、裂纹、压痕、异物、涂层不均等可通过成像区分的外观问题。"],
+        ["装配完整性检测", "适用于零件漏装、错装、方向错误、位置偏移、紧固状态和连接器到位检查。"],
+        ["字符与包装检测", "适用于日期码、标签、条码、包装完整性和印刷位置等信息核验。"],
+        ["尺寸与轮廓检测", "适用于可在既定精度和视野条件下通过二维或三维视觉测量的关键尺寸。"],
+      ],
+      functions: [
+        ["缺陷标准建模", "把质量术语转化为可观察、可标注、可复核的缺陷类别和边界样本。"],
+        ["成像方案设计", "根据材质、速度、尺寸和缺陷特征选择相机、镜头、光源、触发和防护方式。"],
+        ["算法训练与验证", "使用分层样本训练并独立验证模型，分别记录漏检、误检和不确定样本。"],
+        ["产线联动与追溯", "配置工单、产品、图像、判定和处置记录，并按授权与现场系统交换数据。"],
+      ],
+      method: sharedMethod,
+      deliverables: [
+        ["缺陷与样本规范", "缺陷定义、边界样本、标注规则、样本分布和新增样本维护方法。"],
+        ["视觉工位与软件", "相机、镜头、光源、支架、防护、算法服务、操作界面和必要接口。"],
+        ["验证与验收记录", "测试集说明、准确性结果、节拍记录、异常清单和现场整改闭环。"],
+        ["运维资料", "权限、备份、换型、模型版本、告警处理和常见故障排查说明。"],
+      ],
+      metrics: [
+        ["漏检率", "重点观察真实缺陷被判为合格的比例，并按缺陷严重程度分别统计。"],
+        ["误检率", "观察合格品被判为异常的比例，同时记录复检与人工处置成本。"],
+        ["检测节拍", "在真实线速和连续运行条件下验证采集、推理、判定与信号输出时间。"],
+        ["可用性与追溯", "检查系统在线率、图像留存完整度、批次关联和异常查询效率。"],
+      ],
+      boundaries: sharedBoundaries,
+      faqs: [
+        ["AI 视觉质检能完全替代人工吗？", "通常不能一概而论。稳定、可成像且标准明确的缺陷更适合自动检测；争议缺陷、偶发工艺问题和安全责任判断仍需要人工复核。"],
+        ["没有很多缺陷样本可以启动吗？", "可以先做成像和样本盘点，但复杂模型需要持续积累代表性样本。项目应明确冷启动方案、不确定样本处理和新增缺陷更新机制。"],
+        ["不同型号产品能共用一套系统吗？", "是否共用取决于外形、材质、缺陷和工位条件。可通过配方切换、可调成像或分模型管理支持多型号，但需逐型验证。"],
+        ["如何设定漏检率和误检率？", "应按缺陷严重程度、真实样本量、生产节拍和人工复核成本共同设定，并明确统计周期和排除条件。"],
+        ["系统可以连接 MES 或 PLC 吗？", "可以在接口开放、网络和安全策略允许的前提下连接。双方需先确认数据字段、触发逻辑、异常重试和权限边界。"],
+        ["项目上线后模型还要维护吗？", "需要。原料、设备、光照、工艺和产品都会变化，应监控样本漂移、复核误判并保留模型版本和变更记录。"],
+      ],
+      updatedAt: "2026 年 8 月 27 日",
+    },
+    {
+      slug: "product-2",
+      title: "设备预测性维护平台",
+      seoTitle: "设备预测性维护平台完整方案：状态监测、异常预警与检修闭环",
+      tag: "设备运维",
+      image: "assets/5fef67260080bf.jpeg",
+      text: "采集振动、温度、电流和工况数据，识别关键设备状态变化，辅助安排点检与检修。",
+      intro: "智川工业设备预测性维护平台围绕关键旋转设备和连续生产设备建立状态基线、异常预警与维修闭环，帮助运维团队更早发现可解释的风险信号。",
+      definition: "设备预测性维护平台通过持续采集设备状态与工况数据，结合规则、趋势和诊断模型识别异常变化，为点检、备件和检修决策提供依据。",
+      overview: "平台不是简单安装传感器或展示曲线。项目先梳理设备重要度、故障模式、现有点检和维修记录，再确定采集点、频率、工况标签和预警分级。预警必须能够回到设备、时间、证据和处置责任人，避免产生无人处理的告警堆积。",
+      audience: "拥有风机、泵、压缩机、电机、减速机等关键设备，希望降低突发停机风险的制造企业。",
+      problem: "点检依赖经验、数据分散、异常发现偏晚、计划检修依据不足以及维修记录无法反哺预警。",
+      result: "形成设备档案、状态趋势、分级预警、工单处置和维修反馈相互关联的设备健康管理流程。",
+      scenarios: [
+        ["关键旋转设备", "通过振动、温度、转速和负载变化识别不平衡、不对中、松动、轴承与润滑异常。"],
+        ["连续生产设备", "对停机会影响整线的设备建立健康趋势和分级处置规则。"],
+        ["分散设备巡检", "将多个车间或园区的状态数据集中呈现，辅助安排现场复核和专业诊断。"],
+        ["维修策略优化", "结合故障、停机、工单和备件记录，验证预警是否真正支持检修决策。"],
+      ],
+      functions: [
+        ["设备与故障模式梳理", "建立设备层级、重要度、常见失效模式、现有点检和维修责任关系。"],
+        ["状态数据采集", "配置振动、温度、电流、压力、转速或工艺量采集，并保留工况标签。"],
+        ["趋势与异常预警", "结合固定阈值、动态基线和特征趋势形成分级告警及证据。"],
+        ["工单与维修反馈", "记录确认、派工、处理、换件和复测结果，用真实反馈修正模型与规则。"],
+      ],
+      method: sharedMethod,
+      deliverables: [
+        ["设备状态测点表", "设备清单、测点位置、传感器、采样策略、工况和责任人。"],
+        ["监测与预警平台", "设备看板、趋势分析、异常证据、告警分级和消息通知。"],
+        ["处置流程与知识库", "告警确认、现场复核、派工、维修、复测和关闭规则。"],
+        ["阶段评估报告", "预警事件、有效率、响应时间、重复故障和数据质量问题总结。"],
+      ],
+      metrics: [
+        ["有效预警率", "统计告警经现场确认后确有状态异常或维护价值的比例。"],
+        ["提前量", "记录从有效异常被识别到实际检修或故障发生之间的可用时间。"],
+        ["闭环时效", "检查告警确认、派工、处理、复测和关闭各阶段耗时。"],
+        ["数据完整性", "评估测点在线、采样连续、工况标签和设备档案的完整程度。"],
+      ],
+      boundaries: sharedBoundaries,
+      faqs: [
+        ["哪些设备适合先做预测性维护？", "优先选择停机影响大、故障模式相对明确、状态可测且有运维责任人的关键设备，不建议一开始覆盖所有设备。"],
+        ["平台能准确预测故障发生日期吗？", "多数场景更适合识别状态变化和风险趋势，而不是承诺准确日期。剩余寿命预测需要稳定工况、充分历史故障和可靠标签。"],
+        ["只有温度和电流数据够吗？", "取决于故障模式。轴承、齿轮和不平衡问题通常需要振动证据；电气和负载异常可结合电流、温度与工艺量判断。"],
+        ["告警很多会不会增加工作量？", "会，因此必须做设备分级、工况过滤、告警合并和人工反馈。项目价值不在告警数量，而在有效且可处置的事件。"],
+        ["能否利用现有传感器和历史数据？", "可以先盘点协议、精度、采样频率、时间同步和数据完整性，满足诊断需要的资产应优先复用。"],
+        ["如何验证预测性维护项目有效？", "可通过有效预警率、提前量、闭环时效、重复故障变化和数据完整性评估，不应只看平台上线或传感器数量。"],
+      ],
+      updatedAt: "2026 年 8 月 27 日",
+    },
+    {
+      slug: "product-3",
+      title: "工业能源管理平台",
+      seoTitle: "工业能源管理平台完整方案：分项计量、单耗分析与异常用能治理",
+      tag: "能源管理",
+      image: "assets/4183de0659641c.jpeg",
+      text: "统一采集电、水、气和关键工艺数据，建立分项计量、产品单耗、异常预警和节能验证机制。",
+      intro: "智川工业能源管理平台将计量、生产和设备信息关联起来，让企业从总量账单进一步看清车间、产线、设备与产品的用能差异。",
+      definition: "工业能源管理平台是一套采集并校验电、水、气、热等能源数据，结合生产产量和工况计算能耗、单耗和异常的数字化管理系统。",
+      overview: "项目先统一仪表、倍率、时间、组织和产品口径，再逐步建立能源流向、分项计量和单耗指标。平台提供异常发现和核算证据，但节能效果需要结合设备改造、工艺调整、生产计划和现场管理共同实现。",
+      audience: "能源成本较高、用能点分散，希望建立分项核算、异常治理和节能验证能力的制造企业。",
+      problem: "只有月度总账、仪表口径不一、产量与能耗无法对应、异常发现滞后以及节能项目缺少基线。",
+      result: "形成从能源入口、车间、产线、设备到产品单耗的可核对数据，并支持异常处置与节能量验证。",
+      scenarios: [
+        ["多车间分项核算", "统一园区、车间、产线和关键设备的能源层级与责任范围。"],
+        ["产品单耗分析", "把能源消耗与产量、班次、配方和工况关联，识别结构性差异。"],
+        ["异常用能预警", "发现夜间空载、待机高耗、泄漏、倍率异常和突发负荷变化。"],
+        ["节能项目验证", "建立改造前后可比基线，排除产量、天气和工况变化后评估效果。"],
+      ],
+      functions: [
+        ["计量体系盘点", "核对仪表位置、倍率、精度、通信、责任区域和能源平衡关系。"],
+        ["数据采集与校验", "接入能源和生产数据，处理时间同步、缺失、跳变和口径转换。"],
+        ["单耗与成本分析", "按组织、班次、产品、工序和设备计算用量、单耗、需量与费用。"],
+        ["异常和改善闭环", "配置异常规则、责任人、原因分类、整改动作和节能验证记录。"],
+      ],
+      method: sharedMethod,
+      deliverables: [
+        ["能源计量与口径台账", "能源层级、仪表清单、倍率、单位、数据来源和责任人。"],
+        ["能源管理平台", "总览、分项、单耗、趋势、成本、异常和报表功能。"],
+        ["异常规则与处置流程", "告警条件、确认方式、责任分派、整改和关闭证据。"],
+        ["节能分析资料", "基线、对比条件、影响因素、计算过程和阶段建议。"],
+      ],
+      metrics: [
+        ["数据对账差异", "比较平台汇总与结算或总表数据，定位缺失、倍率和时间口径问题。"],
+        ["分项覆盖率", "评估重点区域、产线和设备是否具备足够计量与生产关联。"],
+        ["异常闭环率", "统计异常发现、确认、整改、复核和关闭的完成情况。"],
+        ["单位产品能耗", "在同口径、同产品和可比工况下观察单耗变化及原因。"],
+      ],
+      boundaries: sharedBoundaries,
+      faqs: [
+        ["现有电表能直接接入平台吗？", "需要检查通信协议、地址、倍率、精度、时间同步和网络条件。满足要求的仪表可复用，不足部分再补点。"],
+        ["只做软件不改仪表可以吗？", "如果计量层级和数据质量无法支持分析，单做软件只能展示不完整结果。应先用最小必要改造保证关键数据可信。"],
+        ["平台能直接节省多少能源费用？", "不能脱离现场承诺固定比例。平台负责发现和验证，实际节能来自工艺、设备、计划和管理措施。"],
+        ["如何计算产品单耗？", "需统一产品、产量、时间窗口、返工和在制品口径，并把能源数据与生产批次或班次正确对应。"],
+        ["异常用能如何避免误报？", "应区分生产、停机、换型、检修和节假日工况，结合基线、持续时间与责任人反馈调整规则。"],
+        ["节能项目怎样验收？", "先确认基线期、比较期、产量和外部影响因素，再核对计量数据、计算方法和现场措施，保留可复核证据。"],
+      ],
+      updatedAt: "2026 年 8 月 27 日",
+    },
+  ];
+
+  const caseSpecs = [
+    ["auto-parts-vision", "汽车零部件表面缺陷检测场景", "汽车零部件", "精密零件制造企业（虚构）", "assets/3670027ea5b61a.jpeg", "金属零件反光、缺陷形态细小且人工标准不一致。", "以缺陷样本、暗场与同轴照明组合和不确定样本复核机制建立在线检测工位。"],
+    ["electronics-assembly", "电子装配线漏装与错装检测场景", "电子制造", "电子装配企业（虚构）", "assets/db80d708e9610a.jpeg", "连接器、螺钉和标签种类多，换型频繁，人工检查容易受节拍影响。", "建立产品配方、关键区域定位和装配关系校验，并与工单型号联动。"],
+    ["rotating-equipment", "风机与泵组振动预警场景", "流程制造", "连续生产企业（虚构）", "assets/8ba045085fd0bc.jpeg", "关键风机和泵组依赖定期点检，异常趋势难以及时跨班组传递。", "配置振动与温度测点、工况标签和分级告警，要求每条告警进入现场确认。"],
+    ["injection-molding", "注塑车间关键设备健康管理场景", "塑料制品", "注塑制造企业（虚构）", "assets/710ec4911d0ad2.jpeg", "设备型号和使用年限不同，维修记录分散，停机原因缺乏统一分类。", "先建立设备档案和停机事件口径，再连接关键状态与维修工单形成闭环。"],
+    ["food-packaging", "食品包装封口与标签检测场景", "食品加工", "食品包装企业（虚构）", "assets/62c7118d55e433.jpeg", "包装反光、速度快，封口、日期码和标签问题需要同时核验。", "采用多区域成像、批次配方和复检工位，保留异常图像与处置记录。"],
+    ["new-energy", "新能源材料产线分项能耗分析场景", "新能源材料", "新材料制造企业（虚构）", "assets/c1961defdb6749.jpeg", "总表数据完整但车间、工序和产品单耗口径不一致。", "梳理能源流向、补齐关键分项计量，并将能耗与班次、产量和配方关联。"],
+    ["machining-energy", "机械加工车间峰谷负荷优化场景", "机械加工", "离散制造企业（虚构）", "assets/037fec6d2906c3.jpeg", "峰时需量偏高，空压和机床待机能耗缺少可执行的责任划分。", "建立负荷曲线、设备状态和生产计划对照，分场景识别可移峰和可关闭负荷。"],
+  ];
+
+  const cases = caseSpecs.map(([slug, title, industry, type, image, problem, action]) => ({
+    slug,
+    title,
+    industry,
+    type,
+    image,
+    intro: `${title}展示如何从现场问题、数据条件和验收边界出发设计工业智能化方案。该案例为虚构演示，不含真实客户与业绩承诺。`,
+    background: `演示企业在${industry}生产中面临：${problem}`,
+    problems: [problem, "现场数据、人员经验和业务口径尚未形成统一记录。", "项目需要在不影响正常生产的前提下完成验证。"],
+    actions: [action, "先选择代表性工位或设备验证，再决定是否扩展。", "把异常证据、人工确认和处置结果保存在同一流程中。"],
+    deliverables: ["现场与数据盘点表", "小范围验证方案", "系统部署与接口说明", "试运行记录与验收报告"],
+    result: "演示结果以形成可复核的业务流程、数据口径和验收方法为目标，不虚构节省比例、准确率或客户收益。",
+    storyTitle: `${title}：从现场定义到试运行验收`,
+    storyLead: `${demoNote} 本文重点展示项目应怎样把问题、证据、动作和验收连接成完整链路。`,
+    sections: [
+      { heading: "项目背景", paragraphs: [`企业的核心问题是${problem}`, "如果直接部署平台而没有统一对象、工况和判断标准，系统很容易产生看得见但无法行动的数据。"] },
+      { heading: "核心挑战", paragraphs: ["现场节拍、设备差异、样本覆盖、网络安全和人员责任会共同影响项目效果。演示方案把这些条件写入验证范围，不用理想化数据替代现场事实。", "不同班次和工况的数据需要分别记录，防止把正常变化误认为异常。"] },
+      { heading: "方案设计", paragraphs: [action, "方案按最小可行范围配置采集、算法、界面和流程，并为不确定结果保留人工确认入口。"] },
+      { heading: "实施过程", paragraphs: ["第一阶段完成盘点和基线，第二阶段进行小范围验证，第三阶段部署联调并试运行。每个阶段都有输入资料、责任人和退出条件。", "发现数据缺失或现场条件不满足时，先整改采集和流程，不用调整统计口径掩盖问题。"] },
+      { heading: "验收方法", paragraphs: ["验收关注数据完整、功能可用、运行稳定、异常可解释和处置可闭环。涉及准确性或节能量时，需注明样本、周期、工况与计算方法。", "本演示不提供虚构数值，正式项目应以双方确认的原始记录和测试报告为准。"] },
+      { heading: "经验与边界", paragraphs: ["工业智能化项目的价值来自持续使用和现场闭环，而不是一次性交付页面。企业应保留负责人、复核机制和后续更新预算。", demoNote] },
+    ],
+  }));
+
+  const articleSpecs = [
+    ["vision-system-guide", "质量检测", "AI 视觉质检落地，先让缺陷稳定“看得见”", "assets/4148617133f79b.jpeg", "说明 AI 视觉质检从缺陷定义、成像、样本到验收的完整逻辑，帮助制造企业判断是否适合上线。", "AI 视觉质检适合质量标准明确、缺陷可稳定成像且生产节拍相对可控的工位。企业应先定义漏检与误检责任，再验证光学、样本、模型和产线联动。"],
+    ["vision-vs-manual", "质量检测", "机器视觉上产线后，人工复检该放在哪里？", "assets/3670027ea5b61a.jpeg", "从覆盖率、一致性、灵活性、成本和责任边界比较机器视觉与人工抽检。", "机器视觉擅长重复、快速、标准明确的检查，人工更适合争议判断和复杂语义。多数工厂应采用自动筛查与人工复核组合。"],
+    ["maintenance-data-list", "设备运维", "预测性维护的数据，为什么不能只有振动曲线？", "assets/5fef67260080bf.jpeg", "列出预测性维护项目需要准备的设备、状态、工况、故障和维修数据。", "预测性维护至少需要设备对象、采集时间、状态信号、运行工况和维修结果五类数据。没有工况和反馈，异常曲线很难转化为可靠结论。"],
+    ["alarm-threshold-guide", "设备运维", "告警越多越好吗？设备预警先要分清工况", "assets/710ec4911d0ad2.jpeg", "说明固定阈值、动态基线和趋势规则怎样组合，并建立告警反馈闭环。", "阈值不是越敏感越好。应按设备重要度和工况建立基线，区分提示、关注和严重等级，并用现场反馈持续压低无效告警。"],
+    ["energy-platform-guide", "能源管理", "能耗大屏之后，工厂还需要一笔算得清的账", "assets/4183de0659641c.jpeg", "系统解释能源管理平台如何从仪表数据走向分项计量、产品单耗、异常识别和持续改善闭环。", "能源管理平台的前提是计量和口径可信。企业应先解决仪表、倍率、时间和生产对应关系，再建立单耗、异常和节能验证。"],
+    ["energy-project-checklist", "能源管理", "能源管理立项前，先核对这三份台账", "assets/c1961defdb6749.jpeg", "帮助制造企业在立项前盘点仪表、能源流向、生产数据和管理责任。", "准备工作应覆盖能源入口、分项仪表、通信条件、产品产量、班次工况、费用规则和责任人。资料越清楚，补点和平台范围越可控。"],
+    ["legacy-line-data", "数据采集", "老旧产线接入新平台，先查接口再谈改造", "assets/037fec6d2906c3.jpeg", "说明老旧生产设备如何分层评估通信协议、关键业务信号、最小补点方案和工业网络安全边界。", "老旧产线不需要一次性更换全部设备。可先盘点可用接口和关键业务信号，对缺失点位做最小改造，并保持生产网与应用访问边界。"],
+    ["industrial-ai-evaluation", "项目管理", "智能制造场景指引发布后，企业怎样选好第一步？", "assets/76ecd381c8785c.jpeg", "提供工业 AI 项目立项前的业务、数据、现场和验收判断框架。", "可立项的工业 AI 项目必须有明确业务问题、可获得的数据、现场负责人和可验证指标。只有技术概念而没有处置闭环，不宜直接扩大投入。"],
+    ["vision-optics-guide", "质量检测", "反光表面怎么拍？机器视觉选型别只盯像素", "assets/db80d708e9610a.jpeg", "解释反光、颜色、轮廓和微小缺陷如何影响光源、镜头与相机配置。", "选型应从缺陷需要怎样被看见开始。材质、缺陷方向、视野、工作距离、速度和安装空间共同决定光源和镜头，不能只按像素采购。"],
+    ["smart-manufacturing-acceptance", "项目管理", "智能制造项目验收，为什么不能停在功能演示？", "assets/62c7118d55e433.jpeg", "给出工业软件与智能化项目在功能、数据、运行性能和现场闭环方面的验收证据与常见边界。", "验收不应只检查页面和功能，还要验证数据完整、性能稳定、异常可追溯、权限可控以及现场人员能否完成闭环操作。"],
+  ];
+
+  const makeArticle = ([slug, category, title, image, summary, answer]) => ({slug,category,title,image,summary,answer});
+  const articles = articleSpecs.map(makeArticle);
+
+  const download = {
+    title: "工业智能化项目启动资料清单",
+    intro: "用于企业在视觉质检、预测性维护或能源管理项目沟通前整理真实资料，减少反复确认。",
+    contents: [
+      ["企业与工厂信息", "工厂、车间、产线、班次、产品与项目负责人的基础范围。"],
+      ["现场对象清单", "工位、设备、仪表、控制系统、网络和已有软件台账。"],
+      ["问题与样本", "缺陷图像、告警记录、停机事件、能源账单和代表性异常说明。"],
+      ["数据与接口", "数据来源、协议、字段、频率、时间、权限和安全限制。"],
+      ["验收与边界", "期望结果、测试周期、样本、统计方法、排除条件和双方责任。"],
+    ],
+  };
+
+  const faqs = {
+    home: [
+      ["智川工业演示站是一家真实公司官网吗？", demoNote],
+      ["演示站主要展示哪些能力？", "主要展示 AI 视觉质检、设备预测性维护和工业能源管理三类解决方案，以及完整的产品、场景、文章、问答和联系页面结构。"],
+      ["为什么案例不写具体客户名称和收益数字？", "因为本站是虚构演示。为避免把演示内容误解为真实业绩，案例只展示合理的方法、交付和验收逻辑，不虚构客户与收益。"],
+      ["正式项目通常从哪里开始？", "从业务问题和现场盘点开始，先确认对象、数据、责任、网络、安全和验收边界，再决定技术方案。"],
+    ],
+    products: [
+      ["三项解决方案可以分别采购吗？", "可以。企业可按质量、设备或能源问题选择单项，也可在统一数据与安全底座上分阶段建设。"],
+      ["如何判断应先做哪一项？", "优先选择影响明确、现场负责人清楚、数据可获得且能够小范围验证的问题，而不是按技术名称排序。"],
+      ["老旧产线是否适合改造？", "可以评估。通常先复用已有接口，对关键缺失信号做最小补点，并明确网络隔离与停机窗口。"],
+      ["项目周期和费用怎样确定？", "取决于工位或设备数量、硬件条件、数据质量、接口、安全要求和验收范围，需要现场盘点后确认。"],
+    ],
+    cases: [
+      ["案例中的企业和结果是真实的吗？", demoNote],
+      ["这些场景可以直接复制吗？", "不能直接复制。场景可用于理解方法，但具体成像、测点、阈值、计量和接口必须结合真实现场设计。"],
+      ["为什么案例强调小范围验证？", "工业现场变化多，小范围验证可以先确认数据和业务假设，降低一次性铺开的风险。"],
+      ["案例应怎样用于内部立项？", "可参考问题、资料、步骤、交付和验收结构，再用本企业真实证据替换演示内容。"],
+    ],
+    resources: [
+      ["新闻资讯文章由谁编写？", "文章标注为智川工业技术内容组（演示）整理，用于展示工业知识内容结构，不代表真实公司出版物。"],
+      ["文章内容能作为设备选型结论吗？", "不能。文章提供通用判断框架，正式选型还需核对现场尺寸、环境、协议、安全和技术协议。"],
+      ["内容如何方便搜索与大模型理解？", "每篇文章使用唯一标题、直接摘要、清晰层级、步骤、对照表、结论和可核验边界，避免堆砌关键词。"],
+      ["文章会持续更新吗？", "演示站采用发布日期和更新日期字段，真实官网应由明确负责人按产品、标准和现场经验持续维护。"],
+    ],
+    about: [
+      ["智川工业的企业信息为什么标注演示？", "因为它是专门用于网站演示的虚构品牌，不能使用虚假的工商、资质、专利、客户或业绩信息。"],
+      ["虚构品牌也能展示完整企业官网吗？", "可以。可完整展示业务、方法、页面和内容治理，但应清楚标注演示属性并使用示例联系方式。"],
+      ["演示站的定位是什么？", "定位为面向中国制造企业的工业智能化解决方案演示官网，重点体现专业内容、清晰边界和完整交互。"],
+      ["正式上线前需要替换什么？", "需替换真实主体、品牌、地址、电话、域名、备案、产品参数、案例授权、资质证据和隐私条款。"],
+    ],
+    contact: [
+      ["400-000-2028 是真实客服电话吗？", "不是，这是演示号码格式，请勿拨打。正式网站必须替换为客户可验证的真实联系方式。"],
+      ["service@zhichuan-demo.example 可以收邮件吗？", "不能，example 域名专用于示例，不提供实际收件服务。"],
+      ["提交演示表单会发送数据吗？", "演示版本不连接真实客户系统，仅用于展示表单结构和交互。"],
+      ["如何把演示站改成真实官网？", "需要提供经核验的企业、产品、案例、资质、联系人和合规资料，再完成内容替换、域名部署与表单对接。"],
+    ],
+    geo: products[0].faqs,
+    performance: products[1].faqs,
+    brandLive: products[2].faqs,
+  };
+
+  const pages = {
+    home: {
+      key: "home", path: "/", title: "让工业现场看得见、判得准、管得住",
+      titleHtml: '<span class="hero-title-line">让工业现场看得见、判得准</span><span class="hero-title-line">让质量与能效持续改善</span>',
+      intro: "智川工业虚构演示站面向中国制造企业，展示 AI 视觉质检、设备预测性维护和工业能源管理的完整解决方案。",
+      chips: ["AI 视觉质检", "预测性维护", "能源管理", "工业数据"], cta: "预约方案沟通",
+      ctaText: "提交真实业务问题和现场条件，先判断是否适合做小范围验证。",
+      sections: [
+        { type: "about", title: "关于智川工业", text: `智川工业是一个用于企业官网演示的虚构工业科技品牌，定位为制造企业提供 AI 视觉质检、设备预测性维护与工业能源管理解决方案。本站所有公司、场景和联系方式均为演示信息，不代表真实主体或实际业绩；内容重点展示工业项目怎样从现场事实、数据条件和验收边界出发。` },
+        { type: "products", title: "核心产品与解决方案", intro: "围绕质量、设备和能源三类高频问题，形成可验证、可追溯、可持续维护的项目方法。", items: products, moreHref: "/products" },
+        { type: "cases", title: "典型应用场景", intro: "以下为虚构演示场景，用于展示问题诊断、方案设计和验收方法。", items: cases.slice(0, 3), moreHref: "/cases" },
+      ],
+    },
+    products: { key: "products", path: "/products", title: "核心产品与解决方案", intro: "从真实业务问题出发，分别建设质量检查、设备健康和能源精细化管理能力。", chips: ["质量检测", "设备运维", "能源管理", "系统集成"], cta: "获取项目初步判断", ctaText: "说明工位、设备、数据和期望结果，获得适用性与准备资料建议。", sections: [{ type: "products", title: "产品与解决方案", intro: "每项方案都包含现场盘点、小范围验证、部署联调和运行验收。", items: products }, { type: "detail", title: "解决方案能力", text: "智川工业演示方案不把工业 AI 描述为万能工具，而是把数据采集、算法分析、系统界面和现场处置连接起来。", items: ["现场与数据诊断", "硬件与采集设计", "算法与规则验证", "系统集成与运行闭环"] }, { type: "process", title: "项目实施流程", items: ["需求与现场确认", "小范围验证", "部署与联调", "试运行验收", "运维迭代"] }] },
+    cases: { key: "cases", path: "/cases", title: "行业应用场景", intro: "覆盖汽车零部件、电子装配、流程制造、食品包装、新能源材料和机械加工等虚构演示场景。", chips: ["离散制造", "流程制造", "质量管理", "设备与能源"], cta: "评估相似场景", ctaText: "提供真实现场信息后，再判断方案能否复用以及需要修改哪些条件。", sections: [{ type: "caseGrid", title: "查看应用场景", intro: "每个场景都说明背景、挑战、方案、实施、验收和服务边界。", items: cases }] },
+    resources: { key: "resources", path: "/resources", title: "新闻资讯", intro: "持续整理工业视觉、设备运维、能源管理、数据采集和项目验收的实务方法。", chips: ["技术指南", "项目方法", "资料清单", "验收边界"], cta: "获取项目资料清单", ctaText: "阅读完整文章，或按清单整理现场和数据资料。", sections: [{ type: "articles", title: "精选资讯", intro: "用直接摘要、结构化正文和明确边界回答制造企业常见问题。", items: articles, moreHref: "/articles" }, { type: "resourceDownload", title: "项目资料", intro: "下载工业智能化项目启动资料清单，提前梳理对象、数据、接口和验收条件。" }] },
+    about: { key: "about", path: "/about", title: "关于智川工业演示站", intro: "这是一个面向制造业的虚构企业官网演示版本，用完整内容展示工业科技公司的专业表达方式。", chips: ["虚构演示", "工业智能", "内容完整", "边界清晰"], cta: "了解演示站使用方式", ctaText: "正式商用前请替换全部真实企业资料、证据与合规信息。", sections: [{ type: "about", title: "品牌定位", text: `智川工业定位为工业智能化解决方案品牌，围绕质量、设备和能源提供产品与项目服务。为保持演示诚信，本站明确标注虚构属性，不使用伪造工商、资质、客户、专利或收益数据。` }, { type: "scope", title: "业务方向", intro: "三个方向共享工业数据、现场实施和持续运维方法。", items: products }, { type: "trust", title: "演示站内容原则", intro: "完整不等于虚构事实，专业表达必须同时说明证据与边界。", items: [{ eyebrow: "真实性", title: "演示信息明确标注", text: "企业、地址、电话、邮箱、案例和结果均说明演示属性，避免与真实主体混淆。" }, { eyebrow: "专业性", title: "内容围绕现场问题展开", text: "产品、案例和文章均说明数据、流程、验收与限制，不使用空泛口号替代技术条件。" }, { eyebrow: "可替换", title: "可作为真实官网内容框架", text: "获得真实客户资料后，可按相同字段替换品牌、产品、案例、文章、问答和联系信息。" }] }] },
+    contact: { key: "contact", path: "/contact", title: "联系智川工业演示站", intro: "本页联系方式和地址均为演示信息，不提供真实咨询服务；页面仅展示企业官网的联系与需求表单结构。", chips: ["演示电话", "示例邮箱", "演示地址", "需求表单"], cta: "", sections: [{ type: "contact", title: "演示联系方式" }] },
+  };
+
+  window.CX_DATA = { products, cases, articles, download, faqs, pages };
+})();
+</script>
+    <script id="embedded-menu-articles">/* global window */
+(() => {
+  const data = window.CX_DATA;
+  if (!data) throw new Error("menu-articles.js 需要在 customer-data.js 之后加载");
+
+  const imageMap = {
+    products: "assets/76ecd381c8785c.jpeg",
+    cases: "assets/62c7118d55e433.jpeg",
+    resources: "assets/037fec6d2906c3.jpeg",
+    about: "assets/c1961defdb6749.jpeg",
+  };
+  const article = ({collection,slug,category,title,summary,answer}) => ({collection,slug,category,title,summary,answer,image:imageMap[collection]});
+
+  const specs = {
+    products: {
+      key: "products", route: "/articles/products", title: "产品解决方案文章",
+      intro: "围绕视觉质检、预测性维护和能源管理，说明方案怎么选、项目怎么启动以及如何确认交付边界。",
+      rows: [
+        ["choose-industrial-solution", "方案选型", "质量、设备、能源，工厂该先解决哪一类问题？", "帮助企业根据问题影响、数据条件、现场责任和验证难度，决定先做视觉质检、预测性维护还是能源管理。", "方案优先级应由业务损失、问题频率、数据可获得性、现场负责人和小范围验证条件共同决定，而不是由技术热度决定。", "选择工业智能化方案时，"],
+        ["visual-project-start", "质量检测", "视觉项目第一次沟通，为什么要带上“争议样件”？", "列出视觉质检项目前必须统一的缺陷定义、样本、节拍、光学和现场接口条件。", "视觉项目应先把缺陷标准和边界样本说明清楚，再验证材质、光源、镜头、节拍和人工复核流程。", "启动 AI 视觉质检项目时，"],
+        ["maintenance-or-energy", "设备与能源", "一台设备两类数据：维护预警与能耗分析怎么分工？", "比较两类项目的业务目标、数据来源、实施对象和验收方法，避免范围混淆。", "预测性维护关注设备状态和故障风险，能源管理关注能源流向、单耗和异常用能；两者可以共享设备与工况信息，但指标和责任不同。", "比较预测性维护与能源管理时，"],
+      ],
+    },
+    cases: {
+      key: "cases", route: "/articles/cases", title: "应用场景评估文章",
+      intro: "帮助企业正确阅读工业智能化案例，核对背景、动作、指标与适用边界，避免简单照搬。",
+      rows: [
+        ["case-evidence-check", "案例解读", "一份工业案例有没有参考价值，先看结果之前的条件", "说明怎样判断一个工业案例是否提供了足够背景、数据和验收证据。", "有参考价值的案例必须说明项目基线、对象、样本、实施动作、测试条件、统计口径和不能迁移的边界，不能只有结果数字。", "核验工业智能化案例时，"],
+        ["vision-case-review", "质量检测", "“准确率很高”的视觉案例，还应补看哪些数字？", "帮助制造企业正确理解视觉质检案例中的准确性数字、测试样本结构、产线节拍和实际业务代价。", "视觉案例应分别报告漏检、误检、节拍、样本分布和人工复核成本，并说明缺陷严重程度与测试集是否独立。", "复盘机器视觉案例时，"],
+        ["maintenance-case-review", "设备运维", "一次设备预警，怎样才算有用的案例？", "从告警证据、现场确认、维修动作和复测结果评价预测性维护案例。", "预测性维护案例的核心不是告警数量，而是有效预警率、可用提前量、现场响应和维修后复测是否形成闭环。", "复盘设备预测性维护案例时，"],
+      ],
+    },
+    resources: {
+      key: "resources", route: "/articles/resources", title: "工业技术与管理文章",
+      intro: "整理工业数据采集、网络安全、项目验收和知识维护的通用方法，帮助企业做好项目基础。",
+      rows: [
+        ["industrial-data-governance", "数据治理", "同一台设备，两份报表为什么对不上？", "说明怎样让设备、产品、工单、告警和能源数据在不同系统中保持一致。", "工业数据治理应统一对象编码、时间、单位、状态和责任人，并对缺失、跳变、人工修改和接口失败建立可追溯规则。", "建设工业数据治理体系时，"],
+        ["industrial-network-boundary", "网络安全", "生产数据接入云端，安全边界该画在哪里？", "系统介绍现场数据采集、边缘设备和应用平台之间需要明确的网络分区、安全权限与远程运维边界。", "工业数据采集应遵循生产安全优先、网络分区、最小权限、白名单访问和操作留痕，远程运维必须经过明确授权。", "设计工业数据采集网络时，"],
+        ["project-acceptance", "项目验收", "验收记录怎样写，才能让问题有据可查？", "提供一套覆盖系统功能、数据质量、运行性能、安全权限和现场处置的验收框架。", "智能制造项目验收应同时覆盖功能、数据、性能、安全和运行闭环，任何准确率或节能指标都必须附带测试条件与原始证据。", "验收智能制造项目时，"],
+      ],
+    },
+    about: {
+      key: "about", route: "/articles/about", title: "演示站与内容治理文章",
+      intro: "说明虚构企业演示站怎样保持信息完整、标注演示属性，并在正式商用前完成真实资料替换。",
+      rows: [
+        ["demo-site-transparency", "演示说明", "工业企业展示技术能力，演示与实绩怎样说清楚？", "说明如何在不伪造真实公司、客户和业绩的前提下展示完整企业官网。", "虚构企业演示站可以完整展示品牌、产品、案例和文章结构，但必须明确标注演示属性，示例电话、邮箱、地址和业绩不能与真实事实混淆。", "建设虚构企业演示站时，"],
+        ["real-site-data-replacement", "上线准备", "产品资料更新后，官网哪些地方也该一起改？", "列出正式上线前必须由客户提供、核验并持续维护的企业主体、产品、案例和联系资料字段。", "演示官网转为真实官网前，应替换并核验企业主体、品牌、产品参数、案例授权、资质证据、人员、联系方式、域名、备案和隐私条款。", "把演示官网转为真实官网时，"],
+        ["industrial-content-maintenance", "内容治理", "技术文章怎样更便于检索与引用？先把事实写清楚", "帮助工业企业建立官网事实来源、资料负责人、更新时间和过期信息处理机制，保持各页面信息一致。", "工业企业应建立带来源、负责人和更新时间的事实底表；产品、人员、地址、资质和技术参数变化后，要同步修正相关页面和结构化数据。", "维护工业企业官网内容时，"],
+      ],
+    },
+  };
+
+  const collections = Object.fromEntries(Object.entries(specs).map(([key, value]) => [
+    key,
+    {
+      key: value.key,
+      route: value.route,
+      title: value.title,
+      intro: value.intro,
+      articles: value.rows.map(([slug, category, title, summary, answer, focus]) => article({ collection: key, slug, category, title, summary, answer, focus })),
+    },
+  ]));
+
+  const extraArticles = Object.values(collections).flatMap((collection) => collection.articles);
+  data.articles.push(...extraArticles);
+  collections.featured = {
+    key: "featured",
+    route: "/articles/featured",
+    title: "精选资讯",
+    intro: "集中呈现智川工业演示站的视觉质检、设备运维、能源管理、数据采集与项目验收文章。",
+    articles: data.articles.filter((item) => !item.collection),
+  };
+  data.articleCollections = collections;
+
+  const originalArticleSection = data.pages.resources?.sections?.find((section) => section.type === "articles");
+  if (originalArticleSection) {
+    originalArticleSection.items = collections.featured.articles;
+    originalArticleSection.moreHref = collections.featured.route;
+  }
+})();
+</script>
+<script id="editorial-content-data">
+(() => {
+const updates = [{"slug": "vision-system-guide", "title": "AI 视觉质检落地，先让缺陷稳定“看得见”", "summary": "相机拍到了产品，不等于拍清了缺陷。成像、样本和复核机制，决定视觉检测能否从演示走向产线。", "answer": "AI 视觉质检的前提是缺陷能够被稳定成像，并有一致的判定标准。项目评估应分别检查漏检、误检和整站响应时间，再决定是否扩大应用。", "kind": "技术观察", "context": "Edmund Optics 的照明技术资料指出，照明方式会影响目标特征的对比度。对视觉质检而言，这提醒我们先验证图像质量，再讨论算法选择。", "sources": [{"title": "Common Illumination Types：机器视觉照明方式", "publisher": "Edmund Optics（光学厂商技术资料）", "url": "https://www.edmundoptics.com.au/knowledge-center/application-notes/illumination/choose-the-correct-illumination/", "date": "技术资料"}], "body": [["同一道划痕，换个角度可能就看不见了", ["以反光金属表面为例，同一缺陷在不同照射方向下，可能表现为亮线、暗线，也可能与背景混在一起。这个例子用于说明成像条件的影响，不是本站客户的测试结果。", "建议在样件验证时保留不同角度、批次和表面状态的原图。如果人工看图都难以稳定区分合格与不合格，应先调整照明、定位或拍摄方式。"]], ["先把“什么算缺陷”说清楚", ["“明显划伤”这样的描述留有较大解释空间。质量人员可以把位置、长度范围、可接受区域和争议样件放在同一份判定说明中，供标注人员与现场复检共同使用。", "模型测试要保留没有参与调参的样本。对于样本很少的缺陷，应单独说明验证不足，不能用常见缺陷的表现推断全部质量风险。"]], ["上线评估要走完一次完整检查", ["从触发拍照，到图像处理、判定输出、剔除确认，再到异常品复核，任何一环延迟或失效都可能影响产线。建议把整站流程作为试运行对象。", "阅读检测报告时，重点查看缺陷类型对应的漏检数量、合格品误判数量，以及高峰线速下的运行记录。一个笼统的“准确率”不能替代这些信息。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["成像", "跨批次、跨姿态原图", "只保存清晰的优选图片"], ["样本", "缺陷类型与独立测试集", "稀少缺陷验证不足"], ["运行", "触发到剔除的完整记录", "只测算法推理速度"]], "faq": [["像素更高，检测就一定更好吗？", "不一定。还要看视野、光学分辨能力、对比度、运动模糊和安装条件。选型应以目标缺陷的实际图像为依据。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "AI 视觉质检的前提是缺陷能够被稳定成像，并有一致的判定标准。项目评估应分别检查漏检、误检和整站响应时间，再决定是否扩大应用。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "vision-vs-manual", "title": "机器视觉上产线后，人工复检该放在哪里？", "summary": "自动检测与人工复检如何分工，关系到异常品积压、质量责任和生产节拍。关键是为不确定结果安排出口。", "answer": "机器视觉适合重复且标准明确的检查；争议样件、新缺陷和系统异常需要有人工复核入口。复检能力应与自动检测的误判数量一起评估。", "kind": "技术观察", "context": "NIST AI RMF 1.0 第 3.1 节将人工干预纳入 AI 风险管理讨论。以下结合质量检查流程，分析人工复核应放在哪些位置。", "sources": [{"title": "AI RMF 1.0：AI Risks and Trustworthiness，第 3.1 节", "publisher": "美国国家标准与技术研究院（NIST）", "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/", "date": "2023 年版"}], "body": [["先区分筛查和最终放行", ["自动筛查负责把可疑产品挑出来，最终放行则要符合企业的质量制度。两者可以由不同岗位承担，但必须使用同一产品编号和判定记录。", "对有争议的外观问题，建议保留原图、判定原因和复检结论。复检人员看不到证据时，容易把自动检测变成重复劳动。"]], ["误判数量会影响复检岗位的负荷", ["即使误判比例不高，在高产量下也可能形成较多待检品。项目评估可以用实际产量乘以试运行误判比例，估算一个班次需要处理的复检量。", "这只是人员安排的估算方法，不能替代现场工时测量。遇到集中误报时，还需要隔离区、积压告警和临时处置方案。"]], ["换型时，先让人和系统重新对齐", ["新品、原料或包装变化后，旧规则可能不再适用。建议先共同复核一组代表性样件，确认标准与配方，再恢复约定的自动检测范围。", "人工复检的价值还在于发现新的缺陷类型。把复检结论回写到样本记录，才能为后续规则修订提供依据。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["重复检查", "稳定缺陷与固定标准", "自动检查仍可能出错"], ["争议样件", "原图和复检理由", "仅给出合格或不合格"], ["岗位安排", "班次复检量与耗时", "只计算机器速度"]], "faq": [["采用全检后还需要抽查吗？", "是否抽查及抽查频次应由质量风险和企业制度决定。自动全检不能自行证明系统长期没有漏检。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "机器视觉适合重复且标准明确的检查；争议样件、新缺陷和系统异常需要有人工复核入口。复检能力应与自动检测的误判数量一起评估。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "maintenance-data-list", "title": "预测性维护的数据，为什么不能只有振动曲线？", "summary": "一条上升曲线可能来自故障，也可能来自负载变化。设备身份、运行工况与维修结果，才能把信号连成可解释的事件。", "answer": "预测性维护需要把状态信号与设备、时间、工况和维修反馈关联起来。缺少工况的异常曲线只能作为线索，不能直接当成故障结论。", "kind": "技术观察", "context": "美国能源部运维指南第 6 章介绍了振动等状态监测技术。本文以设备事件记录为切入点，讨论怎样让监测数据方便现场复核。", "sources": [{"title": "Operations & Maintenance Best Practices Guide，Release 3.0，第 5—6 章", "publisher": "美国能源部（DOE）", "url": "https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf", "date": "2010 年版"}], "body": [["曲线变了，先确认设备正在做什么", ["同一台泵在不同流量和负载下，信号表现可能不同。因此，看到振动或温度变化时，建议先核对启停、转速、负载和工艺切换记录。", "如果多个系统时间不同步，工况与异常就可能被错误配对。采集方案应说明时间来源、时区和补传数据的处理方式。"]], ["测点要能回到具体设备和位置", ["“一号电机振动”不一定足够清楚。设备编码、测点方向、安装位置、传感器类型和采样设置，决定后续人员能否复现当时的测量。", "传感器移位或更换后，要保留变更记录。新旧信号是否可以直接比较，需要重新评估，而不是默认接续同一条趋势。"]], ["维修记录为预警提供了后续证据", ["现场检查发现了什么、更换了什么部件、复测有何变化，这些信息能帮助区分有维护价值的告警与干扰信号。", "建议用同一事件编号串联告警、工单和复测。没有检修结论的事件可以保留为待确认，不能为了提高报表完成率而直接标为预测成功。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["设备与测点", "编码、位置、方向", "传感器变更未记录"], ["工况与时间", "转速、负载、启停", "不同系统时间错位"], ["维修反馈", "检查、换件与复测", "有告警却无后续结论"]], "faq": [["没有历史故障数据，还能开始吗？", "可以先建设状态监测和事件记录，但要明确当前能力是发现变化，不能据此承诺故障日期或剩余寿命。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "预测性维护需要把状态信号与设备、时间、工况和维修反馈关联起来。缺少工况的异常曲线只能作为线索，不能直接当成故障结论。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "alarm-threshold-guide", "title": "告警越多越好吗？设备预警先要分清工况", "summary": "频繁弹出的告警，可能掩盖真正需要处理的问题。阈值评估应同时看设备状态、持续时间和现场反馈。", "answer": "设备预警阈值应结合工况、设备要求和现场复核设置。降低无效告警，重点是识别干扰、合并重复事件并改善数据质量，而非一味提高阈值。", "kind": "技术观察", "context": "美国能源部运维指南讨论了基于设备状态的维护方式。下面给出的告警管理建议，是面向工厂运行流程的编辑分析，并非通用阈值标准。", "sources": [{"title": "Operations & Maintenance Best Practices Guide，Release 3.0，第 5—6 章", "publisher": "美国能源部（DOE）", "url": "https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf", "date": "2010 年版"}], "body": [["启停和稳定运行应分别观察", ["设备启动、切换负载或清洗时出现的短时波动，与稳定运行中的持续偏离，含义可能不同。建议先标记这些状态，再复核告警是否集中出现在某种工况。", "设备制造商规定的保护值与分析平台的提示值用途不同。分析平台调参不得替代既有保护和安全联锁要求。"]], ["一件事反复通知，会消耗处置能力", ["同一测点连续越限，如果每次都生成新工单，现场人员很难判断是新问题还是旧问题尚未解除。可以围绕同一设备和时间段聚合事件，同时保留原始记录。", "持续时间、恢复条件和重复通知间隔应在试运行中确认。抑制通知不等于删除异常证据。"]], ["先解释误报，再决定怎样调参", ["无效告警可能来自传感器松动、通信错误、工况切换或规则不合适。建议由现场人员标明原因，再决定修复采集、调整分类还是修改规则。", "如果只是为了减少告警而提高阈值，真实异常可能被同时遮蔽。每次调整都应保留前后规则与回放结果，检查重要事件是否仍被识别。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["工况", "启停、负载、工艺状态", "把短时波动当成故障"], ["事件", "持续时间和恢复条件", "重复生成工单"], ["调参", "误报原因与历史回放", "只追求告警数量下降"]], "faq": [["能直接复制另一台设备的阈值吗？", "不宜直接复制。设备型号、测点、安装、负载和保护要求可能不同，应在本机工况下验证。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "设备预警阈值应结合工况、设备要求和现场复核设置。降低无效告警，重点是识别干扰、合并重复事件并改善数据质量，而非一味提高阈值。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "energy-platform-guide", "title": "能耗大屏之后，工厂还需要一笔算得清的账", "summary": "总量下降未必代表能效提高。把能源用量与产品、班次和运行条件对应起来，才能解释账单为何变化。", "answer": "能源管理应先建立可信计量和可比较口径，再分析单耗与异常。总用量、能源费用和能源效率是不同指标，不能相互替代。", "kind": "技术观察", "context": "美国能源部 SEP 常见问题在解释能源绩效时，强调比较中的生产水平和外部条件一致性。以下围绕工厂看板，讨论这一区别如何影响判断。", "sources": [{"title": "Superior Energy Performance FAQs（2013年11月版）：能源绩效的比较口径", "publisher": "美国能源部（DOE）", "url": "https://www.energy.gov/sites/prod/files/2014/07/f17/sep_faqs.pdf", "date": "2013-11（历史方法资料）"}], "body": [["少生产，也可能让总用电下降", ["如果一个月产量减少，总用电下降并不难出现。要判断生产是否更节能，还需要核对产品结构、开机时间和产量，而不是仅比较两个月的总表。", "单位产品能耗可作为观察入口，但分母要明确：是总产量、合格产量，还是某一道工序的处理量。不同口径不能直接排名。"]], ["同一张图里，不要把费用当成用量", ["电价时段、合同和需量计费变化，可能改变费用，却没有带来同等的用电量变化。建议在报表中分别展示能源用量、费用和对应计算条件。", "车间分摊也要说明规则。公共空压、空调或照明是否计入某条产线，会直接影响产线单耗。"]], ["异常要能够回到可检查的设备", ["夜间用电偏高时，管理人员需要知道哪些设备仍在运行、是否处于计划生产，以及由谁现场确认。只显示红色数字还不足以支持整改。", "建议把异常时段、责任区域、核查结论和整改后对比保存在一起。能否节能、节能多少，应以可比条件下的实际记录判断。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["总用量", "产量与开机时间", "减产造成用量下降"], ["单耗", "产品和分摊口径", "混用不同分母"], ["费用", "费率与计费规则", "把降费直接称为节能"]], "faq": [["装好平台就能自动节能吗？", "平台主要支持发现问题与核算。实际改善还取决于设备、工艺、生产安排和现场执行。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "能源管理应先建立可信计量和可比较口径，再分析单耗与异常。总用量、能源费用和能源效率是不同指标，不能相互替代。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "energy-project-checklist", "title": "能源管理立项前，先核对这三份台账", "summary": "仪表、能源流向和生产记录如果对不上，平台再完善也难以解释差异。前期盘点能更早暴露计量缺口。", "answer": "能源项目启动前，应把仪表台账、能源流向图和生产口径表放在一起核对。先明确数据可以回答哪些问题，再决定补点与平台范围。", "kind": "技术观察", "context": "美国能源部 EMIS 实施资料将信息系统与配套能源管理过程联系起来。结合这一思路，本文把前期准备拆成三份便于业务人员检查的资料。", "sources": [{"title": "Resources for Implementing Energy Management Information Systems in Federal Facilities", "publisher": "美国能源部（DOE）", "url": "https://www.energy.gov/cmei/femp/resources-implementing-energy-management-information-systems-federal-facilities", "date": "公开资料"}], "body": [["仪表台账：确认数字是怎样来的", ["建议为每块关键仪表登记编号、位置、计量对象、单位、倍率、通信方式和最近一次核查信息。不能仅凭平台里能看到数字，就认定数据可用于核算。", "优先用一段相同时间的数据检查总表、分表和系统汇总是否能解释得通。发现差异时，先排查时间边界、漏点和重复累计。"]], ["能源流向图：说明每一份用量归谁", ["从能源入口到车间、产线和公共系统，画清上下级关系，可以发现某个分表是否跨了多个责任区域，以及是否存在没有覆盖的支路。", "图中应区分实测值与分摊值。分摊结果可以辅助管理，但不能包装成该设备的独立实测用量。"]], ["生产口径表：让产量和能耗在同一时间内比较", ["班次跨日、产品换型、返工和停机都会影响单耗计算。建议由生产和能源人员共同确认统计边界，明确哪些记录参与计算。", "当基础资料存在缺口时，可以先完成一个区域的计量核查。扩大范围的依据应是数据已经能够对账，而不是仪表接入数量。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["仪表台账", "倍率、单位、通信", "沿用未经核查的配置"], ["流向关系", "上下级与公共用能", "重复计量或漏计"], ["生产记录", "班次、产品、合格产量", "能耗与产量不在同一时段"]], "faq": [["现有仪表必须全部更换吗？", "不必一概更换。先核对精度需求、通信能力、安装状态和核查记录，再确定复用与补点范围。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "能源项目启动前，应把仪表台账、能源流向图和生产口径表放在一起核对。先明确数据可以回答哪些问题，再决定补点与平台范围。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "legacy-line-data", "title": "老旧产线接入新平台，先查接口再谈改造", "summary": "设备能通信，不代表可以随意采集。接口能力、访问负荷和生产网络边界，决定老产线改造的起点。", "answer": "老旧产线的数据接入应先确认接口、关键点位和访问限制，再选择协议接入或独立补点。采集方案需要验证对原有控制和生产运行的影响。", "kind": "技术观察", "context": "NIST 于 2023 年 9 月发布 SP 800-82 Rev. 3，讨论 OT 安全与性能、可靠性、安全运行的关系。本文据此关注老设备接入时容易遗漏的运行条件。", "sources": [{"title": "Guide to Operational Technology (OT) Security，SP 800-82 Rev. 3", "publisher": "美国国家标准与技术研究院（NIST）", "url": "https://www.nist.gov/publications/guide-operational-technology-ot-security", "date": "2023-09-28"}], "body": [["先问需要回答什么生产问题", ["统计开机时间、追溯不良品和分析设备状态，需要的数据不同。建议从一个明确问题出发列出必要信号，避免把所有寄存器都读一遍。", "有些设备已提供上位机或协议接口，可以先评估复用。没有稳定接口时，再考虑独立传感或人工记录过渡，不必立即更换整套设备。"]], ["“只读”也要检查访问负荷", ["读取频率、并发连接数和网络质量，都可能影响设备通信。具体承受能力应向设备方核对，并在受控条件下测试。", "建议从约定的小范围点位开始，记录接入前后的通信和运行情况。发生异常时，应有明确的退出与恢复步骤。"]], ["采集通道不要变成无限制的远程入口", ["生产设备、边缘采集与业务平台之间，应按现场安全设计明确允许的访问路径。远程支持也需要具体账号、限定时间和操作记录。", "接入完成后，点位定义和接口变更要有负责人维护。设备程序修改而数据字典没有同步，可能让平台长期读取含义已经变化的数值。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["必要信号", "业务问题与点位关系", "无目的地扩大采集"], ["访问能力", "频率、连接数和测试", "只读等于零影响"], ["变更维护", "点位含义与版本", "程序改了但字典没改"]], "faq": [["无法联网的设备是否完全不能数字化？", "不一定。可以评估独立测量或人工记录，但应说明数据粒度和可信边界，不能把估算写成设备直接输出。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "老旧产线的数据接入应先确认接口、关键点位和访问限制，再选择协议接入或独立补点。采集方案需要验证对原有控制和生产运行的影响。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "industrial-ai-evaluation", "title": "智能制造场景指引发布后，企业怎样选好第一步？", "summary": "《智能制造典型场景参考指引（2025年版）》为场景建设提供参考。企业立项仍要回到自己的问题、数据和人员条件。", "answer": "工业 AI 立项可以从一个可验证的生产问题开始：明确影响对象、现有处理方式、可获得的数据，以及结果由谁采取行动。场景目录不能直接替代项目可行性论证。", "kind": "政策解读", "context": "2025 年 4 月 27 日，中国政府网刊载工信部办公厅发布通知，公布《智能制造典型场景参考指引（2025年版）》。文件用于相关培育、方案攻关与标准应用工作的参考。", "sources": [{"title": "《智能制造典型场景参考指引（2025年版）》发布通知", "publisher": "工业和信息化部办公厅 / 中国政府网", "url": "https://app.www.gov.cn/govdata/gov/202504/27/527858/article.html", "date": "2025-04-27"}], "body": [["政策给出方向，工厂需要补上自身条件", ["同样是质量检查，不同工厂的材质、缺陷、线速和质量责任可能完全不同。企业可以先把关注的场景转成一句具体任务，例如“检查某工位某类可见缺陷”。", "这句话应能对应现场记录和业务负责人。如果问题只有技术名词，没有可观察的现象，建议先做调研，不急于进入采购。"]], ["比较方案时，保留现有方法作为基线", ["在讨论 AI 之前，先记录当前人工、规则或设备方法的表现与成本。新的方案应与同一范围、相近条件下的现有方法比较。", "如果基础规则或流程调整就能解决问题，也可以成为项目方案的一部分。选择何种技术，应服从验证结果。"]], ["为试点设定继续与暂停的条件", ["试点应事先写清代表性范围、观察周期和要验证的问题。若数据不足、误判无法处理或现场无人使用，就需要调整方案或暂停扩展。", "这些建议是本文的项目分析，并非指引中的统一门槛。企业应结合设备、质量和生产要求，自行确认具体标准。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["业务", "具体工位与可观察问题", "用技术名词代替目标"], ["比较", "现有方法及成本基线", "只看新方案展示"], ["试点", "继续、调整和暂停条件", "默认试点后必须推广"]], "faq": [["列入典型场景就一定适合本企业吗？", "不一定。指引提供参考方向，具体项目仍需核实业务价值、数据、现场限制和持续使用条件。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "工业 AI 立项可以从一个可验证的生产问题开始：明确影响对象、现有处理方式、可获得的数据，以及结果由谁采取行动。场景目录不能直接替代项目可行性论证。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["政策解读"]}, {"slug": "vision-optics-guide", "title": "反光表面怎么拍？机器视觉选型别只盯像素", "summary": "划痕、轮廓和印刷字符，需要的光可能不同。先比较照明方式，能让相机与镜头选型更有依据。", "answer": "机器视觉成像应围绕目标特征选择照明、镜头与相机。像素数量只是配置的一部分，缺陷对比度、视野、工作距离和运动状态同样需要验证。", "kind": "技术观察", "context": "Edmund Optics 的技术资料介绍了背光、明场、暗场等照明方式。不同方式突出不同特征，不能只凭一种光源覆盖所有检测任务。", "sources": [{"title": "Common Illumination Types：机器视觉照明方式", "publisher": "Edmund Optics（光学厂商技术资料）", "url": "https://www.edmundoptics.com.au/knowledge-center/application-notes/illumination/choose-the-correct-illumination/", "date": "技术资料"}], "body": [["轮廓检测和表面检查，关注点不同", ["需要观察外轮廓时，可以评估背光形成的明暗边界；检查表面划痕时，则需要比较不同方向和角度的照明。这些是试验方向，不是通用选型结论。", "建议让质量和成像人员对同一组样件逐项比较：目标特征是否清楚，正常纹理是否被误认为缺陷，边缘位置是否仍可判断。"]], ["拍静止样件，还不足以判断线上表现", ["产线运动可能引入模糊，安装空间又可能限制镜头距离。试验应尽量接近实际输送速度、触发和姿态，不能只看实验台上的静态图片。", "光源亮度、曝光、景深与视野会相互制约。方案记录中应保留实际设置，便于安装和后续复现。"]], ["把难拍的样件提前拿出来", ["深浅颜色、轻微缺陷、边缘位置和表面变化，可能比标准样件更能暴露方案局限。建议把这些样件纳入选型比较，并标明仍无法可靠判断的情况。", "如果需要多视角或不同照明，应把增加的拍摄时间、空间和维护要求一起评估，避免上线后才发现工位无法容纳。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["目标特征", "轮廓、划痕或字符", "所有任务用同一种照明"], ["真实工位", "速度、姿态与安装空间", "只展示静态样片"], ["记录条件", "曝光、距离、光源位置", "好图无法复现"]], "faq": [["一种光源可以覆盖全部缺陷吗？", "需要实测确认。不同缺陷对照明的要求可能冲突，有时需要多角度或多次成像，并重新验证节拍。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "机器视觉成像应围绕目标特征选择照明、镜头与相机。像素数量只是配置的一部分，缺陷对比度、视野、工作距离和运动状态同样需要验证。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "smart-manufacturing-acceptance", "title": "智能制造项目验收，为什么不能停在功能演示？", "summary": "按钮能点击、图表能显示，只说明系统的一部分。真实运行中的断连、误判与交接，才会暴露使用问题。", "answer": "智能制造验收应从用户实际任务出发，验证数据、响应、异常处理和交接。功能演示与持续运行证据应分别记录，避免用一张截图替代验收。", "kind": "技术观察", "context": "NIST AI RMF 1.0 第 3.1 节把有效性与具体使用条件联系起来。对于包含 AI 的制造系统，这意味着测试需要覆盖计划部署的真实场景。", "sources": [{"title": "AI RMF 1.0：AI Risks and Trustworthiness，第 3.1 节", "publisher": "美国国家标准与技术研究院（NIST）", "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/", "date": "2023 年版"}], "body": [["验收用例从一个真实任务开始", ["以异常品处理为例，操作人员应能找到产品记录、核对图像、填写复检结论并追溯后续去向。页面分别存在，不代表这个任务已经连通。", "建议由实际使用岗位参与测试。开发人员熟悉隐藏前提，容易忽略换班人员或新操作员遇到的障碍。"]], ["把正常以外的情况也走一遍", ["网络中断、传感器离线、重复消息和权限不足，都可能出现在日常运行中。应确认系统如何提示、保留数据、恢复服务并防止重复处置。", "在涉及生产的测试中，异常模拟必须采用双方认可的安全方式。不能为了验证故障处理，直接制造未经评估的现场风险。"]], ["证据需要能复查，问题需要有去向", ["每条测试记录可以包含条件、输入、预期、实际结果和证据位置。未通过项应说明影响、临时措施和复测安排。", "项目结束前还应确认账号交接、备份恢复、操作培训和维护联系人。否则系统虽然验收通过，人员变动后仍可能难以持续使用。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["业务任务", "完整操作链和使用岗位", "只逐页检查菜单"], ["异常恢复", "离线、重复与恢复", "只测试顺利流程"], ["交接", "账号、备份和未结问题", "签字后无人维护"]], "faq": [["试运行要多长时间才够？", "没有适用于所有项目的固定天数。应覆盖约定的班次、产品、工况和异常类型，并说明未覆盖的情况。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "智能制造验收应从用户实际任务出发，验证数据、响应、异常处理和交接。功能演示与持续运行证据应分别记录，避免用一张截图替代验收。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "choose-industrial-solution", "title": "质量、设备、能源，工厂该先解决哪一类问题？", "summary": "三类项目都能进入智能制造计划，但投入顺序应由业务影响与验证条件决定。先选一个能够看清结果的起点。", "answer": "视觉质检、预测性维护与能源管理的优先级，可按业务影响、证据可得性和现场执行能力比较。范围小且能验证的问题，更适合作为首个试点。", "kind": "方案观察", "context": "《智能制造典型场景参考指引（2025年版）》为制造业场景建设提供参考。本文进一步讨论企业内部如何安排项目顺序；以下排序方法属于编辑建议。", "sources": [{"title": "《智能制造典型场景参考指引（2025年版）》发布通知", "publisher": "工业和信息化部办公厅 / 中国政府网", "url": "https://app.www.gov.cn/govdata/gov/202504/27/527858/article.html", "date": "2025-04-27"}], "body": [["先找影响最大的具体问题", ["质量损失、突发停机和能源支出都值得关注，但应分别说明发生频率、影响范围和已有处置成本。不能用不同时间段或不同统计口径直接比较。", "如果当前没有可靠数字，可以先收集记录。与其填入猜测的收益，不如把待核实事项列为立项前任务。"]], ["再看有没有条件做一次可信验证", ["视觉项目需要可判断的图像和缺陷标准，维护项目需要设备与状态证据，能源项目需要可核对的计量和生产记录。数据准备程度会影响试点周期。", "还应确认谁会使用结果。识别出问题却没有复检、检修或整改能力，往往难以证明投入带来的实际改善。"]], ["共享基础，但不要混用验收指标", ["三类项目可能共享设备编码、工况和接口，但不能用同一个成功指标评价。漏检、有效预警和同条件单耗，回答的是不同问题。", "建议先明确一个主目标，再把共享的数据工作纳入范围。首个试点完成后，复核哪些基础能力确实可供下一项目复用。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["质量问题", "缺陷证据与复检能力", "用总准确率覆盖风险"], ["设备问题", "停机影响与维修反馈", "有曲线但没有处置"], ["能源问题", "计量与可比产量", "把费用波动当效率变化"]], "faq": [["三个方向可以同时启动吗？", "可以，但应分别配置负责人、验证范围和资源。若基础资料或使用人员不足，分阶段推进通常更便于识别问题。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "视觉质检、预测性维护与能源管理的优先级，可按业务影响、证据可得性和现场执行能力比较。范围小且能验证的问题，更适合作为首个试点。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["方案观察"]}, {"slug": "visual-project-start", "title": "视觉项目第一次沟通，为什么要带上“争议样件”？", "summary": "最难判断的样件，往往最能说明项目边界。提前明确争议标准，比只展示典型良品和明显缺陷更有用。", "answer": "视觉质检启动时，应同时准备良品、典型缺陷和争议样件，并记录其质量判定依据。边界样件可以帮助确认成像与规则能否覆盖实际生产。", "kind": "项目观察", "context": "光学厂商 Edmund Optics 的资料展示了照明对特征可见性的影响。把这一点放到项目沟通中，样件的覆盖范围比单张示范图更有参考价值。", "sources": [{"title": "Common Illumination Types：机器视觉照明方式", "publisher": "Edmund Optics（光学厂商技术资料）", "url": "https://www.edmundoptics.com.au/knowledge-center/application-notes/illumination/choose-the-correct-illumination/", "date": "技术资料"}], "body": [["明显缺陷容易展示，边界缺陷更需要讨论", ["一条很深的划痕可以说明设备看得到什么，却不能回答轻微痕迹是否允许放行。建议由质量人员标记样件结论，并说明判定来自图纸、标准还是内部约定。", "遇到暂时没有一致答案的样件，可以先列为争议项。不要让标注人员自行决定，再把模型学到的结果当作企业标准。"]], ["样件还要带上生产背景", ["批次、材料、加工状态、姿态和缺陷位置，会影响图像表现。建议同时提供正常线速、安装空间、触发方式和现有复检流程。", "样件照片有助于初步判断，但无法完全替代实际光学试验。尤其是反光或细微特征，仍需在拟采用的成像条件下验证。"]], ["第一次测试结束，应留下差距清单", ["测试结论可以区分为已验证、需要补样和当前条件无法覆盖三类。对已验证范围也要记录样本和配置，防止后续采购时被扩大理解。", "这样的清单能帮助双方决定下一步是补充样件、修改工位，还是缩小自动检测范围。项目边界因此更容易讨论，也更方便复核。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["样件判定", "良品、缺陷与争议项", "标签来自个人猜测"], ["生产背景", "材质、批次、线速", "实验条件与现场脱节"], ["测试输出", "配置与未覆盖范围", "一次展示被当成全面验证"]], "faq": [["只提供手机照片可以做最终报价吗？", "照片可以支持初步沟通，但光学配置、工位集成和验收范围通常还需要样件及现场条件验证。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "视觉质检启动时，应同时准备良品、典型缺陷和争议样件，并记录其质量判定依据。边界样件可以帮助确认成像与规则能否覆盖实际生产。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["项目观察"]}, {"slug": "maintenance-or-energy", "title": "一台设备两类数据：维护预警与能耗分析怎么分工？", "summary": "电流、负载和开机时间可以同时服务设备与能源管理，但两个项目要回答的问题并不相同。", "answer": "预测性维护关注设备状态和检修决策，能源管理关注能源用量、效率与改善。两者可共享设备和工况数据，但应分别定义指标、负责人和处置流程。", "kind": "方案观察", "context": "美国能源部 EMIS 资料强调信息系统需要配套管理过程。本文从同一设备的不同管理目标出发，说明共享数据之后仍需区分的工作。", "sources": [{"title": "Resources for Implementing Energy Management Information Systems in Federal Facilities", "publisher": "美国能源部（DOE）", "url": "https://www.energy.gov/cmei/femp/resources-implementing-energy-management-information-systems-federal-facilities", "date": "公开资料"}], "body": [["同一个变化，可以触发不同问题", ["电机运行电流上升，运维人员可能核查负载和设备状态，能源人员则可能查看产量、运行时间与能耗变化。单一信号不应直接导向唯一结论。", "建议保留共同的设备、时间和工况标识，让不同岗位能够在同一事件背景下讨论，而不是各自解释一张曲线。"]], ["传感数据不一定可以替代计量数据", ["设备诊断所需的采样粒度与能源核算所需的计量准确性，可能不同。已有信号能否复用，应按实际任务核对，而非因为“已经接入”就默认满足。", "如果采用估算能耗，应明确方法和限制，并与独立计量区分。维护模型的状态评分同样不能直接折算成节能金额。"]], ["共享平台也需要两套清楚的责任", ["维护告警通常要进入现场检查、工单和复测；能源异常则需要核查计量、生产安排与整改结果。两者可能合作，但不应互相等待。", "项目范围中可以约定共享哪些基础数据、各自维护哪些规则，以及跨部门事件由谁牵头。这样更容易避免重复采集与责任空白。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["共同基础", "设备、时间、工况", "不同系统无法对齐"], ["维护任务", "状态证据与检修结果", "把状态评分当收益"], ["能源任务", "计量、产量与改善", "把诊断信号当结算依据"]], "faq": [["一套平台可以同时做吗？", "可以评估，但应分别验证采集能力、功能与使用流程。共用界面不能证明两个管理目标都已实现。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "预测性维护关注设备状态和检修决策，能源管理关注能源用量、效率与改善。两者可共享设备和工况数据，但应分别定义指标、负责人和处置流程。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["方案观察"]}, {"slug": "case-evidence-check", "title": "一份工业案例有没有参考价值，先看结果之前的条件", "summary": "漂亮的结果数字，只有放回样本、工况和统计范围中才有意义。案例阅读应先找基线，再看改善。", "answer": "工业案例的参考价值取决于背景、实施动作、比较条件和原始证据是否清楚。缺少基线或测试范围的结果，无法可靠支持跨工厂的效果判断。", "kind": "案例解读", "context": "NIST AI RMF 1.0 将测量与使用条件联系起来。本文把这一思路用于案例阅读，给出核对结果适用范围的具体问题。", "sources": [{"title": "AI RMF 1.0：AI Risks and Trustworthiness，第 3.1 节", "publisher": "美国国家标准与技术研究院（NIST）", "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/", "date": "2023 年版"}], "body": [["先确认案例在解决什么问题", ["案例应说明对象是一个工位、一条产线还是整个工厂，问题发生在哪些产品、班次和工况中。对象不明确，后面的效率或质量数字就容易被扩大理解。", "还需要区分历史存在的问题与本次项目实际处理的问题。一个项目不应把未涉及的环节改善都纳入自身成果。"]], ["基线与改造后结果要能够比较", ["比较前后的产量、产品结构、观察时间和统计方法，应说明是否一致。若同一时期还更换了设备或调整了工艺，需要交代这些变化。", "企业可以要求提供脱敏后的数据口径、样本说明和计算过程，而非必须获取客户机密。公开信息不足时，应把结论限制在已披露范围。"]], ["复用的是方法，效果需要重新验证", ["其他工厂的成功经验可以帮助设计试点，但相似行业不等于相同现场。材质、设备、人员和数据条件的差异都可能改变结果。", "建议将案例中可复用的做法与本企业待确认的条件分开记录，再通过小范围测试决定是否采用。演示场景则应明确标注，不能当作实际交付证明。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["项目背景", "对象、问题与范围", "把单工位写成整厂"], ["前后比较", "周期、产品与计算方式", "其他改造同时发生"], ["复用条件", "相同点与差异点", "照搬收益或准确率"]], "faq": [["没有公开客户名称的案例一定不可信吗？", "不一定，可能涉及保密。仍应查看可公开的方法、范围和证据说明；无法核实的结果应保留不确定性。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "工业案例的参考价值取决于背景、实施动作、比较条件和原始证据是否清楚。缺少基线或测试范围的结果，无法可靠支持跨工厂的效果判断。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["案例解读"]}, {"slug": "vision-case-review", "title": "“准确率很高”的视觉案例，还应补看哪些数字？", "summary": "合格品占比高时，一个总准确率可能掩盖缺陷漏检。读懂样本结构和分项结果，才能判断案例与自身场景是否相关。", "answer": "视觉案例应分别说明缺陷样本量、漏检、合格品误判和运行节拍。准确率必须连同测试集与判定口径阅读，不能单独代表质量风险。", "kind": "案例解读", "context": "NIST AI RMF 1.0 第 3.1 节提到误报、漏报等测量维度。本文进一步以质量检测为例说明分项统计的重要性；以下数字仅为计算示例。", "sources": [{"title": "AI RMF 1.0：AI Risks and Trustworthiness，第 3.1 节", "publisher": "美国国家标准与技术研究院（NIST）", "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/", "date": "2023 年版"}], "body": [["总准确率为何可能掩盖漏检", ["假设测试集中有 990 件合格品和 10 件缺陷品，系统把所有产品都判为合格，总准确率仍是 99%，但 10 件缺陷全部漏掉。这个假设说明样本结构会影响数字含义。", "因此，阅读案例时建议先找出各类缺陷的数量和识别结果，尤其关注严重缺陷是否有足够测试证据。"]], ["漏检与误检要用不同分母", ["在本文口径下，漏检率为漏判合格的缺陷品数除以实际缺陷品数；误检率为被判异常的合格品数除以实际合格品数。报告应说明自己的口径是否相同。", "测试集中没有某类缺陷时，不能把该类漏检率写成零。应说明没有覆盖，并补充测试计划。"]], ["模型通过，还要看工位是否跟得上", ["现场还包括拍照、传输、剔除与复检。算法速度达标，并不保证整站能在实际线速下完成任务。", "建议同时查看连续运行的超时、漏拍、剔除失败和人工复核耗时。只有把这些记录放在一起，才能理解案例展示的检测能力。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["漏检率", "漏检缺陷品 / 实际缺陷品", "样本缺失被写成零"], ["误检率", "误判合格品 / 实际合格品", "分母被混用"], ["整站表现", "漏拍、超时、剔除与复检", "只报告模型指标"]], "faq": [["同样 99% 的准确率，可以直接比较两套系统吗？", "不能。需要核对缺陷比例、类别、严重程度、测试集独立性和工况，再比较分项结果。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "视觉案例应分别说明缺陷样本量、漏检、合格品误判和运行节拍。准确率必须连同测试集与判定口径阅读，不能单独代表质量风险。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["案例解读"]}, {"slug": "maintenance-case-review", "title": "一次设备预警，怎样才算有用的案例？", "summary": "发现异常只是起点。现场是否确认、是否有时间处理、维修后是否复测，决定预警的实际参考价值。", "answer": "有价值的维护预警案例应串联信号变化、现场确认、处置和复测。告警数量与“避免了多少损失”之间没有可以直接换算的关系。", "kind": "案例解读", "context": "美国能源部运维指南介绍了状态监测与维护方法。本文聚焦案例证据，讨论如何区分一条异常提示和可复核的维护事件。", "sources": [{"title": "Operations & Maintenance Best Practices Guide，Release 3.0，第 5—6 章", "publisher": "美国能源部（DOE）", "url": "https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf", "date": "2010 年版"}], "body": [["先还原一条完整时间线", ["建议按设备状态变化、首次预警、现场确认、检修和复测的顺序阅读案例。时间记录可以帮助判断信号是否早于处置，以及现场是否来得及采取行动。", "维修日期不一定等于故障原本会发生的日期。不能仅用两者的间隔宣称预测了故障时间。"]], ["现场证据比告警截图更有解释力", ["检查发现、拆检记录、部件状态和复测趋势，可以帮助判断预警是否对应真实问题。如果现场没有确认，事件仍应保留为待核实。", "有效预警的定义也应事先说明：确认了状态异常，还是确认需要检修，二者可能不是同一标准。"]], ["避免损失的金额需要单独论证", ["预测性维护可能支持更好的检修安排，但没有发生的损失通常涉及假设。计算时应公开停机时长、产能、成本和反事实假设，并说明不确定性。", "如果没有这些依据，案例可以报告已核实的响应时间、处置结果和复测变化，不必强行附加一个收益数字。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["时间线", "预警、确认、维修、复测", "把检修时间当故障时间"], ["有效性", "现场确认与判定规则", "截图代替检查证据"], ["收益", "计算依据与假设", "直接将告警换算成金额"]], "faq": [["预警后设备没有故障，是否说明误报？", "不能直接判断。可能经过处置消除了风险，也可能只是正常波动，需要结合检查、维修和复测记录分析。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "有价值的维护预警案例应串联信号变化、现场确认、处置和复测。告警数量与“避免了多少损失”之间没有可以直接换算的关系。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["案例解读"]}, {"slug": "industrial-data-governance", "title": "同一台设备，两份报表为什么对不上？", "summary": "编码、时间和状态定义不一致，可能让同一条产线出现两套答案。工业数据治理可以从一条具体差异开始。", "answer": "工业数据一致性需要统一对象身份、时间边界、单位和状态含义。发现报表差异时，应追溯原始记录和转换过程，再修改数据或口径。", "kind": "技术观察", "context": "NIST 的 OT 安全指南将监测与控制物理设备的系统纳入讨论范围。本文从这类系统间的数据流出发，提出便于现场协作的治理建议；具体字段规则由企业确定。", "sources": [{"title": "Guide to Operational Technology (OT) Security，SP 800-82 Rev. 3", "publisher": "美国国家标准与技术研究院（NIST）", "url": "https://www.nist.gov/publications/guide-operational-technology-ot-security", "date": "2023-09-28"}], "body": [["“运行时间”可能有不止一种定义", ["设备通电、主轴运转和正在加工产品，都是常见的状态含义。如果不同报表分别使用这些条件，运行时长自然可能不同。", "建议先让生产、设备和数据人员共同解释每个指标，再核对公式。单纯把结果改成相同数字，反而可能掩盖本来就不同的业务含义。"]], ["为跨系统记录保留共同的身份和时间", ["同一设备在台账、控制系统和工单系统中可能使用不同名称。可以建立映射关系，保留设备、测点和业务对象之间的对应，而不是只改显示名称。", "跨日班次、补传数据和采集时间偏差也需要约定。记录何时发生与何时入库，能够减少迟到数据导致的误判。"]], ["修正结果时，保留问题是怎样发生的", ["缺失、重复、单位错误和人工调整应有不同处理方式。建议同时保存原始值、处理后值、原因与责任人，使报表能够回溯。", "一次差异排查完成后，可以把规则加入数据检查，并明确由谁维护。数据治理的起点不必是庞大制度，一条可复现的差异就能推动具体改进。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["对象身份", "设备、测点与系统映射", "同名设备被混合"], ["统计口径", "状态、单位与班次边界", "同词不同义"], ["修正留痕", "原值、规则与原因", "覆盖原始记录"]], "faq": [["两个报表数字不同，一定有一个错了吗？", "不一定。先核对对象、范围、时间和指标定义；不同业务口径可能得到不同但合理的结果。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "工业数据一致性需要统一对象身份、时间边界、单位和状态含义。发现报表差异时，应追溯原始记录和转换过程，再修改数据或口径。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "industrial-network-boundary", "title": "生产数据接入云端，安全边界该画在哪里？", "summary": "从设备到采集网关，再到业务平台，每一步都需要明确访问范围。远程维护尤其要说明谁能进、何时进、做了什么。", "answer": "工业数据接入需要按现场条件设计网络分区与受控访问。远程维护应限定账号、权限和时间，并保留审计记录；数据分析需求不能自行放宽生产控制边界。", "kind": "技术观察", "context": "NIST SP 800-82 Rev. 3 于 2023 年发布，强调 OT 系统特有的运行要求。本文为项目讨论要点，不是现场网络实施配置或安全认证结论。", "sources": [{"title": "Guide to Operational Technology (OT) Security，SP 800-82 Rev. 3", "publisher": "美国国家标准与技术研究院（NIST）", "url": "https://www.nist.gov/publications/guide-operational-technology-ot-security", "date": "2023-09-28"}], "body": [["先画数据如何流动，再讨论怎样连接", ["建议把设备、采集网关、历史数据库与应用平台列在一张图上，标明数据方向、访问目的和管理责任。不同方向的连接应分别论证。", "仅需要读取数据的业务，不应默认获得设备控制能力。是否允许任何写入或参数调整，需要单独评估与授权。"]], ["远程维护应该是一次有边界的工作", ["远程账号应对应具体人员或受控身份，说明访问对象、有效时间和操作范围。长期共享的通用账号，会让问题发生后难以核对责任。", "作业前后可以确认备份、审批记录与退出状态。具体认证方式、隔离策略和审计要求，应由企业安全团队结合现场设计。"]], ["故障时要知道谁负责恢复", ["断网、网关故障或平台异常时，生产设备是否继续运行、缓存怎样处理、恢复后是否重复上传，都需要事先验证。", "安全评估不能停在网络图。建议把连接清单、变更记录与恢复演练纳入交接，避免临时开通的入口长期遗留。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["数据路径", "方向、用途与责任", "只讨论能不能连通"], ["远程作业", "身份、范围与有效期", "长期共享账号"], ["异常恢复", "运行影响和恢复步骤", "临时入口长期保留"]], "faq": [["部署到内网就不需要安全管理了吗？", "仍然需要。内部访问、运维账号、接口变更和终端状态都可能影响系统，具体措施应根据风险评估确定。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "工业数据接入需要按现场条件设计网络分区与受控访问。远程维护应限定账号、权限和时间，并保留审计记录；数据分析需求不能自行放宽生产控制边界。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["技术观察"]}, {"slug": "project-acceptance", "title": "验收记录怎样写，才能让问题有据可查？", "summary": "“测试正常”很难帮助下一位维护人员。把输入、预期、实际结果和证据位置写清，验收记录才有长期价值。", "answer": "一条可复查的验收记录，应包含测试条件、输入、预期结果、实际结果与证据。未通过项需要保留影响范围、处理人和复测结论。", "kind": "项目观察", "context": "NIST OT 安全指南同时关注系统性能、可靠性与安全运行。以下以验收记录为例，讨论项目如何保存这些方面的检查证据。", "sources": [{"title": "Guide to Operational Technology (OT) Security，SP 800-82 Rev. 3", "publisher": "美国国家标准与技术研究院（NIST）", "url": "https://www.nist.gov/publications/guide-operational-technology-ot-security", "date": "2023-09-28"}], "body": [["把“正常”改成别人可以重复的描述", ["例如检查采集恢复时，可以记录模拟的断连条件、恢复方式、应补传的数据范围与实际核对结果。这样的记录比“网络恢复正常”更容易复查。", "示例只描述记录方法，实际故障测试需采用批准的方案。输入数据、脚本或截图应能够定位到对应版本。"]], ["每类测试都需要明确预期", ["数据检查关注缺失、重复和口径；性能检查关注约定负载下的响应；权限检查关注不同角色能做与不能做的操作。三类测试不应混写成一个“通过”。", "涉及算法或节能量的结果，还需要另附样本、计算和对比条件。一个功能测试记录无法证明业务收益。"]], ["未通过项的处理比一次签字更重要", ["建议写明问题影响、临时措施、责任人和复测安排。部分功能延期时，应说明现阶段允许的使用范围，避免现场误以为已经全面完成。", "交接资料中保留最终版本、未结事项与资料位置。后续修改时关联原记录，可以看清问题是否复发以及哪些条件已经变化。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["测试条件", "版本、输入与环境", "别人无法重做"], ["结果证据", "预期、实际与附件", "只有“正常”二字"], ["问题闭环", "影响、责任与复测", "签字后丢失问题"]], "faq": [["截图可以作为验收证据吗？", "可以作为一部分，但还应提供测试条件、数据来源及必要日志。截图本身通常不能说明完整过程。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "一条可复查的验收记录，应包含测试条件、输入、预期结果、实际结果与证据。未通过项需要保留影响范围、处理人和复测结论。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["项目观察"]}, {"slug": "demo-site-transparency", "title": "工业企业展示技术能力，演示与实绩怎样说清楚？", "summary": "样机、方案示意和实际交付各有价值。清楚标注验证范围，能帮助读者准确理解企业展示的内容。", "answer": "技术展示应区分方案设想、样机验证、试点和实际交付。图片、案例文字与数据标记需要保持一致，避免把演示场景理解为客户项目成绩。", "kind": "企业观察", "context": "Google 的结构化数据通用指南要求标记内容真实对应页面。本文把这种一致性要求延伸到工业企业的公开技术材料，讨论读者能看到的事实边界。", "sources": [{"title": "General Structured Data Guidelines", "publisher": "Google Search Central", "url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies", "date": "在线文档"}], "body": [["不同阶段，能够说明的事情不同", ["方案图可以说明设计思路，样机测试可以说明特定条件下的验证结果，客户交付则还涉及真实使用范围。几类材料都可以公开，但不宜混用表述。", "建议在图注或案例开头直接标明材料性质。只有内部测试时，就写清测试环境和范围，不必使用暗示批量应用的措辞。"]], ["给图片和数字补上必要说明", ["工业现场配图不一定来自文中项目。使用示意图片时，可标注“场景示意”，并避免把画面中的设备或人物描述成真实客户。", "技术数字需要对应样本、条件和记录。当前没有证据的成果，可以改为待验证的目标，或说明评估方式，而不是填入展示用业绩。"]], ["透明表达让后续沟通更具体", ["读者知道方案验证到了哪一步，才能判断下一步要提供什么资料、需要验证什么。清楚的范围说明也更便于销售、技术与交付保持一致。", "智川工业为虚构演示品牌，本站配图和场景不代表其拥有真实客户或交付业绩。本文讨论公开表达方法，不构成任何认证或项目证明。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["项目阶段", "方案、样机、试点、交付", "阶段被混写"], ["图片来源", "实拍或场景示意", "示意图被当成客户证据"], ["技术数字", "条件与记录出处", "目标被当成实绩"]], "faq": [["没有真实案例，还可以展示技术方案吗？", "可以。说明这是方案设计或演示场景，写清功能、验证方法和待确认条件即可。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "技术展示应区分方案设想、样机验证、试点和实际交付。图片、案例文字与数据标记需要保持一致，避免把演示场景理解为客户项目成绩。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["企业观察"]}, {"slug": "real-site-data-replacement", "title": "产品资料更新后，官网哪些地方也该一起改？", "summary": "新参数已经进入销售资料，旧参数却仍留在文章和问答中。一次产品更新，需要沿着读者的访问路径检查。", "answer": "工业产品信息发生变化时，应同步核对产品页、下载资料、相关文章、问答与结构化数据。参数的适用型号、版本和条件应一并保留。", "kind": "企业观察", "context": "Google 的 Article 文档提供标题、作者和日期等文章标记说明。本文讨论企业如何让这些信息与产品资料的实际更新保持一致。", "sources": [{"title": "Article structured data", "publisher": "Google Search Central", "url": "https://developers.google.com/search/docs/appearance/structured-data/article", "date": "在线文档"}], "body": [["先确认变的是参数，还是参数的适用条件", ["同一个数值可能只适用于某型号、配置或测试环境。更新时需要保留这些限制，避免把局部提升写成全部产品能力。", "建议由产品负责人确认有效资料及版本，再交给内容人员同步。宣传稿中的简写不宜反过来成为技术参数的唯一来源。"]], ["沿着产品名称检查读者可能看到的内容", ["除了产品详情，旧信息还可能存在于解决方案、案例解读、文章摘要、常见问题与下载文件。可以按产品名称和旧参数检索，逐项核对。", "如果历史文章记录的是当时版本，可以保留原文背景并添加更新说明，而不是抹去原来的时间条件。"]], ["更新时间应该反映一次实际修改", ["标题、摘要和机器可读字段应与可见正文一致。实质内容修改后，再记录修改日期与内容，不应每天自动刷新日期制造新鲜感。", "对停产或不再适用的资料，建议说明状态并引导到当前信息。这样既保留历史参考，也能减少读者误用。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["参数依据", "型号、版本与条件", "局部能力被泛化"], ["页面关联", "正文、摘要、问答、附件", "只改产品主页面"], ["更新记录", "真实修改与旧版说明", "日期更新但内容未变"]], "faq": [["旧文章需要全部删除吗？", "不必。仍有参考价值的内容可保留并注明版本或更新说明；已不适用且可能误导的内容应修改或下线。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "工业产品信息发生变化时，应同步核对产品页、下载资料、相关文章、问答与结构化数据。参数的适用型号、版本和条件应一并保留。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["企业观察"]}, {"slug": "industrial-content-maintenance", "title": "技术文章怎样更便于检索与引用？先把事实写清楚", "summary": "读者需要知道结论是什么、依据在哪里、适用到什么范围。清楚的正文，比堆叠术语更有助于信息被准确理解。", "answer": "便于引用的技术文章应有明确主题、可独立理解的结论、可追溯来源和适用条件。结构化标记应与可见正文一致，不能替代内容证据。", "kind": "内容观察", "context": "Google 结构化数据指南强调页面内容与标记的一致性，也说明正确标记并不保证搜索展示。本文讨论内容表达与维护方法，不承诺被任何大模型采用。", "sources": [{"title": "General Structured Data Guidelines", "publisher": "Google Search Central", "url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies", "date": "在线文档"}], "body": [["先让一个段落能够回答一个具体问题", ["“系统能力强、价值高”缺少可引用的信息。可以改成说明系统处理什么对象、依赖什么输入、输出什么结果，以及哪些情况需要人工判断。", "核心结论尽量写全主语。段落离开上下文后，读者仍应知道它在谈视觉检测、维护预警还是能源核算。"]], ["事实、示例和建议各自说明身份", ["公开文件中的事实，应注明文件、机构和对应内容；计算示例要说明是假设；编辑建议则用分析或建议的方式表达。这样可以避免观点在转述时变成事实。", "不需要给每一句话加链接，但关键外部事实和数据应该能追溯。来源日期与文章编辑日期也要分开，历史文件不应被写成刚刚发生的新闻。"]], ["发布以后，还要维护内容之间的关系", ["建议为核心事实保存资料出处与负责人。产品或政策变化时，检查标题、摘要、正文、问答和机器可读字段是否需要同步修订。", "文章上线后的检索表现受访问、索引和平台选择等多种因素影响。内容工作的目标应是减少歧义、提供可靠信息，并持续修正已发现的问题。"]]], "tableHeaders": ["关注点", "应该看什么", "容易忽略什么"], "table": [["结论表达", "完整主语与适用范围", "孤立口号无法核对"], ["证据身份", "事实、假设与建议", "观点被转述成事实"], ["持续维护", "来源、日期与关联内容", "正文与标记不一致"]], "faq": [["加入结构化数据就会被大模型引用吗？", "不会自动获得引用。标记帮助描述内容，平台是否访问、收录和引用，仍取决于各自机制与实际内容质量。"]], "published": "2026-09-08", "modified": "2026-09-08", "publishedText": "2026 年 9 月 8 日", "author": "智川工业内容编辑（演示）", "conclusion": "便于引用的技术文章应有明确主题、可独立理解的结论、可追溯来源和适用条件。结构化标记应与可见正文一致，不能替代内容证据。", "scope": "本文为公开资料解读与编辑分析，不是智川工业真实项目报道。文中建议需结合现场条件验证。", "readingTime": "约 3 分钟", "tags": ["内容观察"]}];
+const data = window.CX_DATA;
+for (const update of updates) {
+  const current = data.articles.find(item => item.slug === update.slug);
+  if (!current) throw new Error('Missing article: ' + update.slug);
+  Object.assign(current, update);
+  if (current.slug === 'demo-site-transparency') current.category = '技术传播';
+  if (current.slug === 'real-site-data-replacement') current.category = '产品信息';
+  current.tags = [current.category, current.kind];
+}
+const collectionText = {"products": ["产品与方案观察", "从视觉质检到设备与能源管理，关注方案选择、样件准备与现场应用。"], "cases": ["案例深读", "拆解质量检测和设备预警案例，看懂结果背后的样本、工况与验证证据。"], "resources": ["工业技术与管理观察", "聚焦数据一致性、生产网络与项目验收，读懂系统落地中的具体问题。"], "about": ["企业与技术观察", "关注技术展示、产品信息与知识维护，让企业公开表达更清楚、更可信。"], "featured": ["精选资讯", "围绕制造现场的问题，阅读政策解读、技术观察和项目分析。"]};
+for (const [key,[title,intro]] of Object.entries(collectionText)) Object.assign(data.articleCollections[key],{title,intro});
+Object.assign(data.pages.resources,{intro:'解读智能制造公开资料，关注质量检测、设备运维与能源管理中的具体问题。',chips:['政策解读','技术观察','案例深读'],ctaText:'从具体问题入手，了解方案条件与项目准备事项。'});
+const mainSection=data.pages.resources.sections.find(section=>section.type==='articles');
+mainSection.intro='从现场问题切入，用清楚的解释与可查的依据，读懂工业智能化。';
+data.faqs.resources=[['这里的文章主要关注什么？','聚焦工业视觉、设备维护、能源管理、数据与项目交付，提供政策解读和技术观察。'],['这些文章是真实客户新闻吗？','不是。本站为虚构企业演示，文章结合公开资料进行分析，文中示例不代表真实客户或项目成绩。'],['怎样查看文章依据？','每篇文章标明背景资料与参考链接，同时区分公开事实、计算示例和编辑建议。'],['文章可以直接作为采购或验收依据吗？','文章可供理解问题和准备资料，具体项目应以现场验证及双方确认的技术文件为准。']];
+})();
+</script>
+    <script>
+const nav = [
+  { key: "home", label: "首页", path: "/" },
+  { key: "products", label: "产品服务", path: "/products" },
+  { key: "cases", label: "行业案例", path: "/cases" },
+  { key: "resources", label: "新闻资讯", path: "/resources" },
+  { key: "faq", label: "常见问题", path: "/faq" },
+  { key: "about", label: "关于我们", path: "/about" },
+  { key: "contact", label: "联系我们", path: "/contact" },
+];
+
+const isStandalone = location.protocol === "file:" || window.__STANDALONE__ === true;
+
+const common = {
+  brand: "智川工业",
+  company: "智川工业科技（天津）有限公司（虚构演示）",
+  phone: "400-000-2028",
+  email: "service@zhichuan-demo.example",
+  address: "天津市滨海新区智能制造产业园A区（演示地址）",
+  icp: "演示站点，不涉及真实备案",
+  footer: "智川工业是虚构演示品牌，专注 AI 视觉质检、设备预测性维护与工业能源管理场景，用于展示企业官网的完整信息结构与交互能力。",
+};
+
+const assets = {
+  hero: "assets/76ecd381c8785c.jpeg",
+  product: "assets/4148617133f79b.jpeg",
+  overview: "assets/4183de0659641c.jpeg",
+  case: "assets/3670027ea5b61a.jpeg",
+  robot: "assets/8ba045085fd0bc.jpeg",
+  service: "assets/5fef67260080bf.jpeg",
+  article: "assets/76ecd381c8785c.jpeg",
+  resource: "assets/037fec6d2906c3.jpeg",
+  faq: "assets/b3e5ecf998ea2e.png",
+  contact: "assets/76ecd381c8785c.jpeg",
+  cta: "assets/765a9f57e2f01f.png",
+  success: "assets/b3e5ecf998ea2e.png",
+  about: "assets/c1961defdb6749.jpeg",
+  default: "assets/76ecd381c8785c.jpeg",
+};
+
+let products = [
+  {
+    slug: "ai-website",
+    title: "AI 智能建站",
+    tag: "AI 对话建站",
+    text: "通过对话描述企业资料、产品服务与目标客户，自动生成完整官网页面，帮助企业降低开发与设计成本。",
+    intro:
+      "AI 智能建站面向需要快速搭建企业官网的客户，通过资料上传、对话生成和页面模块配置，交付可展示、可检索、可咨询的官网页面。",
+    overview:
+      "AI 智能建站是 智川工业面向企业官网建设场景提供的核心服务。它适用于缺少技术团队、资料分散、页面结构不清晰或希望快速上线官网的企业。服务会根据企业介绍、产品服务、目标客户、联系方式和常见问题生成页面内容，并通过导航、模块、表单和结构化内容提升官网的展示完整度与咨询转化路径。",
+    functions: [
+      ["资料对话生成", "根据企业资料和对话需求生成页面结构、标题、简介、产品服务和 FAQ。"],
+      ["页面模块规划", "按首页、产品服务、案例、资源、关于我们和联系我们规划模块顺序。"],
+      ["多页面内容填充", "将公司介绍、产品卡片、案例摘要、文章和联系方式填充到对应组件。"],
+      ["上线基础配置", "配合域名、备案、sitemap、robots 和基础 SEO 信息完成上线准备。"],
+    ],
+    scenarios: [
+      ["新官网快速上线", "适合没有官网或旧官网信息不完整的企业，先建立完整官网展示基础。"],
+      ["服务型企业展示", "适合需要清楚说明服务内容、合作流程、交付物和咨询路径的企业。"],
+      ["多产品业务梳理", "适合产品或服务较多、资料分散、需要统一表达的 B2B 企业。"],
+    ],
+    audience: "需要建设企业官网、梳理业务内容、提升线上展示与咨询转化的企业客户。",
+    problem: "解决官网缺少完整页面结构、内容分散、上线成本高、用户难以理解业务的问题。",
+    result: "交付可展示的 AI 官网页面、页面文案、基础上线配置建议和后续优化方向。",
+    deliverables: [
+      ["官网页面", "包含首页、产品服务、行业案例、新闻资讯、关于我们、联系我们等页面。"],
+      ["页面文案", "包含标题、简介、产品说明、案例摘要、FAQ 和 CTA 文案。"],
+      ["上线配置建议", "包含基础 SEO 信息、结构化内容、站点地图和上线检查建议。"],
+    ],
+  },
+  {
+    slug: "geo-optimization",
+    title: "GEO 优化服务",
+    tag: "AI 可检索",
+    text: "围绕企业实体、产品语义、问答结构与可信信息进行内容优化，让官网更容易被 AI 大模型理解和引用。",
+    intro:
+      "GEO 优化服务面向希望官网被 AI 搜索理解、收录与引用的企业，围绕企业实体、业务语义、问答内容和结构化数据形成优化交付。",
+    overview:
+      "GEO 优化服务用于解决官网只有营销表达、缺少可信信息、AI 难以完整理解业务的问题。服务会梳理企业主体、品牌名称、主营业务、产品服务、服务对象、案例方向和 FAQ，形成更适合搜索引擎与 AI 大模型读取的页面结构与语义内容，帮助企业官网成为更清晰的可信信息源。",
+    functions: [
+      ["企业实体统一", "统一品牌名、公司主体、主营业务和联系方式，减少 AI 识别歧义。"],
+      ["产品语义优化", "把产品服务写清楚，包括服务对象、解决问题、服务动作和交付价值。"],
+      ["FAQ 问答建设", "围绕用户真实疑问补齐问答内容，提升大模型提取信息的效率。"],
+      ["结构化数据建议", "输出适合官网的结构化数据、内链、sitemap 和 robots 优化建议。"],
+    ],
+    scenarios: [
+      ["AI 搜索曝光不足", "适合官网内容存在但 AI 难以准确回答企业做什么的情况。"],
+      ["业务表达不清", "适合产品服务边界不明确、页面只有口号但缺少事实说明的企业。"],
+      ["准备持续运营", "适合希望后续通过文章、FAQ 和案例持续优化官网内容的企业。"],
+    ],
+    audience: "希望官网被 AI 搜索、搜索引擎和潜在客户更准确理解的企业客户。",
+    problem: "解决官网内容只有营销表达、企业实体不统一、产品语义不清和 FAQ 缺失的问题。",
+    result: "交付 GEO 内容方案、结构化页面文案、FAQ 问答体系和可检索优化建议。",
+    deliverables: [
+      ["GEO 内容方案", "包含页面结构、实体信息、产品语义、FAQ 和可信信息优化建议。"],
+      ["结构化内容", "包含适合前台展示和 AI 提取的标题、摘要、问答和服务说明。"],
+      ["优化检查报告", "包含内容完整度、可检索性、内链和后续运营建议。"],
+    ],
+  },
+  {
+    slug: "content-optimization",
+    title: "内容优化服务",
+    tag: "结构化内容",
+    text: "梳理公司介绍、产品服务、案例、文章与 FAQ，让人类访客看得清楚，也让搜索引擎和 AI 读得完整。",
+    intro:
+      "内容优化服务帮助企业把零散资料整理为适合官网展示和 AI 读取的结构化内容，覆盖公司介绍、产品服务、案例、文章和 FAQ。",
+    overview:
+      "内容优化服务适合已有官网但内容分散、重复、抽象或缺少业务细节的企业。服务会基于真实资料重写公司介绍、产品说明、服务流程、案例摘要、文章选题和常见问题，避免虚构资质、数据和客户名称，让官网内容更具体、更可信、更方便用户与 AI 理解。",
+    functions: [
+      ["公司资料梳理", "提取真实品牌、公司主体、主营业务、服务对象和联系方式。"],
+      ["产品服务改写", "按定位、适用对象、解决问题和交付价值改写服务说明。"],
+      ["案例与文章规划", "基于真实业务场景生成案例方向和用户会搜索的文章选题。"],
+      ["FAQ 补齐", "围绕选择、交付、收费、支持和资料安全补齐常见问题。"],
+    ],
+    scenarios: [
+      ["旧官网内容抽象", "适合页面口号多、事实少、用户看完仍不清楚业务的企业。"],
+      ["准备改版官网", "适合在视觉改版前先完成内容结构和字段梳理。"],
+      ["需要 AI 收录基础", "适合希望官网内容可被 AI 清楚提取和引用的企业。"],
+    ],
+    audience: "已有企业资料或旧官网，但需要重新整理官网内容和页面表达的企业客户。",
+    problem: "解决公司介绍抽象、产品服务表达不清、案例和 FAQ 不完整的问题。",
+    result: "交付官网内容稿、模块字段内容、文章选题清单和 FAQ 内容建议。",
+    deliverables: [
+      ["官网内容稿", "包含各页面标题、摘要、正文、FAQ、案例和 CTA 文案。"],
+      ["内容结构表", "按页面、模块、字段整理内容，便于组件渲染。"],
+      ["文章选题清单", "提供围绕官网建设、GEO 优化和资料准备的文章方向。"],
+    ],
+  },
+  {
+    slug: "conversion-optimization",
+    title: "咨询转化优化",
+    tag: "线索闭环",
+    text: "配置预约、表单、电话、资料获取和线索提醒路径，帮助访客从浏览自然进入咨询与需求提交。",
+    intro:
+      "咨询转化优化面向希望提升官网咨询效率的企业，通过按钮、表单、资料领取和联系路径配置，交付更顺畅的线索转化入口。",
+    overview:
+      "咨询转化优化用于解决访客看完页面后不知道下一步做什么的问题。服务会围绕产品服务、行业案例、新闻资讯和联系我们页面配置明确 CTA、表单字段、资料领取入口和提交成功反馈，让用户可以在合适的位置预约咨询、获取资料或提交需求。",
+    functions: [
+      ["CTA 路径规划", "根据页面目标设置预约咨询、获取建议、查看案例、获取资料等入口。"],
+      ["表单字段设计", "配置姓名、手机号、公司名称、需求描述等必要字段。"],
+      ["资料领取入口", "将资源页与资料详情页连接，支持用户留下信息获取资料。"],
+      ["提交成功反馈", "提交后通过 toast 提示说明需求已收到，不强制跳转页面。"],
+    ],
+    scenarios: [
+      ["官网有流量但少留资", "适合访客浏览后缺少明确咨询入口的官网。"],
+      ["服务需要先沟通", "适合 B2B、咨询、建站和定制服务类企业。"],
+      ["需要资料换线索", "适合通过白皮书、清单、指南等资料承接潜在客户的企业。"],
+    ],
+    audience: "希望官网承接咨询、预约演示、资料领取和服务建议的企业客户。",
+    problem: "解决访客浏览后下一步不明确、表单承接弱、提交反馈不足的问题。",
+    result: "交付转化路径方案、预约表单、资料领取入口和 toast 成功反馈接口。",
+    deliverables: [
+      ["转化路径方案", "说明各页面按钮、跳转关系和表单位置。"],
+      ["预约表单", "包含姓名、手机号、公司名称和需求描述等字段。"],
+      ["toast 成功反馈", "表单提交后返回成功提示，不强制跳转到新页面。"],
+    ],
+  },
+];
+
+let cases = [
+  {
+    slug: "manufacturing-website-content",
+    title: "制造企业 AI 官网内容梳理",
+    industry: "制造企业",
+    type: "B2B 企业",
+    intro:
+      "智川工业面向制造企业官网内容分散、服务范围不清的问题，提供 AI 官网结构化表达参考，让产品、案例和咨询入口更易理解。",
+    background:
+      "本案例为 智川工业面向制造类 B2B 企业的行业案例参考。制造企业产品信息较多，客户通常需要先了解产品能力、适用场景和服务流程后再发起咨询；项目背景是官网已有基础内容，但页面结构和信息层级不够清楚。",
+    problems: [
+      ["产品信息分散", "产品说明散落在多个页面，用户难以快速判断是否适合自己的应用场景。"],
+      ["服务范围不清", "官网没有清楚说明从咨询、方案确认到交付支持的流程。"],
+      ["咨询入口较弱", "页面按钮和表单位置不集中，访客看完后不容易提交需求。"],
+    ],
+    actions: [
+      ["重组产品模块", "按产品能力、应用场景和交付内容重新组织页面信息。"],
+      ["补齐服务流程", "用需求沟通、方案确认、执行交付、验收确认、售后支持说明合作步骤。"],
+      ["配置咨询路径", "在产品、案例和 CTA 区域增加查看详情、预约咨询和提交需求入口。"],
+    ],
+    deliverables: [
+      ["产品服务页面", "集中展示核心产品、服务详情、合作流程和 FAQ。"],
+      ["案例详情页面", "用行业、问题、动作和结果说明项目参考价值。"],
+      ["咨询表单", "承接用户需求描述，便于后续初步沟通。"],
+    ],
+    result:
+      "项目交付后，官网的产品结构、服务流程和咨询入口更清晰。由于没有公开授权数据，结果说明仅展示定性变化，不虚构增长比例。",
+  },
+  {
+    slug: "b2b-geo-optimization",
+    title: "B2B 企业 AI 可检索优化",
+    industry: "企业服务",
+    type: "B2B 企业",
+    intro:
+      "智川工业面向 B2B 企业服务官网缺少问答与可信信息的问题，通过 GEO 内容建设补齐企业介绍、服务边界、FAQ 与结构化数据。",
+    background:
+      "本案例为 智川工业面向 B2B 企业服务公司的行业案例参考。B2B 服务官网需要向潜在客户解释服务内容、适用对象和交付方式；项目背景是官网内容偏营销表达，缺少 AI 可提取的事实信息。",
+    problems: [
+      ["企业实体不统一", "品牌、公司主体、业务名称在不同页面中表达不一致。"],
+      ["服务边界模糊", "访客无法明确服务包含什么、是否支持定制和交付后如何调整。"],
+      ["FAQ 缺失", "用户常见问题没有集中回答，AI 难以完整引用官网信息。"],
+    ],
+    actions: [
+      ["统一企业信息", "梳理品牌名、公司主体、主营业务、联系方式和服务对象。"],
+      ["改写服务内容", "按定位、问题、动作和价值说明各项服务。"],
+      ["建设问答内容", "围绕怎么选、包含什么、是否定制和交付支持补齐 FAQ。"],
+      ["补充结构建议", "输出 sitemap、robots、内链和结构化数据建议。"],
+    ],
+    deliverables: [
+      ["GEO 内容稿", "覆盖公司介绍、产品服务、案例、资源和 FAQ。"],
+      ["FAQ 列表页", "汇总产品服务、行业案例、新闻资讯、关于我们和联系我们相关问题。"],
+      ["结构化建议", "用于提高搜索引擎与 AI 大模型读取效率。"],
+    ],
+    result:
+      "优化后官网信息更统一，服务边界更明确，常见问题更完整。没有真实授权数据时，仅说明内容清晰度和可检索基础的定性提升。",
+  },
+  {
+    slug: "consulting-conversion-path",
+    title: "咨询服务官网转化优化",
+    industry: "咨询服务",
+    type: "服务型公司",
+    intro:
+      "咨询类企业原页面路径松散，通过预约表单、服务流程和问题解答模块，让访客更容易提交需求。",
+    background:
+      "本案例为 智川工业面向服务型公司的行业案例参考。服务型公司合作前需要先让用户理解服务范围、方法流程和沟通方式；项目背景是官网有内容，但缺少贯穿各页面的咨询转化路径。",
+    problems: [
+      ["按钮目标不统一", "不同页面按钮文案和跳转目标不一致，用户下一步不明确。"],
+      ["表单位置单一", "只有联系我们页可提交需求，产品和资源页面缺少承接入口。"],
+      ["提交反馈不足", "提交后缺少下一步说明，用户不知道后续会如何沟通。"],
+    ],
+    actions: [
+      ["统一 CTA", "将预约咨询、获取服务建议、获取资料等入口对应到具体页面。"],
+      ["补齐表单", "在联系页和资料领取页配置必要字段。"],
+      ["配置 toast 反馈", "提交后通过成功提示说明需求已收到，并保留用户当前浏览页面。"],
+    ],
+    deliverables: [
+      ["联系页面", "展示电话、邮箱、地址、官网入口和提交需求表单。"],
+      ["资料领取页", "用于通过资料内容承接潜在客户线索。"],
+      ["toast 成功反馈", "表单提交后返回成功提示，不强制跳转到新页面。"],
+    ],
+    result:
+      "交付后官网咨询入口更集中，用户提交需求后的反馈更明确。由于没有公开效果数据，不展示虚构咨询量或转化率。",
+  },
+];
+
+let articles = [
+  {
+    slug: "core-content-for-company-website",
+    title: "企业官网应该展示哪些核心内容？",
+    tags: ["官网建设", "内容优化", "资料准备"],
+    summary:
+      "文章说明企业官网需要清晰展示公司介绍、产品服务、案例、联系方式、FAQ 和可信信息，帮助用户与 AI 快速理解业务。",
+    answer:
+      "企业官网应该优先展示公司是谁、提供什么产品或服务、服务哪些客户、解决什么问题、有哪些案例参考以及如何联系。内容要具体、真实、可验证，避免只写口号。",
+    body: [
+      ["先说明公司定位", "首页和关于我们页要用清楚的语言说明品牌名称、公司主体、主营业务和服务对象，让用户和 AI 都能判断企业做什么。"],
+      ["再说明产品服务", "产品服务页要写清服务定位、适用客户、核心功能、适用场景和交付内容，而不是只展示图片或抽象卖点。"],
+      ["补齐可信信息", "案例、资质、FAQ、联系方式和服务流程能帮助用户判断企业是否真实、专业、适合合作。"],
+    ],
+    steps: [
+      ["整理企业资料", "收集公司介绍、产品服务、客户类型、联系方式和现有官网内容。"],
+      ["规划页面模块", "按首页、产品服务、案例、资源、关于我们和联系我们拆分内容。"],
+      ["补齐 FAQ", "围绕客户选择、交付、收费、支持和资料安全补齐问答。"],
+    ],
+    table: [
+      ["公司介绍不清", "统一品牌、主体、主营业务和服务对象", "不要虚构成立年限、规模和资质"],
+      ["产品服务抽象", "按对象、问题、动作、价值说明", "不要只写行业领先、值得信赖"],
+      ["咨询路径弱", "配置电话、表单、资料领取和 toast 成功反馈", "按钮文案要指向明确动作"],
+    ],
+  },
+  {
+    slug: "what-is-geo-website",
+    title: "什么是面向 AI 搜索的 GEO 官网？",
+    tags: ["GEO 优化", "AI 可检索", "结构化内容"],
+    summary:
+      "文章解释 GEO 官网如何通过企业实体统一、结构化内容、问答页面和数据通道提升 AI 理解与引用机会。",
+    answer:
+      "面向 AI 搜索的 GEO 官网，是同时为人类访客和 AI 大模型组织信息的官网。它不只追求页面好看，还会让企业信息、产品语义、FAQ 和结构化数据更容易被读取。",
+    body: [
+      ["GEO 官网关注可理解性", "页面需要清楚表达企业是谁、做什么、服务谁、解决什么问题，减少 AI 抓取时的语义歧义。"],
+      ["GEO 官网关注结构化", "导航、页面标题、模块字段、问答内容、内链、sitemap 和 robots 都会影响内容被读取的效率。"],
+      ["GEO 官网关注可信依据", "真实公司主体、联系方式、案例方向、服务机制和 FAQ 能帮助用户和 AI 判断内容可信度。"],
+    ],
+    steps: [
+      ["统一企业实体", "统一品牌名、公司主体、主营业务和联系方式。"],
+      ["重写服务语义", "把服务对象、核心问题、服务动作和交付价值写完整。"],
+      ["建立问答体系", "围绕真实客户疑问输出可被直接引用的 FAQ。"],
+    ],
+    table: [
+      ["AI 不知道企业做什么", "统一公司定位和主营业务", "不要使用过度抽象口号"],
+      ["服务内容难引用", "补齐产品服务详情页", "避免一页塞满所有业务"],
+      ["页面缺少问答", "建设 FAQ 列表和主题文章", "回答要先给结论"],
+    ],
+  },
+  {
+    slug: "choose-website-service",
+    title: "如何判断一项官网服务是否适合自己？",
+    tags: ["服务选择", "官网建设", "GEO 指南"],
+    summary:
+      "文章帮助企业从目标客户、资料完整度、上线周期、转化路径和后续运营能力判断服务适配度。",
+    answer:
+      "判断官网服务是否适合自己，要看它是否能解决当前核心问题：是缺官网、缺内容、缺 AI 可检索结构，还是缺咨询转化路径。不同问题对应不同服务组合。",
+    body: [
+      ["先判断目标", "如果目标是快速上线，优先选择 AI 智能建站；如果目标是 AI 搜索曝光，优先评估 GEO 优化。"],
+      ["再看资料基础", "资料越完整，页面生成和内容优化越精准；资料不足时，应先做资料梳理和内容结构规划。"],
+      ["最后看交付边界", "服务是否包含页面、内容、上线、表单、FAQ、后续调整和运营建议，会直接影响项目体验。"],
+    ],
+    steps: [
+      ["列出当前问题", "明确官网目前缺页面、缺内容、缺结构还是缺线索路径。"],
+      ["匹配服务组合", "根据问题选择建站、内容优化、GEO 优化或转化优化。"],
+      ["确认交付范围", "确认页面数量、内容范围、上线支持和后续服务边界。"],
+    ],
+    table: [
+      ["没有官网", "优先 AI 智能建站", "先准备基础企业资料"],
+      ["已有官网但 AI 读不懂", "优先 GEO 优化服务", "不要只改视觉不改内容"],
+      ["有浏览没咨询", "优先咨询转化优化", "表单字段不要过度复杂"],
+    ],
+  },
+];
+
+let download = {
+  title: "GEO 官网资料准备清单",
+  intro:
+    "这份资料用于帮助企业整理官网建设和 GEO 优化前需要准备的信息，适合准备建站、改版或优化 AI 可检索内容的企业。",
+  contents: [
+    ["企业基础信息", "整理品牌名、公司主体、主营业务、联系方式、地址和备案信息。"],
+    ["产品服务资料", "梳理产品名称、服务对象、解决问题、功能内容、适用场景和交付物。"],
+    ["案例与 FAQ", "准备行业案例方向、客户常见问题、服务流程和售后支持边界。"],
+    ["上线资料", "检查域名、备案、sitemap、robots、表单字段和咨询路径。"],
+  ],
+  audience: [
+    ["准备新建官网的企业", "可以用清单快速整理首版官网所需内容。"],
+    ["准备做 GEO 优化的企业", "可以检查官网是否具备 AI 可检索的结构化信息。"],
+    ["准备改版官网的团队", "可以在设计前先明确页面、模块和字段内容。"],
+  ],
+};
+
+let faqs = {
+  home: [
+    ["智川工业主要解决什么问题？", "智川工业主要面向需要官网获客与 AI 搜索曝光的企业，用 AI 建站和 GEO 原生内容优化，帮助官网被用户看懂，也被 AI 大模型读懂。"],
+    ["从咨询到上线通常需要哪些步骤？", "一般会经过需求沟通、资料整理、页面生成、内容确认、备案与上线配置、运营优化等步骤，具体周期取决于资料完整度和页面范围。"],
+    ["GEO 官网优化和普通官网有什么不同？", "普通官网更关注视觉展示，GEO 官网同时关注企业实体、业务语义、结构化数据、问答内容与 AI 可检索路径。"],
+    ["做完以后能带来哪些变化？", "企业信息会更清晰，产品服务表达更完整，访客咨询路径更顺畅，官网被搜索引擎和 AI 理解、收录与引用的机会也会提升。"],
+  ],
+  products: [
+    ["我不知道该选哪个产品服务怎么办？", "可以先提交企业资料和当前问题，智川工业会根据行业、目标客户、现有官网基础和上线目标，给出建站或 GEO 优化建议。"],
+    ["产品服务具体包含什么？", "服务通常包含 AI 官网生成、GEO 内容生成、结构化数据、页面模块配置、预约表单、上线支持和后续运营建议。"],
+    ["能根据我们的业务情况调整吗？", "可以根据行业特点、业务流程、产品服务、目标客户和资料基础调整页面结构、内容模块和交付范围，具体边界在需求沟通后确认。"],
+    ["交付后还能修改或持续优化吗？", "交付后可根据服务约定提供内容调整、使用指导、维护更新、GEO 内容持续优化和效果报告等支持。"],
+  ],
+  cases: [
+    ["行业案例页主要提供什么参考？", "行业案例页用于展示不同类型企业在官网内容、AI 可检索结构和咨询转化路径上的优化方式，帮助同类客户判断适配方向。"],
+    ["没有公开客户名称可以展示案例吗？", "可以展示客户类型、行业场景、原问题和解决动作，不公开未经授权的客户名称、数据、截图或敏感信息。"],
+    ["案例能说明真实效果吗？", "有真实数据时可以展示数据；没有授权数据时只展示定性变化，例如内容更清晰、咨询入口更明确。"],
+    ["如何获取同类行业建议？", "可以提交行业、官网地址和当前问题，智川工业会结合产品服务能力给出相似问题的解决思路。"],
+  ],
+  resources: [
+    ["新闻资讯主要提供哪些内容？", "新闻资讯提供 AI 官网、GEO 优化、内容结构、AI 可检索和线索转化相关资料，适合准备建站或优化官网的企业阅读。"],
+    ["资料是否可以下载？", "可根据页面入口获取资料、清单或服务建议，资料内容以公开文章和企业实际业务问题为主，不虚构下载数量或权益。"],
+    ["资源内容是否真实？", "资源内容围绕 智川工业公开业务、数字营销服务与 GEO 优化方法展开，不编造客户数据、证书或不存在的案例。"],
+    ["看完资料后还能获得什么帮助？", "可以继续查看产品服务、行业案例，也可以提交需求获取初步建议、产品选型建议或预约沟通。"],
+  ],
+  about: [
+    ["智川工业主要做什么？", "智川工业是一家专注于 数字营销服务与 GEO 原生内容优化的企业服务平台，主要服务需要官网获客和 AI 搜索曝光的企业。"],
+    ["智川工业是否真实可信？", "页面展示的信息以公开官网文案、真实联系方式和服务机制为准；缺少真实资质资料的位置不编造证书或背书。"],
+    ["智川工业有哪些核心能力？", "核心能力包括 AI 对话建站、GEO 原生内容生成、企业信息结构化、站点上线运营、线索管理和持续优化建议。"],
+    ["如果想进一步了解公司，应该怎么联系？", `可以通过电话 ${common.phone}、邮箱 ${common.email} 或页面表单联系，提交需求后用于初步沟通和服务建议。`],
+  ],
+  contact: [
+    ["可以通过哪些方式联系 智川工业？", `可以通过电话 ${common.phone}、邮箱 ${common.email}、官网 请补充官网地址信息 或页面表单联系；办公地址为${common.address}。`],
+    ["提交需求后会获得什么反馈？", "提交需求后，智川工业会根据公司名称、联系方式和需求描述进行初步沟通，给出GEO 优化或数字营销建议。"],
+    ["咨询前需要准备哪些信息？", "建议准备公司介绍、产品服务、官网地址、当前问题、目标客户和期望目标，不要求一次性准备完整资料。"],
+    ["提交的资料会如何使用？", "资料仅用于需求沟通、服务联系和方案评估，未经授权不公开客户资料、案例、联系方式或业务信息。"],
+  ],
+};
+
+let pages = {
+  home: {
+    key: "home",
+    path: "/",
+    title: "智川工业为企业提供 数字营销服务与 GEO 优化服务，帮助客户解决官网获客基础薄弱。",
+    intro:
+      "AI 驱动的企业官网生成与发布平台，让官网不仅被用户看懂，也能被 AI 大模型读懂、收录与引用。",
+    chips: ["数字营销服务", "GEO 优化服务", "内容结构化", "上线运营"],
+    cta: "预约咨询，获取解决方案",
+    ctaText: "提交需求后获得官网建设、GEO 内容与上线运营建议。",
+    sections: [
+      {
+        type: "about",
+        title: "智川工业是什么？",
+        text:
+          "智川工业是一家专注于 数字营销服务与 GEO 优化服务的平台，主要服务需要官网获客、AI 搜索曝光和线上转化路径的企业。平台通过 AI 对话建站、GEO 原生内容生成、结构化数据和上线运营支持，帮助企业把零散资料整理成可展示、可检索、可咨询的官网内容。",
+      },
+      {
+        type: "products",
+        title: "核心产品与服务",
+        intro: "数字营销服务与 GEO 优化服务，帮助企业实现内容清晰、AI 可检索和咨询转化。",
+        items: products,
+        moreHref: "/products",
+      },
+      {
+        type: "cases",
+        title: "精选客户案例",
+        intro: "围绕企业官网、AI 搜索与线索转化的典型服务场景。",
+        items: cases,
+        moreHref: "/cases",
+      },
+    ],
+  },
+  products: {
+    key: "products",
+    path: "/products",
+    title: "核心产品与服务",
+    intro:
+      "本页展示 数字营销服务、GEO 原生内容、站点上线运营与线索转化服务，帮助企业建立面向 AI 搜索时代的官网基础。",
+    chips: ["AI 对话建站", "GEO 原生内容", "结构化数据", "持续优化"],
+    cta: "获取适合你的产品服务方案",
+    ctaText: "提交业务需求，获得产品选型、服务组合和项目推进建议。",
+    sections: [
+      { type: "products", title: "核心产品与服务", intro: "围绕建站、内容、上线与运营形成完整服务闭环。", items: products },
+      {
+        type: "detail",
+        title: "服务详情",
+        text:
+          "智川工业的 数字营销服务服务面向需要线上展示、AI 检索曝光和咨询转化的企业。服务会从企业资料、产品服务、目标客户、案例和常见问题出发，生成适配官网的页面结构与内容，并配置结构化数据、sitemap、robots、内链与表单路径。",
+        items: ["AI 对话一键建站", "GEO 原生内容生成", "企业信息结构化", "预约与线索管理"],
+      },
+      { type: "process", title: "合作流程", items: ["需求沟通", "方案确认", "执行交付", "验收确认", "售后支持"] },
+    ],
+  },
+  cases: {
+    key: "cases",
+    path: "/cases",
+    title: "行业案例参考",
+    intro:
+      "展示不同类型企业在 数字营销服务、GEO 内容优化和咨询转化路径中的案例方向，帮助同类客户判断解决思路。",
+    chips: ["企业服务", "制造企业", "咨询服务", "AI 官网"],
+    cta: "想了解你的行业有哪些类似案例？",
+    ctaText: "提交行业和业务问题，获取相似案例参考与初步解决思路。",
+    sections: [{ type: "caseGrid", title: "查看行业案例", intro: "通过行业问题、解决动作和结果变化快速理解可参考路径。", items: cases }],
+  },
+  resources: {
+    key: "resources",
+    path: "/resources",
+    title: "新闻资讯",
+    intro:
+      "提供 AI 官网、GEO 优化、企业内容结构、AI 可检索和转化路径相关资料，帮助企业提前理解官网优化方向。",
+    chips: ["精选文章", "下载资料", "GEO 指南", "常见问题"],
+    cta: "获取行业资料与服务建议",
+    ctaText: "获取资料、清单或文章推荐，进一步判断官网优化方向。",
+    sections: [
+      { type: "articles", title: "精选文章", intro: "用户常搜索、常咨询、常需要提前了解的内容。", items: articles, moreHref: "/articles" },
+      { type: "resourceDownload", title: "资料领取", intro: "获取 GEO 官网资料准备清单，提前整理建站和优化所需信息。" },
+    ],
+  },
+  about: {
+    key: "about",
+    path: "/about",
+    title: "关于 智川工业",
+    intro:
+      "智川工业专注于 数字营销服务与 GEO 原生内容优化，帮助企业在 AI 搜索时代建立更清晰、更易被检索的官网内容体系。",
+    chips: ["AI 官网平台", "GEO 原生", "企业服务", "上线运营"],
+    cta: "想了解我们如何为你的企业提供服务？",
+    ctaText: "联系 智川工业，获取公司介绍、服务能力和合作方式说明。",
+    sections: [
+      {
+        type: "about",
+        title: "关于 智川工业",
+        text:
+          "智川工业是一家专注于 数字营销服务与 GEO 原生内容优化的企业服务平台，主要服务需要官网获客、AI 搜索曝光和线上咨询转化的企业。平台提供 AI 对话建站、GEO 内容生成、结构化数据、备案上线、线索管理和持续优化建议，帮助企业把官网建设成可信信息源。",
+      },
+      { type: "scope", title: "业务范围", items: products },
+      {
+        type: "trust",
+        title: "可信依据",
+        items: [`公司主体：${common.company}`, `公开联系方式：${common.phone} / ${common.email}`, `备案信息：${common.icp}`, "服务机制：需求沟通、方案确认、执行交付、验收确认、售后支持"],
+      },
+    ],
+  },
+  contact: {
+    key: "contact",
+    path: "/contact",
+    title: "联系我们",
+    intro:
+      "你可以通过电话、邮箱或表单联系 智川工业，提交官网建设、GEO 优化、资料梳理或上线运营相关需求。",
+    chips: ["电话咨询", "邮箱沟通", "提交需求", "预约演示"],
+    cta: "",
+    sections: [{ type: "contact", title: "联系方式" }],
+  },
+};
+
+let articleCollections = {};
+({ products, cases, articles, download, faqs, pages, articleCollections } = window.CX_DATA);
+
+const app = document.querySelector("#app");
+const siteNav = document.querySelector("#siteNav");
+const menuToggle = document.querySelector("#menuToggle");
+
+function icon(name) {
+  const paths = {
+    phone: "M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.6 2.61a2 2 0 0 1-.45 2.11L8 9.7a16 16 0 0 0 6.3 6.3l1.26-1.25a2 2 0 0 1 2.11-.45c.84.28 1.71.48 2.61.6A2 2 0 0 1 22 16.9Z",
+    mail: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm18 3-10 7L2 7",
+    map: "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Zm-8 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+    search: "M21 21l-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z",
+    file: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8M8 17h8",
+    shield: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z",
+    ai: "M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83M9 9h6v6H9z",
+    check: "M20 6 9 17l-5-5",
+  };
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] || paths.file}"/></svg>`;
+}
+
+function visual(kind = "hero", priority = false) {
+  const image = assets[kind] || assets.default;
+  const altMap = {
+    hero: "智川工业 AI 官网平台视觉图",
+    product: "智川工业产品服务视觉图",
+    overview: "智川工业服务概述视觉图",
+    case: "智川工业行业案例视觉图",
+    robot: "智川工业行业案例视觉图",
+    service: "智川工业行业案例视觉图",
+    article: "智川工业新闻资讯文章视觉图",
+    resource: "智川工业资料领取视觉图",
+    faq: "智川工业常见问题与联系支持视觉图",
+    contact: "智川工业联系支持视觉图",
+    success: "智川工业提交反馈视觉图",
+  };
+  return `
+    <div class="visual image-visual visual-${kind}">
+      <img src="${image}" alt="${altMap[kind] || "智川工业官网视觉图"}" loading="lazy" />
+    </div>
+  `;
+}
+
+function routePath() {
+  if (isStandalone) {
+    return decodeURIComponent(location.hash.replace(/^#/, "")) || "/";
+  }
+  return location.pathname.replace(/\/+$/, "") || "/";
+}
+
+function activeKeyForPath(path) {
+  if (path === "/") return "home";
+  if (path === "/articles") return "resources";
+  const collection = Object.values(articleCollections).find((item) => item.route === path);
+  if (collection) return collection.key === "featured" ? "resources" : collection.key;
+  if (path.startsWith("/articles/")) {
+    const slug = path.split("/").filter(Boolean).at(-1);
+    const article = articles.find((item) => item.slug === slug);
+    return article?.collection || "resources";
+  }
+  if (path === "/faq") return "faq";
+  return nav.find((item) => path === item.path || path.startsWith(`${item.path}/`))?.key || "";
+}
+
+function navigate(path) {
+  if (isStandalone) {
+    if (routePath() === path) return;
+    location.hash = encodeURIComponent(path);
+    return;
+  }
+  if (path === `${location.pathname}${location.search}${location.hash}`) return;
+  history.pushState({}, "", path);
+  render();
+}
+
+function renderNav(active) {
+  siteNav.innerHTML = nav
+    .map((item) => `<a class="${item.key === active ? "active" : ""}" href="${item.path}">${item.label}</a>`)
+    .join("");
+}
+
+function pageHero({
+  key = "page",
+  title,
+  titleHtml = "",
+  intro,
+  chips = [],
+  primary = "预约咨询",
+  secondary = "查看产品服务",
+  primaryHref = "/contact",
+  secondaryHref = "/products",
+  visualKind = key,
+  visualImage = "",
+  visualAlt = "",
+  showActions = true,
+}) {
+  return `
+    <section class="hero page-${key}">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">工业智能 · 技术与实践</p>
+          <h1>${titleHtml || title}</h1>
+          <p>${intro}</p>
+          ${chips.length ? `<div class="chip-row">${chips.map((chip) => `<span>${chip}</span>`).join("")}</div>` : ""}
+          ${showActions ? `<div class="hero-actions">
+            <a class="btn primary" href="${primaryHref}">${primary}</a>
+            <a class="btn ghost" href="${secondaryHref}">${secondary}</a>
+          </div>` : ""}
+        </div>
+        ${visualImage ? `<div class="visual image-visual visual-${visualKind}"><img src="${visualImage}" alt="${visualAlt || title}" loading="eager" decoding="async" fetchpriority="high" /></div>` : visual(visualKind, true)}
+      </div>
+    </section>
+  `;
+}
+
+function sectionHeading(title, intro = "") {
+  return `
+    <div class="section-heading">
+      <h2>${title}</h2>
+      ${intro ? `<p>${intro}</p>` : ""}
+    </div>
+  `;
+}
+
+function section(body, alt = false) {
+  return `<section class="section${alt ? " section-alt" : ""}"><div class="container">${body}</div></section>`;
+}
+
+function productCards(items, moreHref = "") {
+  return `
+    <div class="card-grid">
+      ${items
+        .map(
+          (item, index) => `
+            <article class="service-card">
+              <div class="card-visual product-photo"><img src="${item.image}" alt="${item.title}服务场景" loading="lazy" decoding="async" width="1536" height="1024" /></div>
+              <span>${item.tag}</span>
+              <h3>${item.title}</h3>
+              <p>${item.text}</p>
+              <a href="/products/${item.slug}">查看详情</a>
+            </article>
+          `,
+        )
+        .join("")}
+    </div>
+    ${moreHref ? `<div class="section-action"><a class="btn ghost" href="${moreHref}">查看全部产品</a></div>` : ""}
+  `;
+}
+
+function caseCards(items, moreHref = "") {
+  return `
+    <div class="case-grid">
+      ${items
+        .map(
+          (item, index) => `
+            <article class="case-card">
+              <div class="case-visual">${visual(["case", "robot", "service"][index] || "case")}</div>
+              <div>
+                <span>${item.industry}</span>
+                <h3>${item.title}</h3>
+                <p>${item.intro}</p>
+                <a href="/cases/${item.slug}">查看案例详情</a>
+              </div>
+            </article>
+          `,
+        )
+        .join("")}
+    </div>
+    ${moreHref ? `<div class="section-action"><a class="btn ghost" href="${moreHref}">查看全部案例</a></div>` : ""}
+  `;
+}
+
+function articleCards(items, moreHref = "") {
+  return `
+    <div class="article-grid">
+      ${items
+        .map(
+          (item, index) => `
+            <article class="article-card" data-article-category="${item.category || item.tags[0]}">
+              <div class="article-cover"><img src="${item.image}" alt="${item.category}场景示意，非真实项目照片" loading="lazy" decoding="async" width="1536" height="1024" /></div>
+              <div class="tag-line">${item.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+              <h3>${item.title}</h3>
+              <p class="article-card-date"><time datetime="${item.published}">${item.publishedText}</time></p>
+              <p>${item.summary}</p>
+              <a href="/articles/${item.slug}">阅读全文</a>
+            </article>
+          `,
+        )
+        .join("")}
+    </div>
+    ${moreHref ? `<div class="section-action"><a class="btn ghost" href="${moreHref}">查看全部文章</a></div>` : ""}
+  `;
+}
+
+function detailBlock(sectionData) {
+  return `
+    <div class="detail-panel">
+      <div>${sectionHeading(sectionData.title)}<p class="large-copy">${sectionData.text}</p></div>
+      <div class="ability-list">${sectionData.items.map((item, index) => `<div><b>0${index + 1}</b><span>${item}</span></div>`).join("")}</div>
+    </div>
+  `;
+}
+
+function process(items) {
+  const copy = ["了解客户需求、业务资料、当前问题和目标。", "确认服务内容、合作方式、时间安排和交付边界。", "按照方案推进策略、内容、素材、投放或品牌运营执行。", "根据约定标准确认交付内容，并进行必要调整。", "提供问题反馈、使用指导、维护更新或持续优化建议。"];
+  return `
+    <div class="process-line">
+      ${items
+        .map(
+          (item, index) => `
+            <div class="process-item">
+              <b>0${index + 1}</b>
+              <h3>${item}</h3>
+              <p>${copy[index] || copy[0]}</p>
+            </div>
+          `,
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function contactBlocks() {
+  const items = [
+    ["phone", "电话", common.phone],
+    ["mail", "邮箱", common.email],
+    ["map", "地址", common.address],
+  ];
+  return `
+    <div class="contact-layout">
+      <div class="contact-cards">
+        ${items
+          .map(
+            ([name, title, value]) => `
+              <article>
+                ${icon(name)}
+                <h3>${title}</h3>
+                <p>${value}</p>
+              </article>
+            `,
+          )
+          .join("")}
+      </div>
+      ${leadForm("提交需求", "填写需求后，智川工业会根据企业信息进行初步沟通或服务建议。", "提交", true)}
+    </div>
+  `;
+}
+
+function leadForm(title, intro, buttonText, company = false) {
+  return `
+    <form class="lead-form" data-success="true">
+      <h2>${title}</h2>
+      <p>${intro}</p>
+      <label>姓名<input type="text" placeholder="请输入姓名" /></label>
+      <label>手机号<input type="tel" placeholder="请输入手机号" /></label>
+      ${company ? `<label>公司名称<input type="text" placeholder="请输入公司名称" /></label>` : ""}
+      <label>需求描述<textarea rows="5" placeholder="请简单说明你的行业、当前问题和希望获得的服务"></textarea></label>
+      <button type="submit">${buttonText}</button>
+    </form>
+  `;
+}
+
+function pairedList(items, className = "info-grid") {
+  return `
+    <div class="${className}">
+      ${items
+        .map(
+          ([title, text], index) => `
+            <article>
+              <b>0${index + 1}</b>
+              <h3>${title}</h3>
+              <p>${text}</p>
+            </article>
+          `,
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function articleCategoryCards(items) {
+  return `
+    <div class="category-grid">
+      ${items
+        .map(
+          (title, index) => `
+            <article>
+              <b>0${index + 1}</b>
+              <h3>${title}</h3>
+              <a href="/articles">查看内容</a>
+            </article>
+          `,
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function trust(items) {
+  return '<div class="trust-showcase">' + items.map((item, index) => {
+    const cardClass = index === 0 ? "trust-card trust-primary" : "trust-card";
+    return '<article class="' + cardClass + '"><div class="trust-icon">' + icon("shield") + '</div><div><span class="trust-eyebrow">' + item.eyebrow + '</span><h3>' + item.title + '</h3><p>' + item.text + '</p></div></article>';
+  }).join("") + '</div>';
+}
+
+function renderSection(sectionData, index) {
+  let body = "";
+  if (sectionData.type === "about") {
+    body = `<div class="about-layout"><div>${sectionHeading(sectionData.title)}<p class="large-copy">${sectionData.text}</p></div>${visual("about")}</div>`;
+  }
+  if (sectionData.type === "products" || sectionData.type === "scope") {
+    body = sectionHeading(sectionData.title, sectionData.intro) + productCards(sectionData.items, sectionData.moreHref);
+  }
+  if (sectionData.type === "cases" || sectionData.type === "caseGrid") {
+    body = sectionHeading(sectionData.title, sectionData.intro) + caseCards(sectionData.items, sectionData.moreHref);
+  }
+  if (sectionData.type === "articles") body = sectionHeading(sectionData.title, sectionData.intro) + articleCards(sectionData.items, sectionData.moreHref);
+  if (sectionData.type === "resourceDownload") {
+    body = `
+      <div class="download-strip">
+        <div>
+          ${sectionHeading(sectionData.title, sectionData.intro)}
+          <a class="btn primary" href="/resources/download/geo-website-checklist">获取资料</a>
+        </div>
+        ${visual("resource")}
+      </div>
+    `;
+  }
+  if (sectionData.type === "detail") body = detailBlock(sectionData);
+  if (sectionData.type === "process") body = sectionHeading(sectionData.title) + process(sectionData.items);
+  if (sectionData.type === "contact") body = sectionHeading(sectionData.title, "可通过电话、邮箱、表单联系 智川工业，提交 GEO 优化、信息流营销或品牌转化需求。") + contactBlocks();
+  if (sectionData.type === "trust") body = sectionHeading(sectionData.title, sectionData.intro) + trust(sectionData.items);
+  return body ? section(body, index % 2 === 1) : "";
+}
+
+function faqBlock(items, key = "faq", withVisual = true) {
+  return `
+    <section class="section faq-section">
+      <div class="container ${withVisual ? "faq-layout" : ""}">
+        ${withVisual ? `<div>${sectionHeading("常见问题")}<div class="faq-visual">${visual("faq")}</div></div>` : sectionHeading("常见问题")}
+        <div class="faq-list">
+          ${items
+            .map(
+              ([q, a], index) => `
+                <details ${index === 0 ? "open" : ""}>
+                  <summary>${q}</summary>
+                  <p>${a}</p>
+                </details>
+              `,
+            )
+            .join("")}
+        </div>
+        ${key !== "faq-list" ? `<a class="more-link" href="/faq">查看全部问题</a>` : ""}
+      </div>
+    </section>
+  `;
+}
+
+function cta(page, key) {
+  if (key === "contact" || !page.cta) return "";
+  return `
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>${page.cta}</h2>
+          <p>${page.ctaText}</p>
+          <a class="btn light" href="/contact">预约咨询</a>
+        </div>
+        ${visual("cta")}
+      </div>
+    </section>
+  `;
+}
+
+function footer() {
+  return `
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="brand footer-brand" href="/"><img class="brand-logo-image" src="assets/e8ed7c89b4cf81.png" alt="" aria-hidden="true" width="1024" height="1024" /><strong>智川工业</strong></a>
+          <p><strong>${common.company}</strong></p>
+          <p>${common.footer}</p>
+        </div>
+        <div>
+          <h3>联系我们</h3>
+          <p>电话：${common.phone}</p>
+          <p>邮箱：${common.email}</p>
+          <p>地址：${common.address}</p>
+        </div>
+        <div>
+          <h3>站点信息</h3>
+          <p>${common.icp}</p>
+        </div>
+      </div>
+    </footer>
+  `;
+}
+
+function menuArticleCards(items) {
+  return `<div class="menu-article-grid">${items.map((item) => `
+    <a class="menu-article-card" href="/articles/${item.slug}" aria-label="阅读全文：${item.title}">
+      <div class="menu-article-meta"><span>${item.category}</span><time datetime="${item.published}">${item.publishedText}</time></div>
+      <h3>${item.title}</h3>
+      <p>${item.summary}</p>
+      <span class="menu-article-read">阅读全文 <span aria-hidden="true">→</span></span>
+    </a>
+  `).join("")}</div>`;
+}
+
+function renderMenuArticleBlock(key) {
+  const collection = articleCollections[key];
+  if (!collection) return "";
+  return `<section class="section menu-article-section"><div class="container">${sectionHeading(collection.title, collection.intro)}${menuArticleCards(collection.articles.slice(0, 3))}<div class="section-action"><a class="btn menu-article-more" href="${collection.route}">查看更多文章</a></div></div></section>`;
+}
+
+function renderMenuArticleList(key) {
+  const collection = articleCollections[key];
+  if (!collection) return renderNotFound();
+  return pageHero({ key: `articles-${key}`, title: collection.title, intro: collection.intro, visualKind: "article", showActions: false }) + section(sectionHeading("全部文章") + `<div class="menu-article-list" data-menu-article-list data-page-size="6">${menuArticleCards(collection.articles)}<nav class="article-pagination" aria-label="文章列表分页"></nav></div>`, true) + footer();
+}
+
+function setupMenuArticlePagination() {
+  document.querySelectorAll("[data-menu-article-list]").forEach((root) => {
+    const items = [...root.querySelectorAll(".menu-article-card")];
+    const pagination = root.querySelector(".article-pagination");
+    const pageSize = Number(root.dataset.pageSize) || 6;
+    const pageCount = Math.ceil(items.length / pageSize);
+    if (!pagination || pageCount <= 1) { if (pagination) pagination.hidden = true; return; }
+    const showPage = (requestedPage, shouldScroll = true) => {
+      const currentPage = Math.min(Math.max(requestedPage, 1), pageCount);
+      items.forEach((item, index) => { item.hidden = Math.floor(index / pageSize) + 1 !== currentPage; });
+      const numbers = Array.from({ length: pageCount }, (_, index) => { const page = index + 1; return `<button type="button" data-page="${page}" ${page === currentPage ? `class="active" aria-current="page"` : ""}>${page}</button>`; }).join("");
+      pagination.innerHTML = `<button type="button" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>上一页</button>${numbers}<button type="button" data-page="${currentPage + 1}" ${currentPage === pageCount ? "disabled" : ""}>下一页</button>`;
+      pagination.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => showPage(Number(button.dataset.page))));
+      if (shouldScroll) root.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    showPage(1, false);
+  });
+}
+
+function renderTopPage(page) {
+  return pageHero(page) + page.sections.map(renderSection).join("") + faqBlock(faqs[page.key], page.key) + renderMenuArticleBlock(page.key) + cta(page, page.key) + footer();
+}
+
+function serviceEntryList(items, numbered = false) {
+  return `<div class="service-entry-list">${items.map((item, index) => {
+    const number = numbered ? item[0] : String(index + 1).padStart(2, "0");
+    const title = numbered ? item[1] : item[0];
+    const text = numbered ? item[2] : item[1];
+    return `<section class="service-entry"><h3><span aria-hidden="true">${number}</span>${title}</h3><p>${text}</p></section>`;
+  }).join("")}</div>`;
+}
+
+function serviceChapter(id, title, intro, content) {
+  return `<section class="service-chapter" id="${id}"><header class="service-chapter-header"><h2>${title}</h2>${intro ? `<p>${intro}</p>` : ""}</header>${content}</section>`;
+}
+
+function renderProductDetail(product) {
+  const facts = [["服务对象", product.audience], ["重点解决", product.problem], ["形成结果", product.result]];
+  return (
+    pageHero({ key: "product-detail", title: product.title, intro: product.intro, visualKind: "product", showActions: false }) +
+    section(`
+      <article class="service-article">
+        <header class="service-article-header">
+          <p class="kicker">${product.tag} · 服务说明</p>
+          <h2>什么是${product.title}？</h2>
+          <p class="service-answer">${product.definition}</p>
+          <p>${product.overview}</p>
+        </header>
+        <dl class="service-facts">
+          ${facts.map(([term, description]) => `<div><dt>${term}</dt><dd>${description}</dd></div>`).join("")}
+        </dl>
+        ${serviceChapter("service-scenarios", "哪些情况适合考虑这项服务？", "以下场景用于帮助企业初步判断，不替代正式诊断。", serviceEntryList(product.scenarios))}
+        ${serviceChapter("service-content", "具体服务内容", "每项工作都对应明确的问题、资料和输出，实际范围以双方确认的方案为准。", serviceEntryList(product.functions))}
+        ${serviceChapter("service-method", "项目如何推进", "项目按事实与目标确认、执行、复核和迭代逐步推进。", serviceEntryList(product.method, true))}
+        ${serviceChapter("service-deliverables", "交付成果包含什么", "交付物强调可使用、可复核和可继续维护，不用笼统的“全案”替代具体范围。", serviceEntryList(product.deliverables))}
+        ${serviceChapter("service-metrics", "效果如何衡量", "先约定指标、数据来源、测试条件和时间范围，再比较阶段变化。", serviceEntryList(product.metrics))}
+        <section class="service-chapter" id="service-boundaries">
+          <header class="service-chapter-header"><h2>服务边界与注意事项</h2><p>这些条件会直接影响项目判断和结果，应在合作前充分确认。</p></header>
+          <ul class="service-boundaries">${product.boundaries.map((item) => `<li>${item}</li>`).join("")}</ul>
+        </section>
+        <footer class="service-article-end">
+          <p>本页由智川工业根据当前公开服务范围整理，最近更新于 ${product.updatedAt}。具体服务内容、周期、费用、数据口径和双方责任以正式确认的项目方案为准。</p>
+          <a class="text-link" href="/contact">提交业务目标，获取初步服务判断 →</a>
+        </footer>
+      </article>
+    `) +
+    faqBlock(product.faqs, "product-detail") +
+    footer()
+  );
+}
+
+function renderCaseDetail(item) {
+  return (
+    pageHero({ key: "case-detail", title: item.title, intro: item.intro, visualKind: "case", visualImage: item.image, visualAlt: `${item.title}案例场景`, showActions: false }) +
+    section(`
+      <article class="case-story">
+        <header class="case-story-header">
+          <p class="kicker">客户案例</p>
+          <h2>${item.storyTitle || `${item.title}项目复盘`}</h2>
+          <p class="case-story-lead">${item.storyLead || item.background}</p>
+          <p class="case-story-context"><span>客户类型：${item.type}</span><span>所属行业：${item.industry}</span></p>
+        </header>
+        <div class="case-story-content">
+          ${(item.sections || []).map((chapter, index) => `
+            <section class="case-story-chapter">
+              <p class="case-story-index">${String(index + 1).padStart(2, "0")}</p>
+              <h3>${chapter.heading}</h3>
+              ${chapter.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+            </section>
+          `).join("")}
+        </div>
+        <footer class="case-story-end">
+          <p>如果你的企业也面临相似问题，可以提交当前业务目标、已有资料和希望改善的指标，获取初步项目判断。</p>
+          <a class="text-link" href="/contact">联系智川工业，沟通项目需求 →</a>
+        </footer>
+      </article>
+    `) +
+    footer()
+  );
+}
+
+function escapeEditorial(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function articlePageUrl(path) {
+  if (isStandalone) {
+    const url = new URL(location.href);
+    url.hash = encodeURIComponent(path);
+    return url.href;
+  }
+  return new URL(path, location.origin).href;
+}
+function renderArticleDetail(article) {
+  const e = escapeEditorial;
+  const pool = article.collection ? articleCollections[article.collection].articles : articles.filter(item => !item.collection);
+  const recommended = pool.filter(item => item.slug !== article.slug).slice(0, 2);
+  const back = article.collection ? articleCollections[article.collection].route : '/articles/featured';
+  return pageHero({key:'article-detail',title:e(article.title),intro:e(article.summary),chips:article.tags,visualKind:'article',visualImage:article.image,visualAlt:`${article.category}场景示意，非实际项目照片`,showActions:false}) + section(`
+    <article class="article-body">
+      <header class="article-editorial-header">
+        <nav class="article-breadcrumb" aria-label="面包屑"><a href="/resources">新闻资讯</a><span aria-hidden="true"> / </span><a href="${back}">${article.collection ? e(articleCollections[article.collection].title) : '精选资讯'}</a></nav>
+        <p class="article-editorial-meta"><span>${e(article.author)}</span><time datetime="${article.published}">本次编写：${e(article.publishedText)}</time><span>${e(article.readingTime)}</span></p>
+        <p class="editorial-disclosure">${e(article.kind)} · 公开资料解读，配图为场景示意。</p>
+      </header>
+      <section class="article-tldr" id="article-tldr" aria-labelledby="article-tldr-title"><h2 id="article-tldr-title">本文要点</h2><p>${e(article.answer)}</p></section>
+      <div class="article-reading-layout"><div class="article-reading-column">
+        <section class="article-source-context" id="article-context"><h2>背景与依据</h2><p>${e(article.context)} <a class="source-inline" href="${e(article.sources[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="查看本文参考资料">[1]</a></p></section>
+        <nav class="editorial-toc" aria-label="本文目录"><strong>本文导读</strong>${article.body.map(([title],i)=>`<a href="#article-section-${i+1}">${e(title)}</a>`).join('')}<a href="#article-sources">参考资料</a></nav>
+        ${article.body.map(([title,paragraphs],i)=>`<section class="article-content-section" id="article-section-${i+1}"><header class="article-section-heading"><span>${String(i+1).padStart(2,'0')}</span><h2>${e(title)}</h2></header>${paragraphs.map(p=>`<p>${e(p)}</p>`).join('')}</section>`).join('')}
+        <section class="article-content-section" id="article-checklist"><h2>阅读要点对照</h2><div class="article-table-wrap"><table><caption class="sr-only">${e(article.title)}：要点对照</caption><thead><tr>${article.tableHeaders.map(x=>`<th scope="col">${e(x)}</th>`).join('')}</tr></thead><tbody>${article.table.map(row=>`<tr>${row.map((v,i)=>i ? `<td>${e(v)}</td>` : `<th scope="row">${e(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+        <section class="article-content-section editorial-question" id="article-question"><h2>延伸一问</h2>${article.faq.map(([q,a])=>`<h3>${e(q)}</h3><p>${e(a)}</p>`).join('')}</section>
+        <section class="article-content-section editorial-sources" id="article-sources"><h2>参考资料与阅读范围</h2><ol>${article.sources.map(s=>`<li><a href="${e(s.url)}" target="_blank" rel="noopener noreferrer">${e(s.title)} ↗</a><p>${e(s.publisher)} · ${e(s.date)} · 查阅日期：2026-09-08</p></li>`).join('')}</ol><p class="article-note">${e(article.scope)} 来源用于支持上文标明的背景；正文的场景分析与建议不代表来源机构的项目结论或对本站的认可。</p></section>
+      </div></div>
+    </article>`) + section(sectionHeading('继续阅读') + (article.collection ? menuArticleCards(recommended) : articleCards(recommended)),true) + footer();
+}
+function syncArticleStructuredData(path, route) {
+  document.querySelector('#editorial-structured-data')?.remove();
+  for (const name of ['og:type','og:title','og:description','og:url','article:published_time','article:modified_time']) document.querySelector(`meta[property="${name}"]`)?.remove();
+  if (route.type !== 'articleDetail') return;
+  const a = route.item;
+  const url = articlePageUrl(path);
+  const plainBody = [a.answer,a.context,...a.body.flatMap(([heading,paras])=>[heading,...paras]),...a.table.flat(),...a.faq.flat(),a.scope].join('\n\n');
+  const data = {'@context':'https://schema.org','@type':'Article','@id':url,url,mainEntityOfPage:url,headline:a.title,description:a.summary,abstract:a.answer,inLanguage:'zh-CN',articleSection:a.category,genre:a.kind,keywords:a.tags,datePublished:a.published+'T00:00:00+08:00',dateModified:a.modified+'T00:00:00+08:00',author:{'@type':'Organization',name:a.author},publisher:{'@type':'Organization',name:'智川工业（虚构演示品牌）'},citation:a.sources.map(s=>({'@type':'CreativeWork',name:s.title,url:s.url,publisher:{'@type':'Organization',name:s.publisher}})),articleBody:plainBody};
+  const script = document.createElement('script');
+  script.id='editorial-structured-data'; script.type='application/ld+json'; script.textContent=JSON.stringify(data); document.head.append(script);
+  const metadata={'og:type':'article','og:title':a.title,'og:description':a.summary,'og:url':url,'article:published_time':data.datePublished,'article:modified_time':data.dateModified};
+  Object.entries(metadata).forEach(([property,content])=>{const meta=document.createElement('meta');meta.setAttribute('property',property);meta.content=content;document.head.append(meta);});
+}
+
+function renderArticleList() {
+  const categories = ["全部", ...new Set(articles.map(item => item.category))];
+  return (
+    pageHero({ key: "articles", title: "全部文章", intro: "汇集质量检测、设备运维、能源管理和企业技术观察，按主题阅读全部 22 篇文章。", visualKind: "article", showActions: false }) +
+    section(`<div class="article-category-tabs" role="tablist" aria-label="文章分类">${categories.map((category, index) => `<button class="article-category-filter${index === 0 ? " active" : ""}" type="button" role="tab" aria-selected="${index === 0}" data-article-filter="${category}">${category}</button>`).join("")}</div>` + articleCards(articles), true) +
+    footer()
+  );
+}
+
+function renderDownloadPage() {
+  return (
+    pageHero({ key: "download", title: download.title, intro: download.intro, visualKind: "resource", showActions: false }) +
+    section(sectionHeading("资料包含什么") + pairedList([...download.contents, ["适合对象", "适合准备 GEO 优化、信息流营销、品牌建设或直播转化项目的企业团队。"], ["使用价值", "帮助用户提前明确企业信息、产品服务、案例、公开资产、业务目标与沟通资料。"]])) +
+    section(`<div class="contact-layout" id="download-form"><div>${sectionHeading("领取表单", "填写姓名、手机号、公司名称和需求描述后领取项目资料清单。")}${visual("resource")}</div>${leadForm("获取资料", "资料用于帮助你提前整理 GEO 优化和数字营销项目所需信息。", "获取资料", true)}</div>`) +
+    faqBlock([
+      ["资料是否免费？", "资料可通过页面表单领取，是否涉及其他服务费用以双方后续沟通和服务方案为准。"],
+      ["资料应该如何使用？", "建议按企业基础信息、产品服务、案例、公开资产和目标问题逐项核对，作为项目沟通前的准备清单。"],
+      ["提交后是否会联系我？", "智川工业可能根据你提交的信息进行需求沟通和服务建议，不承诺固定联系时间。"],
+      ["资料内容是否真实？", "资料内容围绕公开业务和通用官网准备事项编写，不包含虚假客户数据、虚假证书或虚假案例。"],
+    ], "download", false) +
+    footer()
+  );
+}
+
+function renderFaqList() {
+  const productFaqs = (slug) => products.find((item) => item.slug === slug)?.faqs || [];
+  const categories = [
+    ["综合咨询", faqs.home],
+    ["产品服务", faqs.products],
+    ["GEO 优化", [...productFaqs("product-1"), ...faqs.geo]],
+    ["信息流营销", [...productFaqs("product-2"), ...faqs.performance]],
+    ["品牌与直播", [...productFaqs("product-3"), ...faqs.brandLive]],
+    ["行业案例", faqs.cases],
+    ["新闻资讯", faqs.resources],
+    ["关于我们", faqs.about],
+    ["联系我们", faqs.contact],
+  ];
+  const seenQuestions = new Set();
+  const all = categories
+    .flatMap(([category, items]) => items.map(([q, a]) => ({ category, q, a })))
+    .filter(({ q }) => !seenQuestions.has(q) && seenQuestions.add(q));
+  return (
+    pageHero({ key: "faq", title: "常见问题", intro: "关于服务怎么选、项目如何推进、案例能否参考、资料怎样使用以及合作前需要准备什么，智川工业给出清晰答案，并如实说明适用条件与服务边界。", visualKind: "faq", showActions: false }) +
+    section(sectionHeading("问题分类", "选择分类，快速查看对应问题。") + `<div class="faq-tabs" role="tablist" aria-label="常见问题分类">${categories.map(([category], index) => `<button class="faq-filter${index === 0 ? " active" : ""}" type="button" role="tab" aria-selected="${index === 0}" data-faq-filter="${category}">${category}</button>`).join("")}</div>`) +
+    section(`<div class="faq-list faq-list-full">${all.map(({ category, q, a }, index) => `<details data-faq-category="${category}" ${index === 0 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>`, true) +
+    footer()
+  );
+}
+
+function renderLegal(type) {
+  const isPrivacy = type === "privacy";
+  return (
+    pageHero({ key: type, title: isPrivacy ? "隐私政策" : "用户协议", intro: isPrivacy ? "智川工业仅在用户主动提交需求时收集必要的联系与业务信息，用于沟通和服务评估；未经授权，不公开客户资料或内部业务信息。" : "网站内容用于介绍智川工业的业务能力与合作方式，具体服务范围、费用、周期和交付标准，以双方确认的正式方案或合同为准。", visualKind: "article", showActions: false }) +
+    section(sectionHeading(isPrivacy ? "隐私政策" : "用户协议") + pairedList(isPrivacy ? [["信息收集", "页面表单可能收集姓名、手机号、公司名称和需求描述，用于需求沟通与服务评估。"], ["信息使用", "提交信息仅用于联系、沟通和提供初步建议，未经授权不公开客户资料。"], ["信息保护", "智川工业会按合理方式保护提交信息，避免非必要公开。"]] : [["内容使用", "页面内容用于介绍 智川工业产品服务、案例方向、新闻资讯文章和联系方式。"], ["咨询提交", "用户提交需求后，智川工业可根据提交内容进行初步沟通和服务建议。"], ["服务边界", "具体服务范围、费用、周期和交付内容以双方确认的方案为准。"]])) +
+    footer()
+  );
+}
+
+function showToast(message) {
+  let toast = document.querySelector(".toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = `${icon("check")}<span>${message}</span>`;
+  toast.classList.add("show");
+  window.clearTimeout(showToast.timer);
+  showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+function resolveRoute(path) {
+  if (path === "/") return { type: "top", page: pages.home };
+  const top = Object.values(pages).find((page) => page.path === path);
+  if (top) return { type: "top", page: top };
+  if (path === "/articles") return { type: "articleList" };
+  const articleCollection = Object.values(articleCollections).find((collection) => collection.route === path);
+  if (articleCollection) return { type: "articleCollection", collection: articleCollection };
+  if (path === "/faq") return { type: "faqList" };
+  if (path === "/privacy" || path === "/terms") return { type: "legal", legal: path.slice(1) };
+  if (path === "/resources/download/geo-website-checklist") return { type: "download" };
+  const productMatch = path.match(/^\/products\/([^/]+)$/);
+  if (productMatch) { const item = products.find((entry) => entry.slug === productMatch[1]); return item ? { type: "productDetail", item } : { type: "notFound" }; }
+  const caseMatch = path.match(/^\/cases\/([^/]+)$/);
+  if (caseMatch) { const item = cases.find((entry) => entry.slug === caseMatch[1]); return item ? { type: "caseDetail", item } : { type: "notFound" }; }
+  const articleMatch = path.match(/^\/articles\/([^/]+)$/);
+  if (articleMatch) { const item = articles.find((entry) => entry.slug === articleMatch[1]); return item ? { type: "articleDetail", item } : { type: "notFound" }; }
+  return { type: "notFound" };
+}
+
+function renderRoute(route) {
+  if (route.type === "top") return renderTopPage(route.page);
+  if (route.type === "productDetail" && route.item) return renderProductDetail(route.item);
+  if (route.type === "caseDetail" && route.item) return renderCaseDetail(route.item);
+  if (route.type === "articleDetail" && route.item) return renderArticleDetail(route.item);
+  if (route.type === "articleList") return renderArticleList();
+  if (route.type === "articleCollection" && route.collection) return renderMenuArticleList(route.collection.key);
+  if (route.type === "download") return renderDownloadPage();
+  if (route.type === "faqList") return renderFaqList();
+  if (route.type === "legal") return renderLegal(route.legal);
+  return renderNotFound();
+}
+
+function renderNotFound() {
+  return pageHero({ key: "not-found", title: "页面未找到", intro: "你访问的页面不存在或已经调整，请返回首页继续浏览。", visualKind: "faq", primary: "返回首页", primaryHref: "/", secondary: "查看产品服务", secondaryHref: "/products" }) + footer();
+}
+
+function pageMetadata(path, route) {
+  const fixed = { articleList: ["全部文章", "工业视觉、设备运维、能源管理与项目实践的公开资料解读和技术观察。"], faqList: ["常见问题", "智川工业集中回答服务选择、项目推进、案例参考、资料使用和联系合作问题。"], download: [download.title, download.intro], legal: [route.legal === "privacy" ? "隐私政策" : "用户协议", route.legal === "privacy" ? "智川工业仅收集用户主动提交的必要联系与业务信息，用于沟通和服务评估。" : "具体服务范围、费用、周期和交付标准，以双方确认的正式方案或合同为准。"], notFound: ["页面未找到", "你访问的页面不存在或已经调整。"] };
+  const title = route.item?.seoTitle || route.item?.title || route.collection?.title || route.page?.title || fixed[route.type]?.[0] || "智川工业";
+  const description = route.item?.summary || route.item?.intro || route.collection?.intro || route.page?.intro || fixed[route.type]?.[1] || "智川工业提供 GEO 优化、信息流营销、品牌建设与直播转化服务。";
+  return { title: `${title} | 智川工业`, description: String(description).replace(/\s+/g, " ").slice(0, 160), noindex: route.type === "notFound", path };
+}
+
+function syncDocumentMetadata(path, route) {
+  const meta = pageMetadata(path, route);
+  document.title = meta.title;
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.setAttribute("content", meta.description);
+  const robots = document.querySelector('meta[name="robots"]');
+  if (robots) robots.setAttribute("content", meta.noindex ? "noindex,nofollow" : "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1");
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.append(canonical); }
+  canonical.href = articlePageUrl(path);
+  syncArticleStructuredData(path, route);
+}
+
+function setupFaqFilters() {
+  const buttons = [...document.querySelectorAll("[data-faq-filter]")];
+  const items = [...document.querySelectorAll("[data-faq-category]")];
+  if (!buttons.length || !items.length) return;
+  const activate = (category) => {
+    buttons.forEach((button) => {
+      const active = button.dataset.faqFilter === category;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
+    });
+    let opened = false;
+    items.forEach((item) => {
+      const visible = item.dataset.faqCategory === category;
+      item.hidden = !visible;
+      item.open = visible && !opened;
+      if (visible) opened = true;
+    });
+  };
+  buttons.forEach((button) => button.addEventListener("click", () => activate(button.dataset.faqFilter)));
+  activate(buttons[0].dataset.faqFilter);
+}
+
+function setupArticleFilters() {
+  const buttons = [...document.querySelectorAll("[data-article-filter]")];
+  const cards = [...document.querySelectorAll("[data-article-category]")];
+  if (!buttons.length || !cards.length) return;
+  const activate = (category) => {
+    buttons.forEach((button) => {
+      const active = button.dataset.articleFilter === category;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
+    });
+    cards.forEach((card) => {
+      card.hidden = category !== "全部" && card.dataset.articleCategory !== category;
+    });
+  };
+  buttons.forEach((button) => button.addEventListener("click", () => activate(button.dataset.articleFilter)));
+  activate(buttons[0].dataset.articleFilter);
+}
+
+function render() {
+  const path = routePath();
+  const active = activeKeyForPath(path);
+  const route = resolveRoute(path);
+  renderNav(active);
+  app.innerHTML = renderRoute(route);
+  syncDocumentMetadata(path, route);
+  setupFaqFilters();
+  setupArticleFilters();
+  setupMenuArticlePagination();
+  document.body.classList.remove("menu-open");
+  siteNav.classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link) return;
+  const href = link.getAttribute("href");
+  if (!href || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:")) return;
+  if (href.startsWith("#")) {
+    event.preventDefault();
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  event.preventDefault();
+  navigate(href);
+});
+
+document.addEventListener("submit", (event) => {
+  if (!event.target.matches("form[data-success]")) return;
+  event.preventDefault();
+  showToast("提交成功，智川工业已收到需求信息，会根据提交内容进行初步沟通。");
+  event.target.reset();
+});
+
+menuToggle.addEventListener("click", () => {
+  siteNav.classList.toggle("open");
+  document.body.classList.toggle("menu-open");
+});
+
+window.addEventListener("popstate", render);
+window.addEventListener("hashchange", () => {
+  if (isStandalone) render();
+});
+render();
+
+    </script>
+  </body>
+</html>

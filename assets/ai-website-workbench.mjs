@@ -1,78 +1,9 @@
-import { React, GlobeIcon, ReportPagination } from './report-fusion/release.mjs?v=20261208-report-home';
-import { branchLimit, siteLimit, timestamp } from './ai-website-data.mjs';
+import { React, ReportPagination } from './report-fusion/release.mjs?v=20261208-report-home';
+import { branchLimit, timestamp } from './ai-website-data.mjs';
 import { Action, Dialog, formValues } from './ai-website-ui.mjs';
 
 const { createElement: h, useState } = React;
-export const workbenchSections = [['sites', 'AI官网'], ['branches', '城市分站']];
-
-function SiteForm({ site, onSave, onClose }) {
-  return h(Dialog, { title: site.id ? '编辑官网' : '创建官网', onClose },
-    h('form', { className: 'website-form', onSubmit: event => {
-      event.preventDefault();
-      const values = formValues(event.currentTarget);
-      if (values.name) onSave(values);
-    } },
-    h('label', null, '官网名称', h('input', { name: 'name', required: true, maxLength: 100, defaultValue: site.name })),
-    h('label', null, '正式域名', h('input', { name: 'domain', maxLength: 127, defaultValue: site.domain, placeholder: '例如 company.example' })),
-    h('label', null, '官网简介', h('textarea', { name: 'intro', rows: 4, defaultValue: site.intro })),
-    h('div', { className: 'website-form-actions' }, h(Action, { type: 'submit', tone: 'primary' }, '保存官网'))));
-}
-
-export function WebsiteSites({ workspace, update, initialCreate, branchHref }) {
-  const [dialog, setDialog] = useState(() => initialCreate ? { type: 'create' } : null);
-  const { sites, company } = workspace;
-  const atLimit = sites.length >= siteLimit;
-  const close = () => setDialog(null);
-  const create = () => setDialog({ type: 'create' });
-
-  return h('section', { className: 'website-channel website-sites', 'aria-labelledby': 'website-heading' },
-    h('header', { className: 'website-row website-channel-heading' },
-      h('div', null, h('h1', { id: 'website-heading' }, '我的官网', h('span', { className: 'website-title-count' }, ` (${sites.length})`)),
-        h('p', null, '创建企业官网，或继续配置和编辑现有站点。')),
-      h(Action, { tone: 'primary', onClick: create }, '创建官网')),
-    h('p', { className: 'website-quota-banner' }, `演示额度 · 可创建 ${siteLimit} 个官网，已使用 ${sites.length} 个。`),
-    h('div', { className: 'website-site-grid' },
-      h('article', { className: 'website-card website-site-card website-add-site' },
-        h('div', { className: 'website-add-icon' }, h(GlobeIcon, { size: 23, 'aria-hidden': true })),
-        h('h2', null, '添加官网'), h('p', null, `剩余 ${Math.max(0, siteLimit - sites.length)} 个官网名额`),
-        h('div', { className: 'website-site-card-actions' },
-          h(Action, { tone: 'primary', onClick: create }, '创建官网'),
-          h('a', { className: 'website-button', href: branchHref }, '创建分站'))),
-      sites.map(site => h('article', { key: site.id, className: 'website-card website-site-card', 'aria-label': `官网 ${site.name}` },
-        h('div', { className: 'website-row' },
-          h('span', { className: 'website-status', 'data-status': site.online ? 'online' : 'draft' }, site.online ? '已上线' : '待上线'),
-          h('span', { className: 'website-muted' }, '企业官网')),
-        h('h2', null, site.name),
-        site.intro && h('p', { className: 'website-site-intro' }, site.intro),
-        h('p', { className: 'website-domain' }, site.domain ? `正式域名  ${site.domain}` : '待配置正式域名'),
-        h('dl', { className: 'website-site-facts' },
-          h('div', null, h('dt', null, '页面'), h('dd', null, site.pages)),
-          h('div', null, h('dt', null, '留资'), h('dd', null, site.leads)),
-          h('div', null, h('dt', null, '最近更新'), h('dd', null, site.updated.slice(0, 10)))),
-        h('div', { className: 'website-site-card-actions' },
-          h(Action, { tone: 'primary', onClick: () => setDialog({ type: 'config', site }) }, '查看配置'),
-          h(Action, { onClick: () => setDialog({ type: 'edit', site }) }, '编辑官网'))))),
-    dialog?.type === 'config' && h(Dialog, { title: '域名与发布配置', onClose: close },
-      h('p', { className: 'website-domain' }, dialog.site.domain || '待配置正式域名'),
-      h('ol', { className: 'website-config-steps' }, ['域名配置', '域名权属验证', 'ICP备案', '发布上线'].map((step, index) =>
-        h('li', { className: 'website-row', key: step }, h('span', null, step), h('span', {
-          className: 'website-status', 'data-status': dialog.site.online ? 'online' : 'draft',
-        }, dialog.site.online ? '已完成' : index === 0 && dialog.site.domain ? '待验证' : '待完成')))),
-      h('p', { className: 'website-muted' }, '演示状态，域名与发布配置仅在本地展示。')),
-    dialog?.type === 'create' && atLimit && h(Dialog, { title: '官网额度已用完', onClose: close },
-      h('p', null, `当前演示额度为 ${siteLimit} 个官网，可继续编辑已有站点。`)),
-    (dialog?.type === 'edit' || (dialog?.type === 'create' && !atLimit)) && h(SiteForm, {
-      site: dialog.site ?? { name: company.name ? `${company.name}官网` : '', intro: company.intro }, onClose: close,
-      onSave: values => {
-        update(current => ({ ...current, sites: dialog.site
-          ? current.sites.map(site => site.id === dialog.site.id ? { ...site, ...values, updated: timestamp() } : site)
-          : current.sites.length < siteLimit ? [...current.sites, {
-            ...values, id: crypto.randomUUID(), pages: 0, leads: 0, online: false, updated: timestamp(),
-          }] : current.sites }));
-        close();
-      },
-    }));
-}
+export const workbenchSections = [['sites', 'AI官网'], ['branches', '城市分站'], ['geo', 'GEO优化']];
 
 const summaries = [['all', '全部'], ['online', '已上线'], ['pending', '审核中'], ['rejected', '审核驳回'], ['draft', '未提交'], ['failed', '发布失败']];
 const reviews = { online: '审核通过', approved: '审核通过', failed: '审核通过', draft: '未提交', pending: '审核中', rejected: '审核驳回' };

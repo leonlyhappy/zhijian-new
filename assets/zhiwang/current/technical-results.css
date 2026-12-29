@@ -1,0 +1,331 @@
+.gt-results {
+  --gt-green: #008569;
+  --gt-tint: #eefaf6;
+  color: var(--workspace-text);
+  font-size: 14px;
+}
+:root.dark .gt-results {
+  --gt-green: #43dab6;
+  --gt-tint: #123736;
+}
+.gt-head,
+.gt-section,
+.gt-head > div + div,
+.gt-summary,
+.gt-seal,
+.gt-name,
+.gt-pass,
+.gt-more,
+.gt-evidence summary,
+.gt-values > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.gt-head,
+.gt-section {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.gt-head h2 {
+  font-size: 20px;
+  line-height: 1.5;
+}
+.gt-head p,
+.gt-section,
+.gt-section h3 small,
+.gt-results .gt-note {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.gt-head p {
+  margin-top: 4px;
+}
+.gt-head > div + div {
+  flex-wrap: wrap;
+}
+.gt-results .gt-summary {
+  background: linear-gradient(105deg, var(--gt-tint), var(--workspace-header) 75%);
+  padding: 21px 26px;
+  margin: 22px 0 4px;
+  gap: 0;
+}
+.gt-summary > div {
+  flex: 1;
+}
+.gt-summary > div + div {
+  padding-left: 5%;
+  border-left: 1px solid var(--workspace-rule);
+}
+.gt-summary .gt-seal {
+  flex: 1.35;
+  color: var(--gt-green);
+  gap: 13px;
+}
+.gt-results .gt-seal svg {
+  height: 40px;
+  width: 40px;
+  stroke-width: 1.5;
+}
+.gt-summary strong {
+  display: block;
+  font-size: 23px;
+  line-height: 1.4;
+}
+.gt-summary .gt-seal strong {
+  font-size: 20px;
+}
+.gt-summary small {
+  font-size: 13px;
+  line-height: 1.8;
+  font-weight: 400;
+  color: var(--muted);
+}
+.gt-section {
+  margin: 26px 0 10px;
+}
+.gt-section h3 {
+  font-size: 16px;
+  color: var(--workspace-text);
+}
+.gt-section h3 small {
+  padding-left: 6px;
+}
+.gt-list,
+.gt-section + .gt-values {
+  border-top: 1px solid var(--workspace-rule);
+}
+.gt-results .gt-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(145px, 19%) 1fr 122px 84px;
+  text-align: left;
+  align-items: center;
+  gap: 16px;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid var(--workspace-rule);
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 57px;
+  padding: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: normal;
+  font-weight: 400;
+  height: auto;
+}
+.gt-results .gt-row:hover,
+.gt-results .gt-evidence summary:hover {
+  background: var(--workspace-header);
+}
+.gt-name b,
+.gt-values b {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.gt-name svg {
+  color: var(--blue);
+  flex: none;
+}
+.gt-what,
+.gt-values span {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.gt-pass,
+.gt-more {
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.gt-pass,
+.gt-values > div > svg {
+  color: var(--gt-green);
+}
+.gt-more {
+  color: var(--blue);
+  justify-content: flex-end;
+}
+.gt-results .gt-more svg {
+  width: 14px;
+  height: 14px;
+}
+.gt-results .gt-evidence {
+  border-bottom: 1px solid var(--workspace-rule);
+  padding: 0;
+  margin: 0;
+}
+.gt-evidence summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 12px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.gt-evidence summary::-webkit-details-marker {
+  display: none;
+}
+.gt-evidence summary > .gt-pass {
+  margin-left: auto;
+}
+.gt-evidence[open] summary > svg {
+  transform: rotate(90deg);
+}
+.gt-values {
+  background: var(--workspace-header);
+  padding: 2px 18px;
+}
+.gt-values > div {
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  line-height: 1.7;
+  font-size: 13px;
+}
+.gt-values > div + div {
+  border-top: 1px solid var(--workspace-rule);
+}
+.gt-values > div > :is(b, button) {
+  width: 18%;
+  min-width: 128px;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  height: auto;
+}
+.gt-values span {
+  flex: 1;
+  min-width: 0;
+  color: var(--workspace-text);
+  white-space: pre-wrap;
+}
+.gt-values > div > svg {
+  align-self: flex-start;
+  margin-top: 4px;
+  flex: none;
+}
+.gt-source pre {
+  background: #13223a;
+  color: #d8edff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 20px;
+  margin: 0;
+  line-height: 1.75;
+  font-size: 13px;
+  max-height: 60vh;
+  overflow: auto;
+}
+.gt-source summary {
+  margin: 14px 0;
+  cursor: pointer;
+}
+.gt-results .gt-note {
+  margin: 24px 0 0;
+  font-size: 12px;
+}
+.gt-results .gw-link {
+  min-height: 35px;
+  margin-bottom: 1px;
+}
+@media (max-width: 1150px) {
+  .gt-results .gt-row {
+    grid-template-columns: 138px 1fr 110px 76px;
+    gap: 8px;
+    padding: 10px 3px;
+  }
+  .gt-summary > div + div {
+    padding-left: 3%;
+  }
+  .gt-results .gt-summary {
+    padding: 14px;
+  }
+  .gt-head > div + div {
+    gap: 6px;
+  }
+}
+@media (max-width: 960px) {
+  .gt-results .gt-row {
+    grid-template-columns: 1fr auto;
+    gap: 5px 16px;
+  }
+  .gt-row .gt-what {
+    grid-row: 2;
+  }
+  .gt-summary .gt-seal {
+    flex: 1.55;
+    gap: 6px;
+  }
+  .gt-results .gt-seal svg {
+    height: 24px;
+    width: 24px;
+  }
+}
+@media (max-width: 660px) {
+  .gt-results .gt-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 5px;
+  }
+  .gt-summary > div + div {
+    border: none;
+  }
+  .gt-summary strong,
+  .gt-summary .gt-seal strong {
+    font-size: 17px;
+  }
+  .gt-results .gt-seal svg {
+    display: none;
+  }
+  .gt-results .gt-seal small {
+    font-size: 11px;
+  }
+  .gt-results .gt-summary {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .gt-results .gt-head > div + div button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .gt-values > div {
+    display: block;
+  }
+  .gt-values span {
+    display: block;
+    margin-top: 5px;
+  }
+  .gt-values > div > :is(b, button) {
+    width: auto;
+  }
+  .gt-values {
+    padding: 0 10px;
+  }
+  .gt-results .gt-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+  .gt-row .gt-what {
+    grid-column: 1/-1;
+  }
+  .gt-row .gt-more {
+    display: none;
+  }
+  .gt-section {
+    margin: 18px 0 6px;
+  }
+  .gt-results .gt-name,
+  .gt-results .gt-pass {
+    font-size: 12px;
+  }
+  .gt-results .gw-pane {
+    padding: 14px;
+  }
+}

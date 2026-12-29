@@ -1,4 +1,4 @@
-import { exampleGraph } from "./chain/example.js";
+import { graphFor } from "./chain/model.js?v=20261229-fast";
 import { esc } from "./core.js";
 import { forProduct, related } from "./geo-state.js";
 
@@ -7,7 +7,7 @@ import { forProduct, related } from "./geo-state.js";
 const unique = (list) => [...new Set(list)];
 let example;
 function situations(chains) {
-  const { N, R, base } = (example ??= exampleGraph());
+  const { N, R, base } = (example ??= graphFor({ chainExample: true }));
   const groups = new Map();
   for (const chain of chains) {
     const route = R[chain.number - 1];

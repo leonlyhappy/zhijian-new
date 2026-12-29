@@ -1,6 +1,6 @@
 import { $, actions as A, site, toast, ui } from "../core.js";
 import { geo, v, hooks, go, record } from "../geo-state.js";
-import { graphFor, displayGraph } from "./model.js";
+import { graphFor, displayGraph } from "./model.js?v=20261229-fast";
 
 const labels = {
   r: "求推荐",

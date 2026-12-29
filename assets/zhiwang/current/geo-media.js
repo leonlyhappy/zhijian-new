@@ -4,7 +4,7 @@ import { host } from "./rebuild-output.js";
 import { pageAddress, pageDirectory, findPages } from "./media-pages.js";
 import { geo, v, stages, commit, go } from "./geo-state.js";
 import { btn, ic, esc, actions as A, forms, ui, modal, close, toast, download } from "./core.js";
-import { preparedSite } from "./geo-rebuild.js?v=20261229-overview";
+import { preparedSite } from "./geo-rebuild.js?v=20261229-fast";
 import { outlets } from "./media-catalog.js?v=20261229-media8";
 import {
   products,

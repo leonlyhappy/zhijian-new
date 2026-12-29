@@ -9,20 +9,44 @@
   <title>360智网 · AI官网</title>
   <link rel="icon" href="./assets/favicon.png">
   <script src="./assets/theme-startup.js?v=20261209-direct-overview"></script>
-  <link rel="stylesheet" href="./assets/report-fusion/report.css">
+  <link rel="preload" href="./assets/workspace-palette.css?v=2" as="style">
+  <link rel="stylesheet" data-report-style="./assets/report-fusion/report.css">
+  <link rel="modulepreload" href="./assets/zhiwang/routes.mjs?v=20261229-fast">
+  <link rel="stylesheet" href="./assets/ai-website-base.css?v=20261229-fast">
   <link rel="stylesheet" href="./assets/report-fusion/fusion.css?v=20261208-zhiwang">
-  <link rel="stylesheet" href="./assets/report-fusion/weekly-style.css?v=20261208-chart-palette">
-  <link rel="stylesheet" href="./assets/report-fusion/analysis.css?v=20261208-chart-palette">
-  <link rel="stylesheet" href="./assets/report-fusion/dropdown.css?v=20261206-10">
-  <link rel="stylesheet" href="./assets/report-fusion/report-colors.css?v=20261208-chart-palette">
-  <link rel="stylesheet" href="./assets/report-fusion/tables.css?v=20261206-19">
-  <link rel="stylesheet" href="./assets/report-fusion/website-growth.css?v=20261208-chart-palette">
+  <link rel="stylesheet" data-report-style="./assets/report-fusion/weekly-style.css?v=20261208-chart-palette">
+  <link rel="stylesheet" data-report-style="./assets/report-fusion/analysis.css?v=20261208-chart-palette">
+  <link rel="stylesheet" data-report-style="./assets/report-fusion/dropdown.css?v=20261206-10">
+  <link rel="stylesheet" data-report-style="./assets/report-fusion/report-colors.css?v=20261208-chart-palette">
+  <link rel="stylesheet" data-report-style="./assets/report-fusion/tables.css?v=20261206-19">
+  <link rel="stylesheet" data-report-style="./assets/report-fusion/website-growth.css?v=20261208-chart-palette">
   <link rel="stylesheet" href="./assets/product-navigation.css?v=20261208-rail-selected">
   <link rel="stylesheet" href="./assets/ai-website.css?v=20261224-stage">
   <script src="./assets/product-navigation.js?v=20261209-direct-overview" defer></script>
 </head>
 <body class="fusion-page product-workspace" data-product="website">
   <div id="root"></div>
-  <script type="module" src="./assets/ai-website.mjs?v=20261229-chain-selection"></script>
+  <template id="website-frame">
+    <div class="fusion">
+      <header class="fusion-topbar">
+        <div class="fusion-topbar-inner">
+          <a class="fusion-logo" aria-label="返回首页">
+            <span class="website-wordmark" role="img" aria-label="360智网"><img alt=""><span aria-hidden="true">网</span></span>
+          </a>
+          <nav class="fusion-primary-nav" aria-label="AI官网 导航"></nav>
+          <div class="fusion-top-tools">
+            <span class="fusion-top-tool"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-help" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg><span>帮助中心</span></span>
+            <span class="fusion-top-tool"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square-more" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 10h.01"></path><path d="M12 10h.01"></path><path d="M16 10h.01"></path></svg><span>反馈</span></span>
+            <button type="button" class="fusion-top-appearance" aria-label="切换深色主题"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+            <span class="fusion-top-account"><span class="fusion-avatar" aria-hidden="true">G</span><span class="fusion-top-company">GEO演示企业</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+          </div>
+        </div>
+      </header>
+      <main class="website-module-layout">
+        <div class="website-workbench-nav"><nav class="website-segmented" aria-label="官网工作台二级导航"></nav></div>
+      </main>
+    </div>
+  </template>
+  <script type="module" src="./assets/ai-website-entry.mjs?v=20261229-fast"></script>
 </body>
 </html>

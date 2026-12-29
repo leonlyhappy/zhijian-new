@@ -1,6 +1,6 @@
 import { geo, v, go, record } from "./geo-state.js";
-import { preparedSite, acceptChanges } from "./geo-rebuild.js?v=20261229-overview";
-import { zipSite, hasRestrictedEvidence } from "./geo-delivery.js?v=20261227-results";
+import { preparedSite, acceptChanges } from "./geo-rebuild.js?v=20261229-fast";
+import { zipSite, hasRestrictedEvidence } from "./geo-delivery.js";
 import {
   ui,
   site,

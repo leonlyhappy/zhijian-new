@@ -1,0 +1,28 @@
+/* Minimal defaults for the host navigation without loading the report UI. */
+html.website-embedded {
+  --content-1: #1d2129;
+  --content-2: #4e5969;
+  --content-3: #86909c;
+  font: 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+html.website-embedded.dark {
+  background: var(--workspace-page);
+  --content-1: #ffffffe6;
+  --content-2: #ffffffb3;
+  --content-3: #ffffff80;
+}
+:where(.website-embedded, .website-embedded *, .website-embedded *::before, .website-embedded *::after) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid transparent;
+}
+:where(.website-embedded a) { color: inherit; text-decoration: none; }
+:where(.website-embedded img, .website-embedded svg) { display: block; }
+:where(.website-embedded button) { font: inherit; background: transparent; cursor: pointer; }
+
+.website-embedded .fusion {
+  --fusion-accent: var(--workspace-accent);
+  --clear-rule: var(--workspace-rule);
+}

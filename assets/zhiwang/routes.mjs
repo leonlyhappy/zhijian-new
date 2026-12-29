@@ -1,4 +1,8 @@
 // Both the outer navigation and links inside the editor use the same public URLs.
+export const websiteTabs = [
+  ['home', '首页'], ['growth', '官网增长看板'], ['knowledge', '知识库'], ['workspace', '工作台'],
+];
+export const workbenchSections = [['sites', 'AI官网'], ['branches', '城市分站'], ['geo', 'GEO优化']];
 const params = new URLSearchParams(location.search);
 export const edition = params.get('mode') === 'service' ? 'service' : 'lite';
 
@@ -10,7 +14,7 @@ export function websiteHref(tab, options = {}) {
 }
 
 export function moduleHref(section, create) {
-  const url = new URL('./index.html?v=20261229-chain-selection', import.meta.url);
+  const url = new URL('./index.html?v=20261229-fast', import.meta.url);
   url.searchParams.set('mode', edition);
   if (section === 'sites' && create) url.searchParams.set('create', '1');
   if (section === 'geo' && params.get('example') === 'ielts') url.searchParams.set('example', 'ielts');

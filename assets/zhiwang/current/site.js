@@ -8,20 +8,6 @@ import {
 import { decorate } from "./content.js";
 import { navigateSite } from "./navigation.js";
 import { esc, clean, asset, templates, download } from "./core.js";
-export function pageCount(c) {
-  if (c.geoFiles) return Object.keys(c.geoFiles).filter(k=>k.endsWith(".html")).length;
-  if (c.native) return [7, 7, 7, 7, 10, 6, 7, 6, 8, 7, 7, 9][c.t];
-  if (c.t < 4) return 1;
-  const keys = [
-    "home",
-    "about",
-    "contact",
-    ...["products", "cases", "news", "awards"].filter((key) =>
-      c.data[key].some((row) => row.status !== "草稿"),
-    ),
-  ];
-  return Math.max(1, keys.filter((key) => !c.hidden.includes(key)).length);
-}
 const brands = [
   "智川工业",
   "商务服务",

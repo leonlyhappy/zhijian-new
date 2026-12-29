@@ -29,16 +29,17 @@ import {
   record,
   uid,
 } from "./geo-state.js";
-import { overview, mountOverview } from "./geo-overview.js";
-import { mountChain, rebuildBank } from "./chain/workbench.js?v=20261229-chain-selection";
-import { sampleData } from "./chain/model.js";
-import { initialProfile, questionsView, categories } from "./geo-questions.js?v=20261229-chain-selection";
+import { overview, mountOverview } from "./geo-overview.js?v=20261229-fast";
+import { mountChain, rebuildBank } from "./chain/workbench.js?v=20261229-fast";
+import { sampleData } from "./chain/model.js?v=20261229-fast";
+export { loadExample } from "./chain/model.js?v=20261229-fast";
+import { initialProfile, questionsView, categories } from "./geo-questions.js?v=20261229-fast";
 import { syncFacts, factsView } from "./geo-facts.js?v=20261227-stages";
-import { upgradeExample, generate, rebuildView, mountRebuild } from "./geo-rebuild.js?v=20261229-overview";
-import { techView } from "./geo-tech.js?v=20261229-overview";
-import { strategy, mediaView, mountMedia } from "./geo-media.js?v=20261229-overview";
+import { upgradeExample, generate, rebuildView, mountRebuild } from "./geo-rebuild.js?v=20261229-fast";
+import { techView } from "./geo-tech.js?v=20261229-fast";
+import { strategy, mediaView, mountMedia } from "./geo-media.js?v=20261229-fast";
 import { stateSwitch, progressView, mountProgress, running } from "./rebuild-progress.js?v=20261229-overview";
-import "./geo-search.js?v=20261227-results";
+import "./geo-search.js?v=20261229-fast";
 
 const icons = [
   "layout",

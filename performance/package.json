@@ -1,9 +1,13 @@
 {
   "name": "zhijian-static-build",
   "private": true,
-  "scripts": { "build": "node build.mjs" },
+  "scripts": {
+    "build": "node build.mjs"
+  },
   "dependencies": {
+    "acorn": "8.19.2",
     "esbuild": "0.28.2",
+    "eslint-scope": "9.1.3",
     "sharp": "0.34.5"
   }
 }

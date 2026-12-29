@@ -26,3 +26,14 @@ html.website-embedded.dark {
   --fusion-accent: var(--workspace-accent);
   --clear-rule: var(--workspace-rule);
 }
+
+.website-embedded .website-home {
+  --journey-blue-tint: var(--workspace-accent-tint);
+  --journey-teal-ink: #087565;
+  --journey-teal-tint: #dcf8f1;
+}
+.website-embedded.dark .website-home {
+  --journey-teal-ink: #6de2ca;
+  --journey-teal-tint: #193f3b;
+}
+:where(.website-embedded .website-home) :where(h1, h2, h3) { font-weight: inherit; }

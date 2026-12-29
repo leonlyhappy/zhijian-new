@@ -11,8 +11,8 @@
   <script src="./assets/theme-startup.js?v=20261209-direct-overview"></script>
   <link rel="preload" href="./assets/workspace-palette.css?v=2" as="style">
   <link rel="stylesheet" data-report-style="./assets/report-fusion/report.css">
-  <link rel="modulepreload" href="./assets/zhiwang/routes.mjs?v=20261229-fast">
-  <link rel="stylesheet" href="./assets/ai-website-base.css?v=20261229-fast">
+  <link rel="modulepreload" href="./assets/zhiwang/routes.mjs?v=20261229-home">
+  <link rel="stylesheet" href="./assets/ai-website-base.css?v=20261229-home">
   <link rel="stylesheet" href="./assets/report-fusion/fusion.css?v=20261208-zhiwang">
   <link rel="stylesheet" data-report-style="./assets/report-fusion/weekly-style.css?v=20261208-chart-palette">
   <link rel="stylesheet" data-report-style="./assets/report-fusion/analysis.css?v=20261208-chart-palette">
@@ -26,6 +26,15 @@
 </head>
 <body class="fusion-page product-workspace" data-product="website">
   <div id="root"></div>
+  <template id="website-home">
+    <div class="website-home">
+      <div class="website-home-hero"><div class="website-home-inner website-hero-layout"><div class="website-hero-copy"><h1 id="website-heading">360智网</h1><p class="website-hero-lead">面向搜索与 AI 的企业官网</p><p class="website-hero-description">用企业知识搭建官网，持续更新产品、案例与资讯，让客户更容易找到并了解您的业务，也为 AI 检索和引用提供清晰的资料。</p></div><img class="website-hero-image" alt="" width="960" height="640" fetchpriority="high" src="./assets/ai-website-hero.png"></div></div>
+      <section class="website-home-inner website-features" aria-labelledby="website-feature-heading"><h2 id="website-feature-heading">核心能力</h2><div class="website-feature-grid">
+        <a class="website-feature" data-tone="purple" href="./ai-website.html?tab=knowledge"><span class="website-feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span><h3>官网知识库</h3><p>集中整理企业信息、产品参数、行业案例和新闻资讯，供建站和后续更新使用。</p><span class="website-feature-action">整理建站资料<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></a>
+        <a class="website-feature" data-tone="blue" href="./ai-website.html?tab=workspace&amp;section=sites"><span class="website-feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></span><h3>AI 官网建设</h3><p>基于企业资料搭建品牌主站，持续完善产品、服务和案例页面，管理官网域名。</p><span class="website-feature-action">管理 AI 官网<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></a>
+        <a class="website-feature" data-tone="teal" href="./ai-website.html?tab=workspace&amp;section=branches"><span class="website-feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-network" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg></span><h3>城市分站运营</h3><p>按城市组织服务信息和咨询入口，集中管理分站的审核与上线状态。</p><span class="website-feature-action">管理城市分站<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></a>
+        <a class="website-feature" data-tone="orange" href="./ai-website.html?tab=growth"><span class="website-feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span><h3>官网增长看板</h3><p>查看 AI 引用、官网访问与线索表现，判断哪些来源和页面值得继续优化。</p><span class="website-feature-action">查看增长看板<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></a></div></section></div>
+  </template>
   <template id="website-frame">
     <div class="fusion">
       <header class="fusion-topbar">
@@ -47,6 +56,6 @@
       </main>
     </div>
   </template>
-  <script type="module" src="./assets/ai-website-entry.mjs?v=20261229-fast"></script>
+  <script type="module" src="./assets/ai-website-entry.mjs?v=20261229-home"></script>
 </body>
 </html>

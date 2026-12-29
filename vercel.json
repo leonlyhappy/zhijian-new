@@ -1,0 +1,11 @@
+{
+  "installCommand": "npm ci --prefix performance --no-audit --no-fund",
+  "buildCommand": "node performance/build.mjs",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/fast/:path*",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

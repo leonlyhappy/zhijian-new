@@ -1,6 +1,7 @@
 // Build the public static site from the checked-in files, never from local QA output.
 import { build } from 'esbuild';
 import sharp from 'sharp';
+import { splitCMS, reportOnly } from './cms.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +29,20 @@ function asset(name, data) {
   return file;
 }
 
+// Re-encode the large site previews at their existing paths. ZIP export and
+// relative links in the visual editor still use the same JPEG filenames.
+const previews = 'assets/zhiwang/assets/current';
+for (const dir of [previews, previews + '/templates/0/assets']) {
+  for (const name of fs.readdirSync(dir)) {
+    if (!/\.jpe?g$/i.test(name)) continue;
+    const file = dir + '/' + name;
+    const bytes = fs.statSync(file).size;
+    if (bytes < 180000) continue;
+    const jpg = await sharp(file).rotate().resize({ width: 1600, withoutEnlargement: true })
+      .jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+    if (jpg.length < bytes) fs.writeFileSync(out + '/' + file, jpg);
+  }
+}
 const images = new Map();
 for (const name of ['home-light.webp', 'home-dark.png', 'ai-website-hero.png',
                     'home-marketing.png', 'home-keywords.png', 'home-articles.png', 'ai-marketing-orbit.png']) {
@@ -46,6 +61,9 @@ function optimizeImages(source) {
 
 // Compile once per document family; share the chart runtime between report views.
 // Keep the original relative URL bases even though output files live under /fast.
+const staticDeps = new Map();
+const linksFor = file => (staticDeps.get(file) || [])
+  .map(url => '<link rel="modulepreload" href="' + url + '">').join('');
 async function modules(entries, family) {
   const result = await build({
     entryPoints: entries, outdir: out + '/fast', entryNames: '[name]-[hash]',
@@ -62,7 +80,9 @@ async function modules(entries, family) {
         }));
         builder.onLoad({ filter: /\.(mjs|js)$/ }, args => {
           const file = path.relative(process.cwd(), args.path);
-          let code = optimizeImages(read(file));
+          let code = read(file);
+          if (file === 'assets/report-fusion/release.mjs') code = reportOnly(code);
+          code = optimizeImages(code);
           // The CMS frame and the host page use the same routes from different depths.
           if (file === 'assets/zhiwang/routes.mjs') {
             const base = family === 'workspace' ? './routes.mjs' : './assets/zhiwang/routes.mjs';
@@ -77,7 +97,16 @@ async function modules(entries, family) {
   });
   const table = {};
   for (const [file, meta] of Object.entries(result.metafile.outputs)) {
-    if (meta.entryPoint) table[meta.entryPoint] = file.slice(out.length);
+    if (!meta.entryPoint) continue;
+    table[meta.entryPoint] = file.slice(out.length);
+    const files = new Set([file]);
+    for (const entry of files) {
+      for (const ref of result.metafile.outputs[entry].imports) {
+        if (!ref.external && ref.kind === 'import-statement') files.add(ref.path);
+      }
+    }
+    files.delete(file);
+    staticDeps.set(meta.entryPoint, [...files].map(name => name.slice(out.length)));
   }
   return table;
 }
@@ -122,7 +151,10 @@ function packStyles(html, dir, attribute) {
 const scripts = new Map();
 function scriptURL(ref) {
   const [file, version] = ref.split('?');
-  if (!scripts.has(file)) scripts.set(file, asset(path.basename(file), optimizeImages(read(file))));
+  if (!scripts.has(file)) {
+    const data = file === 'assets/cms/cms.js' ? splitCMS(read(file), asset, optimizeImages) : optimizeImages(read(file));
+    scripts.set(file, asset(path.basename(file), data));
+  }
   return scripts.get(file) + (version ? '?' + version : '');
 }
 for (const page of pages) {
@@ -162,6 +194,10 @@ for (const page of pages) {
       .replace('</head>', '<link rel="stylesheet" data-report-style="' + css + '">\n</head>');
   }
   html = packStyles(html, '.', 'href');
+  if (page.endsWith('-report.html')) {
+    html = html.replace('</head>', linksFor('assets/report-fusion/app.mjs') + '</head>')
+      .replace('<div id="root"></div>', '<div id="root"><div role="status" style="padding:15vh 0;text-align:center;color:#718096">正在加载增长看板…</div></div>');
+  }
   if (page.endsWith('-dashboard.html')) {
     const welcome = read('performance/welcome.html') + '<script>' + read('performance/welcome.js') + '</script>';
     html = html.replace('<div id="root"></div>', () => '<div id="root"></div>\n' + welcome);
@@ -184,9 +220,29 @@ const parts = workspace.split(/(<link rel="stylesheet" href="embedded.css[^>]+>)
 workspace = parts.map(part => packStyles(packStyles(part, 'assets/zhiwang', 'href'), 'assets/zhiwang', 'data-geo-style')).join('');
 workspace = workspace.replace(/src="current\/main.js[^"]*"/, 'src="' + inner['assets/zhiwang/current/main.js'] + '"')
   .replace(/src="(current\/vendor\/[^"]+)"/g, (_, ref) => 'src="' + scriptURL('assets/zhiwang/' + ref) + '"');
+// Fetch the selected route and its static imports together, without pulling
+// the GEO module into the site list or the knowledge base.
+const routeFiles = {};
+for (const name of ['geo', 'knowledge', 'editor']) {
+  const entry = 'assets/zhiwang/current/' + name + '.js';
+  if (inner[entry]) routeFiles[name] = [inner[entry], ...staticDeps.get(entry)];
+}
+const warmRoute = `<script>(() => {
+  const page = location.hash.slice(1).split('/')[0];
+  const files = ${JSON.stringify(routeFiles)};
+  const selected = files[page === "edit" ? "editor" : page];
+  if (!Array.isArray(selected)) return;
+  for (const url of selected) {
+    const link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = url;
+    document.head.append(link);
+  }
+})();</script>`;
+workspace = workspace.replace('</head>', linksFor('assets/zhiwang/current/main.js') + warmRoute + '</head>');
 fs.writeFileSync(out + '/' + workspaceFile, workspace);
 const canvasFile = 'assets/zhiwang/current/chain/index.html';
 const chain = packStyles(read(canvasFile), path.dirname(canvasFile), 'href')
   .replace(/src="\.\/canvas.js[^"]*"/, 'src="' + canvas['assets/zhiwang/current/chain/canvas.js'] + '"');
-fs.writeFileSync(out + '/' + canvasFile, chain);
+fs.writeFileSync(out + '/' + canvasFile, chain.replace('</head>', linksFor('assets/zhiwang/current/chain/canvas.js') + '</head>'));
 console.log('Built', pages.length, 'pages with', fs.readdirSync(out + '/fast').length, 'cacheable resources.');

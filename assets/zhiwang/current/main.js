@@ -1,4 +1,4 @@
-import { geoView, enterGeo, afterGeo } from "./geo.js?v=20261229-overview";
+import { geoView, enterGeo, afterGeo } from "./geo.js?v=20261229-chain-selection";
 import { pageCount } from "./site.js";
 import {
   $,

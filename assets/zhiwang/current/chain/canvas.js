@@ -907,9 +907,10 @@ function paint() {
     : peek || (hover ? available(hover) : subset);
   world.classList.toggle("inspect", !!(t || reviewIds || highlightingStage || peek || anchors.size));
   world.classList.toggle("stage-active", highlightingStage);
-  // Light every relevant path. Checkmarks and solid edges follow only
-  // the drawer selection until the user commits it to the canvas.
-  const selected = tray.hidden ? draft : choices;
+  // Scope whole routes first. Hidden routes can share both questions and
+  // edges with visible ones, so filtering individual marks would leak fragments.
+  const selection = tray.hidden ? draft : choices;
+  const selected = new Set(ids.filter(id => selection.has(id)));
   const marked = keywords(selected);
   world.classList.toggle("show-targets", selected.size > 0);
   syncRelated(t, ids);
@@ -1333,7 +1334,7 @@ function startPeek(ids) {
     if (beforeAdded || filters[1].size) return;
     const person = options[1][t.dataset.person];
     const scene = options[3][t.dataset.scene];
-    startPeek(frame.filter((id) => matchesGroup(R[id].tags, person, scene)));
+    startPeek(subset.filter((id) => matchesGroup(R[id].tags, person, scene)));
   });
   el.addEventListener("pointerout", (e) => {
     const t = target(e);

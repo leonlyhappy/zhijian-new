@@ -30,9 +30,9 @@ import {
   uid,
 } from "./geo-state.js";
 import { overview, mountOverview } from "./geo-overview.js";
-import { mountChain, rebuildBank } from "./chain/workbench.js?v=20261227-stages";
+import { mountChain, rebuildBank } from "./chain/workbench.js?v=20261229-chain-selection";
 import { sampleData } from "./chain/model.js";
-import { initialProfile, questionsView, categories } from "./geo-questions.js?v=20261227-results";
+import { initialProfile, questionsView, categories } from "./geo-questions.js?v=20261229-chain-selection";
 import { syncFacts, factsView } from "./geo-facts.js?v=20261227-stages";
 import { upgradeExample, generate, rebuildView, mountRebuild } from "./geo-rebuild.js?v=20261229-overview";
 import { techView } from "./geo-tech.js?v=20261229-overview";

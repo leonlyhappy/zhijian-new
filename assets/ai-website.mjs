@@ -4,7 +4,7 @@ import {
 import { WorkspaceHeader } from './report-fusion/workspace-header.mjs';
 import { WebsiteGrowthReport } from './report-fusion/website-growth.mjs?v=20261208-report-home';
 import { useWebsiteWorkspace } from './ai-website-data.mjs';
-import { edition, websiteHref, moduleHref } from './zhiwang/routes.mjs?v=20261229-overview';
+import { edition, websiteHref, moduleHref } from './zhiwang/routes.mjs?v=20261229-chain-selection';
 import { WebsiteBranches, workbenchSections } from './ai-website-workbench.mjs?v=20261223';
 
 const { createElement: h } = React;

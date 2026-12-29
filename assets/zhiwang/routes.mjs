@@ -10,7 +10,7 @@ export function websiteHref(tab, options = {}) {
 }
 
 export function moduleHref(section, create) {
-  const url = new URL('./index.html?v=20261229-overview', import.meta.url);
+  const url = new URL('./index.html?v=20261229-chain-selection', import.meta.url);
   url.searchParams.set('mode', edition);
   if (section === 'sites' && create) url.searchParams.set('create', '1');
   if (section === 'geo' && params.get('example') === 'ielts') url.searchParams.set('example', 'ielts');

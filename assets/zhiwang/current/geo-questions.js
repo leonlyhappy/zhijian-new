@@ -1,4 +1,4 @@
-import { chainView, rebuildBank } from "./chain/workbench.js?v=20261227-stages";
+import { chainView, rebuildBank } from "./chain/workbench.js?v=20261229-chain-selection";
 import {
   $,
   actions as A,

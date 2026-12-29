@@ -161,7 +161,7 @@ export function mountChain() {
   delete v.gcLocate;
   delete v.gcRoute;
   const cleanup = fullscreen(el);
-  el.src = "current/chain/index.html?v=20261227-stages";
+  el.src = "current/chain/index.html?v=20261229-chain-selection";
   ui.geoCleanup = () => {
     cleanup();
     if (g === site()?.geo && el.chain.snapshot) v.gcState = el.chain.snapshot();

@@ -768,7 +768,7 @@ function drawGraph(w, h, routeIds, order, detailWidth = 0) {
       st +
       '/><path class="rail" stroke-width="1.5" ' +
       st +
-      "/></g>";
+      '/><path class="flow" d="' + curve + '"/></g>';
   }
   const edgeBox = $("edges");
   edgeBox.setAttribute("width", W);
@@ -816,7 +816,7 @@ function drawGraph(w, h, routeIds, order, detailWidth = 0) {
 function labelFit() {
   const lane = (W - 18) / (compactDetail ? 1 : Math.max(1, layoutOrder.length));
   const size = compactDetail ? 12 : clamp(lane / 34, 11.5, 12);
-  // Keep the labels and target checks readable in a fitted multi-audience view.
+  // Keep labels and target markers readable in a fitted multi-audience view.
   const textSize = fitSelection ? clamp(10 / z, size, 18) : size;
   const dotScale = fitSelection ? clamp(.8 / z, 1, 2.2) : 1;
   world.style.setProperty("--fs", textSize + "px");
@@ -912,6 +912,10 @@ function paint() {
   const selection = tray.hidden ? draft : choices;
   const selected = new Set(ids.filter(id => selection.has(id)));
   const marked = keywords(selected);
+  // A shared mark stays solid while any of its visible routes is already confirmed.
+  const trial = !tray.hidden && !reviewIds;
+  const confirmed = trial ? new Set([...selected].filter(id => draft.has(id))) : null;
+  const confirmedPoints = trial ? keywords(confirmed) : null;
   world.classList.toggle("show-targets", selected.size > 0);
   syncRelated(t, ids);
   let related = new Set(ids.flatMap((i) => R[i].seq)),
@@ -922,6 +926,7 @@ function paint() {
     let k = el.dataset.id,
       on = related.has(k) && (!highlightingStage || N.get(k).kind === hoveredStage);
     el.classList.toggle("added", marked.has(k));
+    el.classList.toggle("fresh", trial && marked.has(k) && !confirmedPoints.has(k));
     if (marked.has(k)) el.setAttribute("aria-description", tray.hidden ? "已添加到目标关键词" : "当前已勾选");
     else el.removeAttribute("aria-description");
     el.classList.toggle("lit", filtered && on);
@@ -932,7 +937,9 @@ function paint() {
   }
   for (const [el, e] of lineEls) {
     const on = relatedEdges.has(e.id);
-    el.classList.toggle("added", e.rs.some(id => selected.has(id)));
+    const added = e.rs.some(id => selected.has(id));
+    el.classList.toggle("added", added);
+    el.classList.toggle("fresh", trial && added && !e.rs.some(id => confirmed.has(id)));
     el.classList.toggle("lit", filtered && on);
     el.classList.toggle("dormant", !on);
   }

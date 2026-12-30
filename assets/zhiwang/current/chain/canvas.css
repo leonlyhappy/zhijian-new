@@ -829,14 +829,6 @@ small {
 .meet {
   --c: var(--meet);
 }
-/* Both strokes of each connection share the same top-to-bottom dash phase. */
-#edges {
-  stroke-dasharray: 6 5;
-  animation: route-flow 900ms linear infinite;
-}
-@keyframes route-flow {
-  to { stroke-dashoffset: -11px; }
-}
 .edge {
   opacity: var(--edge-alpha);
   transition: opacity 0.22s;
@@ -2978,9 +2970,9 @@ html.customer .filters .chip {
   color: var(--text);
   white-space: nowrap;
 }
-/* A check and a continuous green trace mean added. Hover keeps the stage colors. */
-#board { --added: #038756; --added-ink: #fff; }
-[data-theme="night"] #board { --added: #42d6a0; --added-ink: #093326; }
+/* Added routes keep their stage colours. */
+#board #addedKey { --added: #135ef1; --added-ink: #fff; }
+[data-theme="night"] #board #addedKey { --added: var(--link); --added-ink: var(--base); }
 #addedKey {
   display: flex;
   align-items: center;
@@ -3016,41 +3008,10 @@ html.customer .filters .chip {
   background: var(--added);
   border-radius: 2px;
 }
-#addedKey i::before,
-#world.show-targets .point.added::after {
-  content: "✓";
-  display: grid;
-  place-items: center;
-  width: 14px;
-  height: 14px;
+#addedKey i::before {
+  display: block;
+  margin-inline: auto;
   border-radius: 50%;
-  background: var(--added);
-  color: var(--added-ink);
-  box-shadow: 0 0 0 1.5px var(--base);
-  font: 800 11px/1 sans-serif;
-}
-#addedKey i::before { margin-inline: auto; }
-.point.added::after {
-  position: absolute;
-  left: calc(50% + var(--r) * .36 * var(--dotscale));
-  transform-origin: left center;
-  transform: scale(var(--dotscale));
-  top: calc(50% - 2px);
-  pointer-events: none;
-  z-index: 2;
-}
-.point.added.end::after { top: calc(50% - 7px - 5px * var(--dotscale)); }
-#world .point.added:is(.dormant, .faded)::after { opacity: .46; }
-#world.readable.show-targets .edge.added .beam {
-  stroke: var(--added);
-  stroke-width: 3;
-  stroke-dasharray: none;
-  opacity: 1;
-}
-#world.readable.show-targets .edge.added .rail {
-  stroke: var(--added-ink);
-  stroke-width: 1.15;
-  stroke-opacity: .62;
 }
 @container (width <= 920px) {
   #addedKey {
@@ -3463,4 +3424,195 @@ html.customer .filters .chip {
   padding: 1px 7px;
   border-radius: 5px;
   font-weight: 550;
+}
+
+/* Enhanced chain visuals. Scope the defaults to the graph, not the drawer or scroll guide. */
+#world {
+  --rest: .39;
+  --hoverW: 2.4;
+  --chosenW: 2.9;
+  --size: 1.15;
+  --shine: 1;
+  --chain-rest-text: #516580;
+  --chain-added-text: #152b49;
+  --chain-end-text: #bb5704;
+  --chain-related-text: #26405d;
+}
+[data-theme="night"] #world {
+  --chain-rest-text: var(--text);
+  --chain-added-text: var(--primary);
+  --chain-end-text: var(--meet);
+  --chain-related-text: var(--text);
+}
+@keyframes drift { to { stroke-dashoffset: var(--cycle); } }
+@keyframes moveShort { to { stroke-dashoffset: -11px; } }
+@keyframes arrive { to { stroke-dashoffset: -19px; } }
+@keyframes trace { to { stroke-dashoffset: -84px; } }
+
+#board #addedKey i { height: 3px; background: linear-gradient(90deg,#176aff,#00a391); }
+#board #addedKey i::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: #176aff;
+  box-shadow: 0 0 0 1.4px white,0 0 0 2.4px #176aff;
+}
+#board #addedKey[aria-pressed=true] i,#board #addedKey[aria-pressed=true] i::before {
+  background: white;
+}
+#world.readable #edges .edge {
+  --lw: 1.45;
+  --alpha: var(--rest);
+  --dash: 3 6;
+  --cycle: -9px;
+  --aura: 0;
+  --halo: 6;
+  --speed: drift 1150ms linear infinite;
+}
+#world.readable #edges .edge .rail,#world.readable #edges .edge .beam {
+  stroke-dasharray: var(--dash);
+  animation: var(--speed);
+  transition: stroke-width .16s ease-out,opacity .16s,stroke-opacity .16s;
+}
+#world.readable #edges .edge .rail { stroke-width: var(--lw); stroke-opacity: var(--alpha); }
+#world.readable #edges .edge .beam {
+  stroke-width: var(--halo);
+  opacity: calc(var(--aura) * var(--shine));
+  filter: blur(2px);
+}
+#world.readable #edges .edge.dormant { opacity: .055; }
+#world.readable.inspect:not(.stage-active) #edges .edge.lit:not(.added) {
+  --lw: var(--hoverW);
+  --alpha: .91;
+  --dash: 4 7;
+  --aura: .235;
+  --halo: 7;
+  --speed: moveShort 820ms infinite linear;
+}
+#world.readable #edges .edge.added {
+  --lw: var(--chosenW);
+  --alpha: .98;
+  --dash: none;
+  --speed: none;
+  --halo: 6;
+  --aura: .135;
+}
+#world.readable.inspect:not(.stage-active) #edges .edge.added {
+  --lw: calc(var(--chosenW) + .8);
+  --alpha: 1;
+  --aura: .31;
+  --halo: 9;
+}
+#world.readable.inspect #edges .edge.added.fresh {
+  --dash: 13 6;
+  --lw: calc(var(--chosenW) + .7);
+  --halo: 11;
+  --aura: .34;
+  --speed: arrive 800ms infinite linear;
+}
+#world.readable .point .orb {
+  background: white;
+  position: relative;
+  border: 1.8px solid color-mix(in srgb,var(--c) 63%,white);
+  box-shadow: none;
+  transform: scale(.83);
+  transition: transform .17s,background-color .17s,border-color .17s,box-shadow .17s;
+}
+#world.readable .point .orb:after,#world.readable .point .orb:before { display: none; }
+#world.readable .point:not(.added,.hot,.faded,.dormant) .tag { color: var(--chain-rest-text); font-weight: 500; }
+#world.readable .point.added .tag { color: var(--chain-added-text); font-weight: 620; }
+#world.readable .point.end.added .tag { color: var(--chain-end-text); }
+#world.readable .point {
+  --hue: color-mix(in srgb,var(--c) calc(45% * var(--shine)),transparent);
+  --wash: color-mix(in srgb,var(--c) calc(15% * var(--shine)),transparent);
+}
+#world.readable .point:is(.dormant,.faded) .orb { transform: scale(.62); opacity: .45; }
+#world.readable .point:is(.dormant,.faded) .tag { opacity: .74; }
+#world.readable.inspect .point.lit:not(.added) .orb {
+  border: 2px solid var(--c);
+  transform: scale(1.05);
+  box-shadow: 0 0 0 3px var(--wash),0 0 11px var(--hue);
+}
+#world.readable .point.added .orb {
+  transform: scale(var(--size));
+  background: var(--c);
+  border: 1.55px solid #fff;
+  box-shadow: 0 0 0 1.15px var(--c),0 0 0 3.8px var(--wash),0 0 10px var(--hue);
+}
+#world.readable .point.added.fresh .orb {
+  background: radial-gradient(circle,var(--c) 0 45%,white 50%);
+  border: 2px solid var(--c);
+  box-shadow: 0 0 0 4px var(--wash),0 0 13px var(--hue);
+}
+#world.readable .point.hot .tag { color: var(--c); font-weight: 700; }
+#world.readable .point.mid.added .tag { transform: translate(-50%,calc(-100% - 13px)); }
+#world.readable:not(.stage-active) .point.hot .orb {
+  transform: scale(1.32);
+  box-shadow: 0 0 0 2px white,0 0 0 3.5px var(--c),0 0 0 7px var(--wash),0 0 16px 4px var(--hue);
+}
+#world.readable:not(.stage-active) .point.hot.added .orb { transform: scale(calc(var(--size) + .23)); }
+#world.readable .point.mid.hot:not(.added) .tag { --label-shift: -3px; }
+#world.readable:not(.stage-active) .point.start.hot .tag { --label-shift: -4px; }
+#world.readable:not(.stage-active) .point.end.hot .tag { --label-shift: 5px; }
+#world.readable .point.hot .tag {
+  translate: 0 var(--label-shift, 0px);
+}
+/* Keep the original hit area as well as the lifted label under the pointer. */
+#world.readable:not(.stage-active) .point.hot .tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: 0 calc(-1 * var(--label-shift, 0px));
+}
+#world.readable.stage-active .point.hot .orb {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 4px var(--wash),0 0 13px var(--hue);
+}
+#world.readable.stage-active #edges .edge.lit { opacity: .27; }
+#world.readable.stage-active #edges .edge.dormant { opacity: .025; }
+#world.readable.atlas #edges .edge path { vector-effect: non-scaling-stroke; }
+#world.readable.atlas #edges .edge.added { --lw: calc(.72 * var(--chosenW)); --aura: .055; }
+#world.readable.atlas #edges .edge:not(.added) { --lw: 1; --dash: 2 4; --cycle: -6px; }
+#world.readable.atlas .point.added .orb { box-shadow: 0 0 0 1.3px var(--c); }
+#world.readable.inspect:not(.stage-active) .point.lit.hot:not(.added) .orb {
+  transform: scale(1.28);
+  box-shadow: 0 0 0 2px white,0 0 0 3.3px var(--c),0 0 0 7px var(--wash),0 0 15px 4px var(--hue);
+}
+#world.readable.inspect .point.lit:not(.added,.hot) .tag { color: var(--chain-related-text); }
+#world.readable.inspect:not(.stage-active) .point.added.fresh .orb {
+  transform: scale(calc(var(--size) + .14));
+}
+#world.readable.inspect:not(.stage-active) .point.hot.added.fresh .orb {
+  transform: scale(calc(var(--size) + .23));
+}
+#world.readable #edges .edge .beam { pointer-events: none; }
+#world.readable #edges .edge:not(.lit,.added) .beam,#world.readable:not(.inspect) #edges .edge:not(.added) .beam {
+  filter: none;
+  animation: none;
+}
+#world.readable #edges .edge.added.fresh .beam {
+  stroke-dasharray: none;
+  opacity: calc(.18 * var(--shine));
+  animation: none;
+}
+
+/* Keep the gradient rail continuous. Only the narrow highlight travels. */
+#edges .flow { display: none; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #edges .edge.added:not(.fresh,.dormant) .flow {
+    display: inline;
+    stroke: white;
+    stroke-width: calc(var(--lw) * .68);
+    stroke-opacity: .68;
+    stroke-dasharray: 12 72;
+    animation: trace 1.65s linear var(--phase, 0s) infinite;
+  }
+  #edges .edge:nth-child(3n) { --phase: -.55s; }
+  #edges .edge:nth-child(3n + 1) { --phase: -1.1s; }
+  #world.inspect #edges .edge.added.lit .flow { stroke-opacity: .9; animation-duration: 1.15s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #world #edges path { animation: none !important; }
+  #world .point .orb { transition: none !important; }
 }

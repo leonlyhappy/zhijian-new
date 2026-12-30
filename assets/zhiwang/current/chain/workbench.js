@@ -164,7 +164,7 @@ export function mountChain() {
   const finish = window.frameElement?.classList.contains('website-module')
     ? parent.zjLoading?.begin('canvas', '目标关键词') : null;
   if (finish) el.addEventListener('load', finish, { once: true });
-  el.src = "current/chain/index.html?v=20261229-chain-selection";
+  el.src = "current/chain/index.html?v=20261229-strong-flow";
   ui.geoCleanup = () => {
     finish?.();
     cleanup();
